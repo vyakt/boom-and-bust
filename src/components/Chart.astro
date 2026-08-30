@@ -39,7 +39,7 @@ const m = buildChart(series, phases, events, { log });
       <g class="event" data-step={mk.step}>
         <line x1={mk.x} x2={mk.x} y1={mk.y + 4} y2={m.inner.bottom} />
         <circle cx={mk.x} cy={mk.y} r="3.5" />
-        {mk.label && <text x={mk.x} y={mk.y - 10} text-anchor="middle">{mk.label}</text>}
+        {mk.label && <text x={mk.x} y={mk.y - 10} text-anchor={mk.anchor}>{mk.label}</text>}
       </g>
     ))}
   </svg>

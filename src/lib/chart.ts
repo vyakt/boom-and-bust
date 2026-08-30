@@ -14,7 +14,7 @@ export interface ChartOptions {
   log?: boolean;
 }
 export interface Band { name: PhaseName; x: number; width: number; step: number }
-export interface Marker { x: number; y: number; label: string; step: number }
+export interface Marker { x: number; y: number; label: string; step: number; anchor: 'start' | 'middle' | 'end' }
 export interface Tick { pos: number; label: string }
 export interface ChartModel {
   width: number;
@@ -64,9 +64,13 @@ export function buildChart(
 
   const nearest = (t: number) =>
     sorted.reduce((a, b) => (Math.abs(toTime(b.date) - t) < Math.abs(toTime(a.date) - t) ? b : a));
+  const EDGE = 60;
   const markers: Marker[] = events.map((e, i) => {
     const t = toTime(e.date);
-    return { x: clampX(t), y: y(nearest(t).value), label: e.label, step: e.step ?? i };
+    const mx = clampX(t);
+    const anchor: Marker['anchor'] =
+      mx > inner.right - EDGE ? 'end' : mx < inner.left + EDGE ? 'start' : 'middle';
+    return { x: mx, y: y(nearest(t).value), label: e.label, step: e.step ?? i, anchor };
   });
 
   const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });

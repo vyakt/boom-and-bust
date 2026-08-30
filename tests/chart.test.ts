@@ -76,6 +76,17 @@ test('unsorted input produces the same linePath as sorted equivalent', () => {
   expect(mUnsorted.linePath).toBe(mSorted.linePath);
 });
 
+test('event labels anchor inward near the plot edges', () => {
+  const m = buildChart(series, [], [
+    { date: '1927-01-01', label: 'first' },
+    { date: '1929-09-01', label: 'middle' },
+    { date: '1932-07-01', label: 'last' },
+  ]);
+  expect(m.markers[0].anchor).toBe('start');
+  expect(m.markers[1].anchor).toBe('middle');
+  expect(m.markers[2].anchor).toBe('end');
+});
+
 test('log scale throws on non-positive values', () => {
   const withZero = [
     { date: '2020-01-01', value: 100 },
