@@ -1,0 +1,115 @@
+---
+title: 'The Crypto Mania'
+years: '2018–2022'
+tagline: 'The most speculative asset ever invented meets the oldest pattern in finance'
+order: 11
+dataDir: 'crypto'
+stat: { value: '−77%', label: 'Bitcoin, Nov 2021 peak to Nov 2022 trough' }
+phases:
+  - { name: displacement, from: '2018-12-15', to: '2020-03-31', step: 0 }
+  - { name: boom, from: '2020-04-01', to: '2020-12-31', step: 1 }
+  - { name: euphoria, from: '2021-01-01', to: '2021-11-10', step: 2 }
+  - { name: distress, from: '2021-11-11', to: '2022-05-08', step: 3 }
+  - { name: panic, from: '2022-05-09', to: '2022-11-21', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramCrypto from '../../components/diagrams/DiagramCrypto.astro';
+import series from '../../data/crypto/series.json';
+
+## The Setup
+
+After the 2018 crypto winter, the story got an upgrade. Bitcoin was no longer
+digital cash for the internet; it was "digital gold," an inflation hedge for an
+age of money printing — and when COVID hit in March 2020, the age of money
+printing duly arrived. Zero rates, stimulus checks, and a population stuck at
+home with trading apps: the displacement was macroeconomic, and it was real.
+
+What the cycle added was machinery. Stablecoins let dollars move at crypto
+speed; offshore exchanges offered 20–100× leverage through perpetual futures;
+DeFi protocols paid double-digit "yield" on deposits that were, functionally,
+loans to speculators.
+
+<DiagramCrypto />
+
+The 8th edition of the book gives this mania its own chapter, on the grounds
+that an asset with no cash flows, no issuer, and no anchor may be the purest
+speculative vehicle ever created — nothing to value it but the next buyer.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '2020-03-13', label: 'COVID crash', step: 0 },
+        { date: '2020-12-18', label: 'Corporate treasuries buy in', step: 1 },
+        { date: '2021-11-08', label: 'Peak: $69,000', step: 2 },
+        { date: '2022-05-09', label: 'Terra breaks', step: 4 },
+        { date: '2022-11-11', label: 'FTX files', step: 4 },
+      ]}
+      title="Bitcoin / USDT, weekly close, 2018–2023 (log scale)"
+      source="Binance (BTCUSDT)"
+      log={true}
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 2019–early 2020</h3>
+      <p>
+        The "digital gold" narrative takes hold as central banks ease. Even the
+        March 2020 COVID crash — bitcoin briefly halves in two days — reads, in
+        hindsight, as the last moment the asset was cheap.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, 2020</h3>
+      <p>
+        Stimulus meets scarcity marketing. Public companies put bitcoin on their
+        balance sheets, PayPal opens the on-ramp to millions, and the halving
+        narrative does the rest. Price quadruples in nine months.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, 2021</h3>
+      <p>
+        The greater-fool stage, industrialized: NFTs of rocks sell for millions,
+        memecoins mint overnight fortunes, exchanges buy Super Bowl ads, and
+        total crypto market value touches $3 trillion. In November, bitcoin
+        prints $69,000.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, winter 2021–22</h3>
+      <p>
+        The Fed pivots hawkish and the marginal dollar stops arriving. Prices
+        grind down for months while the leverage stays in place — the system is
+        now a stack of collateralized positions waiting for a trigger.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, May–November 2022</h3>
+      <p>
+        Terra's $60 billion algorithmic stablecoin unwinds in a week, taking
+        Celsius, Voyager, and Three Arrows with it. Six months later FTX — the
+        exchange that ran rescue operations all summer — turns out to have lent
+        its customers' deposits to its own trading firm. Bitcoin bottoms near
+        $15,500; the panic ends only when the leverage is gone.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="−77%" label="Bitcoin, Nov 2021 → Nov 2022" />
+  <StatCallout value="~$2tn" label="crypto market value erased in a year" />
+  <StatCallout value="0" label="taxpayer bailouts — and that's the interesting part" />
+</div>
+
+Every phase of the classic pattern ran at software speed, including the frauds
+revealed at low tide. What was missing was the other half of the book: no
+central bank stood behind crypto, so there was no lender of last resort — and
+also no case for one. The system burned out, the contagion barely touched the
+banks, and the cycle promptly began again. A hardy perennial indeed.
