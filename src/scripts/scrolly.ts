@@ -5,7 +5,7 @@ export function initScrolly(): void {
   const sections = document.querySelectorAll<HTMLElement>('.scrolly');
   if (!sections.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(max-width: 720px)').matches) return;
+  if (window.matchMedia('(max-width: 900px)').matches) return;
 
   gsap.registerPlugin(ScrollTrigger);
 

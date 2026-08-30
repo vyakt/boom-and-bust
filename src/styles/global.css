@@ -113,7 +113,10 @@ a:hover { color: var(--ink); }
   color: #fff;
   text-decoration: none;
 }
-.phase-strip .phase:hover { filter: brightness(1.12); color: #fff; }
+.phase-strip .phase:hover { filter: brightness(1.12); }
+.phase-strip .phase.phase-boom,
+.phase-strip .phase.phase-euphoria,
+.phase-strip .phase.phase-distress { color: var(--ink); }
 .phase-displacement { background: var(--ph-displacement); }
 .phase-boom { background: var(--ph-boom); }
 .phase-euphoria { background: var(--ph-euphoria); flex-grow: 1.2; }
