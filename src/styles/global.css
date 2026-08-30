@@ -173,8 +173,63 @@ a:hover { color: var(--ink); }
   padding-inline: 1.25rem;
 }
 @media (min-width: 901px) {
-  .map-tour { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; }
+  .map-tour {
+    grid-template-columns: 11rem minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+  .tour-list .tour-items { max-height: 32rem; overflow-y: auto; }
 }
+@media (max-width: 900px) {
+  /* Stack: map first, country chips, then the list */
+  .map-pane { order: 1; }
+  .tour-countries { order: 2; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tour-countries .side-label { width: 100%; }
+  .tour-list { order: 3; }
+}
+.side-label {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+.country-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 0.9rem var(--font-text);
+  color: var(--ink);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .country-btn { display: inline-block; width: auto; border-color: rgba(120, 90, 40, 0.35); }
+}
+.country-btn:hover { border-color: rgba(120, 90, 40, 0.45); }
+.country-btn.is-active { background: var(--oxblood); color: #fff; }
+.country-btn .count { opacity: 0.55; font-size: 0.78rem; }
+.tour-item { border-left: 3px solid transparent; }
+.tour-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 0.92rem var(--font-text);
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+.tour-row:hover { background: rgba(120, 90, 40, 0.08); }
+.row-years { font-family: var(--font-display); font-weight: 700; color: var(--oxblood); margin-right: 0.4rem; font-size: 0.82rem; white-space: nowrap; }
+.tour-item.is-active { border-left-color: var(--oxblood); background: var(--parchment); }
+.tour-item.is-active .row-title { font-weight: 600; }
+.tour-detail { padding: 0.2rem 0.75rem 0.8rem; }
+.tour-detail .eyebrow { margin-bottom: 0.25rem; }
 .map-pane svg { width: 100%; height: auto; display: block; }
 .map-tour .land { fill: #e7ddc4; stroke: var(--ink); stroke-width: 0.4; stroke-opacity: 0.5; }
 .crisis-marker { cursor: pointer; }
@@ -212,10 +267,10 @@ a:hover { color: var(--ink); }
 #tour-play:hover { background: var(--oxblood); color: #fff; border-color: var(--oxblood); }
 #tour-slider { flex: 1; accent-color: var(--oxblood); }
 .tour-year { font-family: var(--font-display); font-weight: 700; color: var(--oxblood); min-width: 5.5rem; text-align: right; }
-.tour-card { border: 1px solid rgba(120, 90, 40, 0.3); border-radius: 3px; padding: 1.2rem 1.4rem; }
-.tour-card h3 { margin-bottom: 0.25rem; }
+.tour-enhanced .crisis-marker.is-filtered { pointer-events: none; }
+.tour-enhanced .crisis-marker.is-filtered .dot { fill: transparent; stroke: var(--ink); opacity: 0.12; }
+.tour-enhanced .crisis-marker.is-filtered .halo { opacity: 0; animation: none; }
 .tour-blurb { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
-.tour-card .eyebrow { margin-bottom: 0.3rem; }
 .entry-cta { font-size: 0.9rem; }
 .entry-soon { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); }
 

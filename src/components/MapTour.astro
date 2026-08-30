@@ -25,14 +25,35 @@ const points = TIMELINE.map((t) => {
   return { t, x: px + dx, y: py + dy };
 });
 
+// Country filter list, ordered by each country's first crisis
+const countries: Array<{ name: string; count: number }> = [];
+for (const t of TIMELINE) {
+  const c = countries.find((c) => c.name === t.country);
+  if (c) c.count += 1;
+  else countries.push({ name: t.country, count: 1 });
+}
+
 const firstYear = TIMELINE[0].years;
 ---
 <section class="map-tour" aria-label="World tour of financial crises">
+  <aside class="tour-countries" aria-label="Filter crises by country">
+    <p class="side-label">Where</p>
+    <button type="button" class="country-btn is-active" data-country="">All <span class="count">{TIMELINE.length}</span></button>
+    {countries.map((c) => (
+      <button type="button" class="country-btn" data-country={c.name}>{c.name} <span class="count">{c.count}</span></button>
+    ))}
+  </aside>
+
   <div class="map-pane">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="World map of 22 financial crises, 1636 to 2022">
       <path class="land" d={landPath} />
       {points.map((p, i) => (
-        <g class={`crisis-marker tier-${p.t.tier}`} data-idx={i} transform={`translate(${p.x},${p.y})`}>
+        <g
+          class={`crisis-marker tier-${p.t.tier}`}
+          data-idx={i}
+          data-country={p.t.country}
+          transform={`translate(${p.x},${p.y})`}
+        >
           <circle class="halo" r={p.t.tier === 1 ? 8 : 6} />
           <circle class="dot" r={p.t.tier === 1 ? 6.5 : 4.5} />
           <title>{p.t.years} · {p.t.title} ({p.t.place})</title>
@@ -53,27 +74,34 @@ const firstYear = TIMELINE[0].years;
       <span id="tour-year" class="tour-year">{firstYear}</span>
     </div>
     <noscript><style>
-      .tour-controls { display: none; }
-      /* Without JS the tour can't run: show every crisis card as a plain list */
-      .tour-card[hidden] { display: block; }
-      .tour-side { display: grid; gap: 1rem; }
+      .tour-controls, .tour-countries { display: none; }
+      /* Without JS the tour can't run: show every crisis expanded as a plain list */
+      .tour-detail[hidden] { display: block; }
     </style></noscript>
   </div>
 
-  <aside class="tour-side">
-    {TIMELINE.map((t, i) => {
-      const href = t.slug && builtIds.has(t.slug) ? `/crashes/${t.slug}/` : undefined;
-      return (
-        <article class="tour-card parchment" data-idx={i} hidden={i !== 0}>
-          <p class="eyebrow">{t.years} · {t.place}</p>
-          <h3>{href ? <a href={href}>{t.title}</a> : t.title}</h3>
-          <p class="tour-blurb">{t.blurb}</p>
-          {href
-            ? <a class="entry-cta" href={href}>Read the deep dive →</a>
-            : <span class="entry-soon">{t.tier === 1 ? 'Deep dive coming soon' : 'Episode coming soon'}</span>}
-        </article>
-      );
-    })}
+  <aside class="tour-list" aria-label="Crises in chronological order">
+    <p class="side-label">When</p>
+    <div class="tour-items">
+      {TIMELINE.map((t, i) => {
+        const href = t.slug && builtIds.has(t.slug) ? `/crashes/${t.slug}/` : undefined;
+        return (
+          <div class={`tour-item tier-${t.tier}`} data-idx={i} data-country={t.country}>
+            <button type="button" class="tour-row">
+              <span class="row-years">{t.years}</span>
+              <span class="row-title">{t.title}</span>
+            </button>
+            <div class="tour-detail" hidden={i !== 0}>
+              <p class="eyebrow">{t.place} · {t.country}</p>
+              <p class="tour-blurb">{t.blurb}</p>
+              {href
+                ? <a class="entry-cta" href={href}>Read the deep dive →</a>
+                : <span class="entry-soon">{t.tier === 1 ? 'Deep dive coming soon' : 'Episode coming soon'}</span>}
+            </div>
+          </div>
+        );
+      })}
+    </div>
   </aside>
 </section>
 
@@ -85,21 +113,28 @@ const firstYear = TIMELINE[0].years;
 
   if (tour && slider && playBtn && yearEl) {
     const markers = Array.from(tour.querySelectorAll<SVGGElement>('.crisis-marker'));
-    const cards = Array.from(tour.querySelectorAll<HTMLElement>('.tour-card'));
-    const last = markers.length - 1;
+    const items = Array.from(tour.querySelectorAll<HTMLElement>('.tour-item'));
+    const countryBtns = Array.from(tour.querySelectorAll<HTMLButtonElement>('.country-btn'));
+    let visible = items.map((_, i) => i);
     let timer: ReturnType<typeof setInterval> | null = null;
 
-    const setIdx = (idx: number) => {
-      const i = Math.max(0, Math.min(last, idx));
+    const setSel = (g: number) => {
+      const pos = visible.indexOf(g);
+      if (pos === -1) return;
       markers.forEach((m, k) => {
-        m.classList.toggle('is-current', k === i);
-        m.classList.toggle('is-past', k < i);
-        m.classList.toggle('is-future', k > i);
+        const p = visible.indexOf(k);
+        m.classList.toggle('is-current', k === g);
+        m.classList.toggle('is-past', p !== -1 && p < pos);
+        m.classList.toggle('is-future', p !== -1 && p > pos);
       });
-      cards.forEach((c, k) => { c.hidden = k !== i; });
-      slider.value = String(i);
-      const card = cards[i]?.querySelector('.eyebrow');
-      yearEl.textContent = card ? (card.textContent ?? '').split('·')[0].trim() : '';
+      items.forEach((it, k) => {
+        const detail = it.querySelector<HTMLElement>('.tour-detail');
+        it.classList.toggle('is-active', k === g);
+        if (detail) detail.hidden = k !== g;
+      });
+      items[g]?.scrollIntoView({ block: 'nearest' });
+      slider.value = String(pos);
+      yearEl.textContent = items[g]?.querySelector('.row-years')?.textContent ?? '';
     };
 
     const stop = () => {
@@ -108,24 +143,47 @@ const firstYear = TIMELINE[0].years;
       playBtn.setAttribute('aria-label', 'Play the tour');
     };
 
+    const applyFilter = (country: string) => {
+      stop();
+      visible = items
+        .map((it, i) => ({ it, i }))
+        .filter(({ it }) => !country || it.dataset.country === country)
+        .map(({ i }) => i);
+      items.forEach((it) => { it.hidden = !!country && it.dataset.country !== country; });
+      markers.forEach((m) => m.classList.toggle('is-filtered', !!country && m.dataset.country !== country));
+      countryBtns.forEach((b) => b.classList.toggle('is-active', (b.dataset.country ?? '') === country));
+      slider.max = String(Math.max(0, visible.length - 1));
+      setSel(visible[0]);
+    };
+
     const play = () => {
-      if (Number(slider.value) >= last) setIdx(0);
+      if (Number(slider.value) >= visible.length - 1) setSel(visible[0]);
       timer = setInterval(() => {
         const next = Number(slider.value) + 1;
-        if (next > last) { stop(); return; }
-        setIdx(next);
+        if (next >= visible.length) { stop(); return; }
+        setSel(visible[next]);
       }, 2600);
       playBtn.textContent = '❚❚';
       playBtn.setAttribute('aria-label', 'Pause the tour');
     };
 
     playBtn.addEventListener('click', () => (timer === null ? play() : stop()));
-    slider.addEventListener('input', () => { stop(); setIdx(Number(slider.value)); });
+    slider.addEventListener('input', () => { stop(); setSel(visible[Number(slider.value)]); });
     markers.forEach((m, k) => {
-      m.addEventListener('click', () => { stop(); setIdx(k); });
+      m.addEventListener('click', () => {
+        if (m.classList.contains('is-filtered')) return;
+        stop();
+        setSel(k);
+      });
+    });
+    items.forEach((it, k) => {
+      it.querySelector('.tour-row')?.addEventListener('click', () => { stop(); setSel(k); });
+    });
+    countryBtns.forEach((b) => {
+      b.addEventListener('click', () => applyFilter(b.dataset.country ?? ''));
     });
 
     tour.classList.add('tour-enhanced');
-    setIdx(0);
+    setSel(0);
   }
 </script>
