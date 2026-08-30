@@ -1,0 +1,32 @@
+---
+interface Props {
+  source: string;
+  sourceNote: string;
+  intermediary: string;
+  intermediaryNote: string;
+  asset: string;
+  assetNote: string;
+  feedback: string;
+  caption: string;
+}
+const { source, sourceNote, intermediary, intermediaryNote, asset, assetNote, feedback, caption } = Astro.props;
+---
+<figure class="mech-diagram">
+  <svg viewBox="0 0 720 300" role="img" aria-label={`How credit flowed: ${source} to ${intermediary} to ${asset}`}>
+    <defs>
+      <marker id="arrLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1a1712" />
+      </marker>
+    </defs>
+    <g class="box"><rect x="20" y="40" width="180" height="64" /><text x="110" y="66" text-anchor="middle">{source}</text><text x="110" y="84" text-anchor="middle" class="note">{sourceNote}</text></g>
+    <g class="box"><rect x="280" y="40" width="160" height="64" /><text x="360" y="66" text-anchor="middle">{intermediary}</text><text x="360" y="84" text-anchor="middle" class="note">{intermediaryNote}</text></g>
+    <g class="box"><rect x="520" y="40" width="180" height="64" /><text x="610" y="66" text-anchor="middle">{asset}</text><text x="610" y="84" text-anchor="middle" class="note">{assetNote}</text></g>
+    <g class="box hot"><rect x="280" y="200" width="160" height="64" /><text x="360" y="226" text-anchor="middle">Collateral values</text><text x="360" y="244" text-anchor="middle">rise</text></g>
+    <path class="flow" d="M200,72 L278,72" marker-end="url(#arrLoop)" />
+    <path class="flow" d="M440,72 L518,72" marker-end="url(#arrLoop)" />
+    <path class="flow" d="M610,104 L610,232 L442,232" marker-end="url(#arrLoop)" />
+    <path class="flow" d="M280,232 L110,232 L110,106" marker-end="url(#arrLoop)" />
+    <text class="flow-label" x="150" y="220" text-anchor="middle">{feedback}</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

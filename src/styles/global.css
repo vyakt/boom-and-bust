@@ -330,3 +330,34 @@ a:hover { color: var(--ink); }
 .mech-diagram .flow { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 .mech-diagram .flow-label { font: italic 11px var(--font-text); fill: var(--ink-soft); }
 .mech-diagram figcaption { font: italic 0.8rem var(--font-text); color: var(--ink-soft); margin-top: 0.4rem; }
+
+/* ============ Episode pages (tier 2) ============ */
+.episode .hero { padding: 4rem 1.25rem 2.5rem; text-align: center; }
+.episode .tagline { font-style: italic; color: var(--ink-soft); font-size: 1.1rem; margin: 0.4rem 0 0; }
+.episode-body { padding-top: 2rem; }
+.episode-body .stats { justify-content: center; }
+.mech-diagram .note { font-size: 12px; fill: var(--ink-soft); }
+.episode-phases { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.episode-phases .label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-right: 0.3rem; }
+.phase-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: #fff;
+}
+.tag-displacement { background: var(--ph-displacement); }
+.tag-boom { background: var(--ph-boom); }
+.tag-euphoria { background: var(--ph-euphoria); color: var(--ink); }
+.tag-distress { background: var(--ph-distress); color: var(--ink); }
+.tag-panic { background: var(--ph-panic); }
+.episode-nav {
+  margin-top: 3rem;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+.episode-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-family: var(--font-display); }

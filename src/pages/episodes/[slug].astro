@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import PhaseStrip from '../../components/PhaseStrip.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const episodes = await getCollection('episodes');
+  return episodes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const all = (await getCollection('episodes')).sort((a, b) => a.data.order - b.data.order);
+const idx = all.findIndex((e) => e.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+const { loop } = entry.data;
+---
+<Base title={`${entry.data.title} · Boom & Bust`} description={entry.data.tagline}>
+  <article class="episode">
+    <header class="hero parchment">
+      <p class="eyebrow">Episode · {entry.data.years} · {entry.data.place}</p>
+      <h1>{entry.data.title}</h1>
+      <p class="tagline">{entry.data.tagline}</p>
+    </header>
+
+    <div class="prose episode-body">
+      <div class="stats">
+        {entry.data.stats.map((s) => <StatCallout value={s.value} label={s.label} />)}
+      </div>
+
+      <LoopDiagram
+        source={loop.source}
+        sourceNote={loop.sourceNote}
+        intermediary={loop.intermediary}
+        intermediaryNote={loop.intermediaryNote}
+        asset={loop.asset}
+        assetNote={loop.assetNote}
+        feedback={loop.feedback}
+        caption={loop.caption}
+      />
+
+      <Content />
+
+      <p class="episode-phases">
+        <span class="label">Phases on show:</span>
+        {entry.data.phases.map((p) => <span class={`phase-tag tag-${p}`}>{p}</span>)}
+      </p>
+    </div>
+
+    <footer class="episode-nav parchment">
+      <PhaseStrip />
+      <div class="episode-links">
+        {prev && <a href={url(`/episodes/${prev.id}/`)}>← {prev.data.title}</a>}
+        {next && <a href={url(`/episodes/${next.id}/`)}>{next.data.title} →</a>}
+      </div>
+    </footer>
+  </article>
+</Base>
