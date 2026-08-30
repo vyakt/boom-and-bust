@@ -348,7 +348,7 @@ a:hover { color: var(--ink); }
   color: #fff;
 }
 .tag-displacement { background: var(--ph-displacement); }
-.tag-boom { background: var(--ph-boom); }
+.tag-boom { background: var(--ph-boom); color: var(--ink); }
 .tag-euphoria { background: var(--ph-euphoria); color: var(--ink); }
 .tag-distress { background: var(--ph-distress); color: var(--ink); }
 .tag-panic { background: var(--ph-panic); }
