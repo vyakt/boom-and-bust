@@ -1,0 +1,25 @@
+---
+// The windhandel: a futures market with no bulbs and no cash.
+---
+<figure class="mech-diagram">
+  <svg viewBox="0 0 720 300" role="img" aria-label="How the tulip futures trade fed itself">
+    <defs>
+      <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1a1712" />
+      </marker>
+    </defs>
+    <g class="box"><rect x="20" y="40" width="180" height="64" /><text x="110" y="66" text-anchor="middle">Growers</text><text x="110" y="84" text-anchor="middle">(bulbs still in the ground)</text></g>
+    <g class="box"><rect x="280" y="40" width="160" height="64" /><text x="360" y="66" text-anchor="middle">Tavern "colleges"</text><text x="360" y="84" text-anchor="middle">futures sessions</text></g>
+    <g class="box"><rect x="520" y="40" width="180" height="64" /><text x="610" y="66" text-anchor="middle">Speculators</text><text x="610" y="84" text-anchor="middle">weavers, innkeepers</text></g>
+    <g class="box hot"><rect x="280" y="200" width="160" height="64" /><text x="360" y="226" text-anchor="middle">Contract prices</text><text x="360" y="244" text-anchor="middle">rise</text></g>
+    <path class="flow" d="M200,72 L278,72" marker-end="url(#arrT)" />
+    <text class="flow-label" x="239" y="60" text-anchor="middle">promises of spring delivery</text>
+    <path class="flow" d="M440,72 L518,72" marker-end="url(#arrT)" />
+    <text class="flow-label" x="479" y="60" text-anchor="middle">notes, not guilders</text>
+    <path class="flow" d="M610,104 L610,232 L442,232" marker-end="url(#arrT)" />
+    <text class="flow-label" x="565" y="180" text-anchor="middle">resell tomorrow</text>
+    <path class="flow" d="M280,232 L110,232 L110,106" marker-end="url(#arrT)" />
+    <text class="flow-label" x="160" y="220" text-anchor="middle">paper profits pull in new buyers</text>
+  </svg>
+  <figcaption>The windhandel — "wind trade": no bulbs changed hands and almost no cash. Every position was a promissory note betting a greater fool would sign the next one before spring.</figcaption>
+</figure>

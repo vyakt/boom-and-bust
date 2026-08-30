@@ -12,7 +12,7 @@ export interface TimelineEntry {
 }
 
 export const TIMELINE: TimelineEntry[] = [
-  { years: "1636–37", title: "Tulip Mania", tier: 1, country: "Netherlands", place: "Haarlem", coords: [4.64, 52.38], blurb: "Rare bulb futures in Haarlem taverns reach the price of canal houses, then go to nothing in a February." },
+  { years: "1636–37", title: "Tulip Mania", slug: "tulip-mania", dataDir: "tulip", tier: 1, country: "Netherlands", place: "Haarlem", coords: [4.64, 52.38], blurb: "Rare bulb futures in Haarlem taverns reach the price of canal houses, then go to nothing in a February." },
   { years: "1719–20", title: "The Mississippi Bubble", tier: 1, country: "France", place: "Paris", coords: [2.35, 48.86], blurb: "John Law fuses a bank and a colonial monopoly in Paris; printing shares with printed money works until it doesn’t." },
   { years: "1720", title: "The South Sea Bubble", tier: 1, country: "United Kingdom", place: "London", coords: [-0.13, 51.51], blurb: "London’s debt-for-equity scheme mints instant fortunes; Newton sells early, buys back at the top." },
   { years: "1763", title: "The Amsterdam Crisis", tier: 2, country: "Netherlands", place: "Amsterdam", coords: [4.9, 52.37], blurb: "Peace after the Seven Years’ War collapses wartime commodity finance and the De Neufville house with it." },
