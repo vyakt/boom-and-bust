@@ -1,0 +1,118 @@
+---
+title: 'The Global Financial Crisis'
+years: '2002–2009'
+tagline: 'The housing bubble that took the world’s banking system with it'
+order: 10
+dataDir: 'gfc'
+stat: { value: '−27%', label: 'US home prices, 2006 peak to 2012 trough (stocks: −57%)' }
+phases:
+  - { name: displacement, from: '2001-01-01', to: '2003-06-30', step: 0 }
+  - { name: boom, from: '2003-07-01', to: '2005-06-30', step: 1 }
+  - { name: euphoria, from: '2005-07-01', to: '2006-07-31', step: 2 }
+  - { name: distress, from: '2006-08-01', to: '2008-09-14', step: 3 }
+  - { name: panic, from: '2008-09-15', to: '2009-06-30', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramGfc from '../../components/diagrams/DiagramGfc.astro';
+import series from '../../data/gfc/series.json';
+
+## The Setup
+
+The displacement came out of the last crash: with the dot-com bust and
+9/11 behind it, the Fed held rates at 1% into 2004 while a glut of global
+savings — Asia’s post-1997 reserves prominent among them — hunted for
+anything safe that yielded more than Treasuries. American housing debt,
+laundered to AAA, became the world’s favorite answer.
+
+The machinery was securitization. Originators sold loans the day they
+were signed; Wall Street pooled them into bonds, re-pooled the leftovers
+into CDOs, and the rating agencies — paid by the issuers — stamped the
+top slices AAA. Shadow banks bought the paper with money borrowed
+overnight.
+
+<DiagramGfc />
+
+When house prices themselves became the only thing keeping the loans
+current — refinance or default — the machine responded by lowering
+standards to keep fed: no income, no job, no problem.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '2003-06-25', label: 'Fed funds at 1%', step: 0 },
+        { date: '2006-07-31', label: 'House prices peak', step: 2 },
+        { date: '2007-08-09', label: 'BNP freezes three funds', step: 3 },
+        { date: '2008-09-15', label: 'Lehman files', step: 4 },
+        { date: '2012-02-29', label: 'Bottom: −27%', step: 4 },
+      ]}
+      title="S&P CoreLogic Case-Shiller US national home price index, monthly, 1998–2012"
+      source="S&P DJI via FRED (CSUSHPINSA)"
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 2001–03</h3>
+      <p>
+        Emergency rates for an emergency that fades, plus a wall of foreign
+        savings: the raw material of every credit bubble, delivered to the
+        one asset Americans believed could never fall nationwide.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, 2003–05</h3>
+      <p>
+        Subprime origination triples. Since the originator sells the loan
+        by Friday, the only underwriting question that matters is whether
+        Wall Street will buy it — and Wall Street buys everything.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, 2005–06</h3>
+      <p>
+        Interest-only, negative-amortization, piggyback seconds; a fifth of
+        buyers in the hot states are flippers. Prices peak in mid-2006 with
+        the machine still running at full speed — the loans made at the top
+        are the worst ever written.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, 2006–08</h3>
+      <p>
+        The two-year distress phase is the shadow bank run in slow motion:
+        subprime lenders die through 2007, BNP’s August freeze reveals that
+        nobody can price the AAA paper, Bear Stearns is sold for the price
+        of its building in March 2008. Everyone knows; nobody moves first.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, autumn 2008</h3>
+      <p>
+        Lehman files on September 15 and the run goes general: money funds
+        break the buck, commercial paper freezes, AIG is nationalized over
+        a weekend. The panic ends only when the state stands under the
+        whole system — guarantees, TARP, swap lines, QE. Houses grind down
+        to −27% by 2012; the S&P has already given up 57%.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="−57%" label="S&P 500, October 2007 to March 2009" />
+  <StatCallout value="$700bn" label="TARP — plus trillions in guarantees" />
+  <StatCallout value="8.7M" label="US jobs lost" />
+</div>
+
+2008 is the book’s vindication chapter. A credit bubble on the most
+leveraged asset in the economy produced exactly what Kindleberger’s model
+predicts — and the response, lending freely against the panic, is what he
+spent his career arguing for. The Fed’s swap lines quietly made it the
+lender of last resort to the entire world, the role the book’s final
+chapters say someone must fill and nobody wants to name. A decade of
+moral-hazard argument later, the crypto mania was already underway.
