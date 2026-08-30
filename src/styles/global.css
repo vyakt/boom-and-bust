@@ -216,3 +216,13 @@ a:hover { color: var(--ink); }
 .scrolly-enhanced .chart .event { opacity: 0.12; transition: opacity 0.5s; }
 .scrolly-enhanced .chart .event.is-active,
 .scrolly-enhanced .chart .event.is-past { opacity: 1; }
+
+/* ============ Mechanics diagrams ============ */
+.mech-diagram { margin: 2rem 0; }
+.mech-diagram svg { width: 100%; height: auto; }
+.mech-diagram .box rect { fill: var(--parchment); stroke: var(--ink); stroke-width: 1; }
+.mech-diagram .box.hot rect { stroke: var(--oxblood); stroke-width: 1.5; }
+.mech-diagram text { font: 14px var(--font-text); fill: var(--ink); }
+.mech-diagram .flow { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.mech-diagram .flow-label { font: italic 11px var(--font-text); fill: var(--ink-soft); }
+.mech-diagram figcaption { font: italic 0.8rem var(--font-text); color: var(--ink-soft); margin-top: 0.4rem; }

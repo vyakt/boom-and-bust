@@ -1,7 +1,7 @@
 ---
 title: The Great Crash
 years: 1921–1932
-tagline: When the world's biggest economy discovered what a margin call feels like
+tagline: When the world’s biggest economy discovered what a margin call feels like
 order: 4
 dataDir: "1929"
 stat:
@@ -30,4 +30,104 @@ phases:
     step: 4
 ---
 
-Full narrative lands in a later task.
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import Diagram1929 from '../../components/diagrams/Diagram1929.astro';
+import series from '../../data/1929/series.json';
+
+## The Setup
+
+America came out of the 1921 recession into a genuinely new world: electrification,
+automobiles, radio, chain stores, and a Federal Reserve less than a decade old.
+Productivity was real, profits were real, and for a few years stock prices simply
+kept pace with them. The displacement wasn't a swindle — it was the Roaring
+Twenties.
+
+What turned a bull market into a mania was the machinery built to finance it.
+Anyone could buy stock with 10% down, borrowing the rest from a broker; brokers
+funded those margin loans in the call money market, where banks — and increasingly
+ordinary corporations chasing 6–12% — parked cash overnight against stock
+collateral.
+
+<Diagram1929 />
+
+By 1929, brokers' loans had grown to roughly $8.5 billion — money lent into the
+market not because lenders believed in radio, but because rising collateral made
+the loans look riskless.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '1928-03-01', label: 'Call money boom', step: 2 },
+        { date: '1929-09-01', label: 'Peak: Dow 381', step: 2 },
+        { date: '1929-10-01', label: 'Hatry fails in London', step: 3 },
+        { date: '1929-11-01', label: 'Black Thursday & Tuesday', step: 4 },
+        { date: '1932-07-01', label: 'Bottom: Dow 41', step: 4 },
+      ]}
+      title="Dow Jones Industrial Average, monthly, 1921–1935"
+      source="NBER via FRED (M1109BUSM293NNBR)"
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 1921–24</h3>
+      <p>
+        A young Fed cuts rates into a real productivity boom. Stocks rise with
+        earnings — nothing here yet that a historian would call a bubble.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, 1925–28</h3>
+      <p>
+        Credit finds the market. Margin buying becomes a national pastime,
+        investment trusts multiply, and the Dow doubles while the economy —
+        solid but ordinary — grows a fraction of that.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, 1928–29</h3>
+      <p>
+        The final year goes vertical. Call money rates hit double digits and still
+        the loans pour in; corporations lend their treasuries to speculators.
+        On September 3, 1929, the Dow touches 381 — a level it will not see
+        again until 1954.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, September–October 1929</h3>
+      <p>
+        New money stops arriving. In London, the Hatry fraud collapses and tightens
+        credit worldwide; in New York, prices drift down through September as
+        insiders quietly leave. The market is now a queue in front of a narrow exit.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, October 1929 → July 1932</h3>
+      <p>
+        Margin calls force selling, which triggers margin calls. Black Thursday,
+        then Black Tuesday: thirteen million shares, then sixteen. The crash alone
+        wasn't the catastrophe — the catastrophe was three years of debt deflation
+        and bank failures that followed, with no lender of last resort willing
+        to act. The Dow bottoms at 41, down 89%.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="−89%" label="Dow, peak to trough, 1929–32" />
+  <StatCallout value="25 years" label="until the Dow regained 381 (1954)" />
+  <StatCallout value="~9,000" label="US bank failures, 1930–33" />
+</div>
+
+The hearings that followed gave America the SEC, deposit insurance, and the
+Glass–Steagall wall between banking and speculation. Kindleberger's verdict on
+1929 is less about the bubble than the response: the Federal Reserve let the
+banking system implode, and a stock market crash became the Great Depression.
+The lesson — that someone must lend freely in a panic — took a global
+catastrophe to learn, and 2008 to apply.
