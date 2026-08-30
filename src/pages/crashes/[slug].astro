@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import Fingerprint from '../../components/Fingerprint.astro';
+import PhaseStrip from '../../components/PhaseStrip.astro';
+import Base from '../../layouts/Base.astro';
+import type { Point } from '../../lib/chart';
+
+export async function getStaticPaths() {
+  const crashes = await getCollection('crashes');
+  return crashes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const all = (await getCollection('crashes')).sort((a, b) => a.data.order - b.data.order);
+const next = all.find((e) => e.data.order > entry.data.order);
+
+const seriesModules = import.meta.glob<Point[]>('../../data/*/series.json', {
+  eager: true,
+  import: 'default',
+});
+const fpSeries = entry.data.dataDir
+  ? seriesModules[`../../data/${entry.data.dataDir}/series.json`]
+  : undefined;
+---
+<Base title={`${entry.data.title} · Boom & Bust`} description={entry.data.tagline}>
+  <article class="flagship">
+    <header class="hero parchment">
+      <p class="eyebrow">Crash Nº {entry.data.order} · {entry.data.years}</p>
+      <h1>{entry.data.title}</h1>
+      <p class="tagline">{entry.data.tagline}</p>
+      <p class="hero-stat">
+        <span class="stat-value">{entry.data.stat.value}</span>
+        <span class="stat-label">{entry.data.stat.label}</span>
+      </p>
+      {fpSeries && <Fingerprint series={fpSeries} width={160} height={56} />}
+    </header>
+    <div class="prose flagship-body">
+      <Content />
+    </div>
+    <footer class="reckoning-nav parchment">
+      <PhaseStrip />
+      {next && <a class="next-crash" href={`/crashes/${next.id}/`}>Next crash: {next.data.title} →</a>}
+    </footer>
+  </article>
+  <script>
+    import { initScrolly } from '../../scripts/scrolly';
+    initScrolly();
+  </script>
+</Base>
