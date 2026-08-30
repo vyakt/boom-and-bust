@@ -6,7 +6,8 @@ import { TIMELINE } from '../data/timeline';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
 
-const builtIds = new Set((await getCollection('crashes')).map((e) => e.id));
+const crashIds = new Set((await getCollection('crashes')).map((e) => e.id));
+const episodeIds = new Set((await getCollection('episodes')).map((e) => e.id));
 
 const W = 960;
 const H = 470;
@@ -85,7 +86,10 @@ const firstYear = TIMELINE[0].years;
     <p class="side-label">When</p>
     <div class="tour-items">
       {TIMELINE.map((t, i) => {
-        const href = t.slug && builtIds.has(t.slug) ? url(`/crashes/${t.slug}/`) : undefined;
+        const built = t.slug ? (t.tier === 1 ? crashIds.has(t.slug) : episodeIds.has(t.slug)) : false;
+        const href = t.slug && built
+          ? url(t.tier === 1 ? `/crashes/${t.slug}/` : `/episodes/${t.slug}/`)
+          : undefined;
         return (
           <div class={`tour-item tier-${t.tier}`} data-idx={i} data-country={t.country}>
             <button type="button" class="tour-row">
