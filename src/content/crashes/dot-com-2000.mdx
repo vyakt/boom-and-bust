@@ -1,0 +1,117 @@
+---
+title: 'The Dot-Com Bubble'
+years: '1995–2002'
+tagline: 'The internet was real; the business models were optional'
+order: 9
+dataDir: 'dot-com'
+stat: { value: '−78%', label: 'NASDAQ Composite, March 2000 to October 2002' }
+phases:
+  - { name: displacement, from: '1995-01-01', to: '1996-11-30', step: 0 }
+  - { name: boom, from: '1996-12-01', to: '1998-12-31', step: 1 }
+  - { name: euphoria, from: '1999-01-01', to: '2000-03-10', step: 2 }
+  - { name: distress, from: '2000-03-11', to: '2000-12-31', step: 3 }
+  - { name: panic, from: '2001-01-01', to: '2002-10-09', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramDotCom from '../../components/diagrams/DiagramDotCom.astro';
+import series from '../../data/dot-com/series.json';
+
+## The Setup
+
+The displacement was the browser. When Netscape went public in August 1995
+— eighteen months old, profitless, and up 108% by lunch — it demonstrated
+two things at once: the internet would change everything, and you could be
+paid today for a change that would take a decade. Both were true. That is
+what made the next five years so expensive.
+
+The financing machine was equity, not bank debt — venture funds, an IPO
+window that never seemed to close, and a public happy to day-trade the
+future on new online brokerage accounts.
+
+<DiagramDotCom />
+
+By 1999 the metrics had detached from money entirely: eyeballs,
+click-throughs, “mindshare.” Companies IPO’d on a promise to lose money
+faster than their rivals, and the losses — spent on Super Bowl ads and
+leased fiber — became someone else’s revenue growth.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '1995-08-09', label: 'Netscape IPO', step: 0 },
+        { date: '1996-12-05', label: '“Irrational exuberance”', step: 1 },
+        { date: '2000-03-10', label: 'Peak: 5,048', step: 2 },
+        { date: '2000-04-14', label: 'The window slams', step: 3 },
+        { date: '2002-07-21', label: 'WorldCom files', step: 4 },
+        { date: '2002-10-09', label: 'Trough: 1,114', step: 4 },
+      ]}
+      title="NASDAQ Composite, monthly close, 1994–2003 (log scale)"
+      source="NASDAQ via FRED (NASDAQCOM)"
+      log={true}
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 1995–96</h3>
+      <p>
+        Netscape, Yahoo, Amazon: the pioneers are genuine, the technology
+        is genuine, and the early prices are merely optimistic. Greenspan
+        wonders aloud about “irrational exuberance” in December 1996 —
+        three years and 3,500 NASDAQ points early.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, 1997–98</h3>
+      <p>
+        Every setback is bought: the Asian crisis, then LTCM in 1998 — and
+        the Fed’s three rescue cuts after LTCM pour fuel straight into the
+        one market that didn’t need help.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, 1999 – March 2000</h3>
+      <p>
+        The NASDAQ rises 86% in 1999 alone. Pets.com, eToys, Webvan;
+        analysts price “price-to-eyeballs”; Y2K liquidity gives one last
+        shove. On March 10, 2000 the index closes at 5,048 — five times
+        its level four years earlier.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, spring–autumn 2000</h3>
+      <p>
+        No single Black Thursday — the IPO window just closes. Barron’s
+        counts the burn rates; companies six months from empty find no
+        buyer of last resort. The dot-coms die quietly, alphabetically.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, 2001–02</h3>
+      <p>
+        The bust climbs the food chain: telecoms that borrowed real money
+        for dark fiber, then the frauds the tide exposes — Enron in 2001,
+        WorldCom in 2002, the largest bankruptcy in US history. The index
+        bottoms at 1,114, −78% from the top.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="−78%" label="NASDAQ, peak to trough" />
+  <StatCallout value="~$5tn" label="US market value erased, 2000–02" />
+  <StatCallout value="0" label="major banks failed" />
+</div>
+
+Five trillion dollars vanished and the banking system barely noticed — the
+book’s cleanest demonstration that what turns a crash into a catastrophe
+is not the size of the losses but who was leveraged against them. An
+equity bubble bursts on its investors; a credit bubble bursts on everyone.
+The Fed’s easy money after this crash flowed into housing, where the
+distinction would be demonstrated the expensive way.
