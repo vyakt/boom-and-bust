@@ -1,6 +1,6 @@
 # Data source — Crypto 2018–2023
 
-- Series: Bitcoin/USD, weekly closes, 2018-10-01 to 2023-12-25 (274 points).
+- Series: Bitcoin/USDT (Binance), weekly closes, 2018-10-01 to 2023-12-25 (274 points).
 - Source: Binance public REST API, weekly klines for the BTCUSDT spot pair —
   `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1w&startTime=1538352000000&endTime=1704067200000&limit=1000`
   — a no-auth, public market-data endpoint; each row's `Close` (kline field
@@ -35,4 +35,10 @@
   slightly from this series' weekly closes — the highest weekly close here is
   $65,519.10 on the week of 2021-11-08. The November 2022 trough after the
   FTX collapse is $16,280.23 on the week of 2022-11-14, consistent with the
-  widely cited ~$15,500–17,000 range for that period.
+  widely cited ~$15,500–17,000 range for that period. BTCUSDT is quoted in
+  Tether (USDT), a USD-pegged stablecoin, not fiat USD; USDT tracked the
+  dollar closely across this period, so these values approximate USD but can
+  diverge slightly during stress events (e.g. brief de-pegs). Binance's
+  weekly candles open Monday 00:00 UTC and close the following Sunday; the
+  value recorded for each date is that week's closing price, not an
+  intraday high or an average.
