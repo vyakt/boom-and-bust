@@ -83,3 +83,20 @@ a:hover { color: var(--ink); }
 .site-header nav { display: flex; gap: 1.2rem; font-size: 0.95rem; }
 .site-footer { margin-top: 4rem; padding: 2rem 1.25rem; font-size: 0.9rem; color: var(--ink-soft); }
 .site-footer p { max-width: 60ch; margin: 0 auto; text-align: center; }
+
+/* ============ Charts (engraved style) ============ */
+.chart { margin: 0; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .series { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.chart .grid { stroke: var(--ink-faint); stroke-width: 0.5; }
+.chart .tick { font: 11px var(--font-text); fill: var(--ink-soft); }
+.chart .band { opacity: 0.16; }
+.band-displacement { fill: var(--ph-displacement); }
+.band-boom { fill: var(--ph-boom); }
+.band-euphoria { fill: var(--ph-euphoria); }
+.band-distress { fill: var(--ph-distress); }
+.band-panic { fill: var(--ph-panic); }
+.chart .event line { stroke: var(--oxblood); stroke-width: 0.75; stroke-dasharray: 3 3; }
+.chart .event circle { fill: var(--oxblood); }
+.chart .event text { font: italic 12px var(--font-text); fill: var(--oxblood); }
+.chart figcaption { font: italic 0.8rem var(--font-text); color: var(--ink-soft); margin-top: 0.4rem; }
