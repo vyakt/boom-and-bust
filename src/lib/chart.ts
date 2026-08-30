@@ -1,0 +1,75 @@
+import { extent } from 'd3-array';
+import { scaleLinear, scaleLog, scaleUtc } from 'd3-scale';
+import { curveMonotoneX, line as d3Line } from 'd3-shape';
+
+export type PhaseName = 'displacement' | 'boom' | 'euphoria' | 'distress' | 'panic';
+
+export interface Point { date: string; value: number }
+export interface PhaseSpan { name: PhaseName; from: string; to: string; step?: number }
+export interface EventMark { date: string; label: string; step?: number }
+export interface ChartOptions {
+  width?: number;
+  height?: number;
+  margin?: { top: number; right: number; bottom: number; left: number };
+  log?: boolean;
+}
+export interface Band { name: PhaseName; x: number; width: number; step: number }
+export interface Marker { x: number; y: number; label: string; step: number }
+export interface Tick { pos: number; label: string }
+export interface ChartModel {
+  width: number;
+  height: number;
+  inner: { left: number; right: number; top: number; bottom: number };
+  linePath: string;
+  bands: Band[];
+  markers: Marker[];
+  xTicks: Tick[];
+  yTicks: Tick[];
+}
+
+const toTime = (d: string) => new Date(d.length === 7 ? `${d}-01` : d).getTime();
+
+export function buildChart(
+  series: Point[],
+  phases: PhaseSpan[] = [],
+  events: EventMark[] = [],
+  opts: ChartOptions = {},
+): ChartModel {
+  if (series.length < 2) throw new Error('buildChart: series needs at least 2 points');
+  const width = opts.width ?? 720;
+  const height = opts.height ?? 400;
+  const m = opts.margin ?? { top: 28, right: 20, bottom: 36, left: 56 };
+  const inner = { left: m.left, right: width - m.right, top: m.top, bottom: height - m.bottom };
+
+  const times = series.map((p) => toTime(p.date));
+  const [lo, hi] = extent(series, (p) => p.value) as [number, number];
+  const x = scaleUtc().domain([times[0], times[times.length - 1]]).range([inner.left, inner.right]);
+  const y = (opts.log ? scaleLog() : scaleLinear())
+    .domain([lo * 0.9, hi * 1.05])
+    .range([inner.bottom, inner.top]);
+
+  const linePath = d3Line<Point>()
+    .x((p) => x(toTime(p.date)))
+    .y((p) => y(p.value))
+    .curve(curveMonotoneX)(series)!;
+
+  const clampX = (t: number) => Math.max(inner.left, Math.min(inner.right, x(t)));
+  const bands: Band[] = phases.map((ph, i) => {
+    const x0 = clampX(toTime(ph.from));
+    const x1 = clampX(toTime(ph.to));
+    return { name: ph.name, x: x0, width: Math.max(0, x1 - x0), step: ph.step ?? i };
+  });
+
+  const nearest = (t: number) =>
+    series.reduce((a, b) => (Math.abs(toTime(b.date) - t) < Math.abs(toTime(a.date) - t) ? b : a));
+  const markers: Marker[] = events.map((e, i) => {
+    const t = toTime(e.date);
+    return { x: clampX(t), y: y(nearest(t).value), label: e.label, step: e.step ?? i };
+  });
+
+  const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+  const xTicks: Tick[] = x.ticks(6).map((d) => ({ pos: x(d), label: String(d.getUTCFullYear()) }));
+  const yTicks: Tick[] = y.ticks(5).map((v) => ({ pos: y(v), label: compact.format(v) }));
+
+  return { width, height, inner, linePath, bands, markers, xTicks, yTicks };
+}
