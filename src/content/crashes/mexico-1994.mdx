@@ -1,0 +1,121 @@
+---
+title: 'The Mexican Peso Crisis'
+years: '1988–1995'
+tagline: 'The first crisis of the twenty-first century, arriving five years early'
+order: 7
+dataDir: 'mexico'
+stat: { value: '−55%', label: 'peso vs the dollar, December 1994 to the 1995 trough' }
+phases:
+  - { name: displacement, from: '1993-11-01', to: '1994-02-28', step: 0 }
+  - { name: boom, from: '1994-03-01', to: '1994-08-31', step: 1 }
+  - { name: euphoria, from: '1994-09-01', to: '1994-12-19', step: 2 }
+  - { name: distress, from: '1994-12-20', to: '1994-12-21', step: 3 }
+  - { name: panic, from: '1994-12-22', to: '1995-11-30', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramMexico from '../../components/diagrams/DiagramMexico.astro';
+import series from '../../data/mexico/series.json';
+
+## The Setup
+
+By the early 1990s Mexico was the emerging-market poster child: state
+firms privatized, inflation tamed, banks newly sold to the private sector,
+and NAFTA — in force January 1, 1994 — promising first-world membership.
+Foreign portfolio money poured in at $25–30 billion a year, and the peso’s
+crawling band against the dollar made holding Mexican paper feel almost
+riskless.
+
+The book’s displacement checklist is all here: real reform, a genuine
+story, and an exchange-rate promise that converts a good story into a
+one-way bet. The current account deficit swelled past 7% of GDP —
+“financed,” as officials said, by the inflows themselves.
+
+<DiagramMexico />
+
+1994 supplied the shocks: an uprising in Chiapas on NAFTA’s first day, the
+assassination of the ruling party’s candidate in March, US interest rates
+rising all year. Rather than devalue in an election year, Mexico kept the
+band and swapped its peso debt for dollar-indexed tesobonos — while
+reserves slid from $29 billion toward $6 billion, a fact published only
+later.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '1994-01-01', label: 'NAFTA; Chiapas rises', step: 0 },
+        { date: '1994-03-23', label: 'Colosio assassinated', step: 1 },
+        { date: '1994-12-20', label: 'A 15% devaluation, botched', step: 3 },
+        { date: '1994-12-22', label: 'The peso floats', step: 4 },
+        { date: '1995-02-21', label: '$50bn US–IMF package', step: 4 },
+      ]}
+      title="Mexican pesos per US dollar, monthly, 1993–1996 — a rising line means a weaker peso"
+      source="Federal Reserve H.10 via FRED (DEXMXUS)"
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 1988–94</h3>
+      <p>
+        Reform is real and the story is true — which is exactly the
+        problem. True stories attract the most credit, and by NAFTA’s first
+        day Mexico depends on fresh foreign money arriving every week.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom on borrowed nerve, spring–summer 1994</h3>
+      <p>
+        After Colosio’s assassination, the smart response would have been
+        repricing. Instead the tesobono swap bribes investors to stay by
+        moving the currency risk onto the state. The chart stays flat; the
+        balance sheet underneath does not.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>False calm, autumn 1994</h3>
+      <p>
+        The election passes, spreads narrow, and $29bn of tesobonos will
+        mature in 1995 against reserves nobody outside Banxico can see.
+        The euphoria phase here isn’t rising prices — it’s the confidence
+        that nothing needs to change.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, December 20–21, 1994</h3>
+      <p>
+        The new government widens the band 15% — the worst of both worlds.
+        Small enough to invite the next attack, large enough to prove the
+        promise was breakable. Reserves vanish in forty-eight hours.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, 1995</h3>
+      <p>
+        Floated, the peso overshoots past 7 to the dollar — −55% from
+        December — inflation surges past 50%, and the freshly privatized
+        banks collapse under dollarized debts. A $50bn US–IMF package, the
+        largest rescue ever assembled to that date, stops the tesobono
+        default; the “Tequila effect” still rattles Buenos Aires and
+        São Paulo.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="$50bn" label="the US–IMF package, February 1995" />
+  <StatCallout value="−6.2%" label="Mexican GDP, 1995" />
+  <StatCallout value="$29bn" label="tesobonos due in 1995 — against $6bn reserves" />
+</div>
+
+Mexico recovered fast — exports, not austerity, did it — and Washington
+was repaid early. But the template was set for the decade: pegged
+currency, capital inflows, hidden reserve drain, sudden stop, mega-rescue.
+Kindleberger’s lender of last resort had gone international, and the
+moral-hazard debate that dominates the book’s later chapters starts,
+in practice, here.
