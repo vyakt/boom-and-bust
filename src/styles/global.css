@@ -100,3 +100,40 @@ a:hover { color: var(--ink); }
 .chart .event circle { fill: var(--oxblood); }
 .chart .event text { font: italic 12px var(--font-text); fill: var(--oxblood); }
 .chart figcaption { font: italic 0.8rem var(--font-text); color: var(--ink-soft); margin-top: 0.4rem; }
+
+/* ============ Phase strip ============ */
+.phase-strip { display: flex; max-width: 560px; border-radius: 4px; overflow: hidden; }
+.phase-strip .phase {
+  flex: 1;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+.phase-strip .phase:hover { filter: brightness(1.12); color: #fff; }
+.phase-displacement { background: var(--ph-displacement); }
+.phase-boom { background: var(--ph-boom); }
+.phase-euphoria { background: var(--ph-euphoria); flex-grow: 1.2; }
+.phase-distress { background: var(--ph-distress); }
+.phase-panic { background: var(--ph-panic); }
+
+/* ============ Stat callout ============ */
+.stat-callout {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid rgba(120, 90, 40, 0.35);
+  border-radius: 3px;
+  min-width: 11rem;
+}
+.stat-value { font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: var(--oxblood); }
+.stat-label { font-size: 0.82rem; color: var(--ink-soft); }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+
+/* ============ Fingerprint ============ */
+.fingerprint path { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.fingerprint circle { fill: var(--oxblood); }

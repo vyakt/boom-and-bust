@@ -1,0 +1,16 @@
+---
+import { buildChart, type Point } from '../lib/chart';
+
+interface Props { series: Point[]; width?: number; height?: number }
+const { series, width = 120, height = 44 } = Astro.props;
+const peak = series.reduce((a, b) => (b.value > a.value ? b : a));
+const m = buildChart(series, [], [{ date: peak.date, label: '' }], {
+  width,
+  height,
+  margin: { top: 5, right: 5, bottom: 5, left: 5 },
+});
+---
+<svg class="fingerprint" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+  <path d={m.linePath} />
+  <circle cx={m.markers[0].x} cy={m.markers[0].y} r="2.5" />
+</svg>

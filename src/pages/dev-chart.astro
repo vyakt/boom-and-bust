@@ -1,5 +1,8 @@
 ---
 import Chart from '../components/Chart.astro';
+import PhaseStrip from '../components/PhaseStrip.astro';
+import StatCallout from '../components/StatCallout.astro';
+import Fingerprint from '../components/Fingerprint.astro';
 import Base from '../layouts/Base.astro';
 
 const series = [
@@ -22,5 +25,8 @@ const series = [
       title="Dev sample"
       source="synthetic"
     />
+    <PhaseStrip />
+    <StatCallout value="−89%" label="Dow, peak to trough 1929–32" />
+    <Fingerprint series={series} />
   </div>
 </Base>

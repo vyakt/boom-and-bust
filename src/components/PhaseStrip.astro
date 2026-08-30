@@ -1,0 +1,14 @@
+---
+const PHASES = [
+  ['displacement', 'Displacement'],
+  ['boom', 'Boom'],
+  ['euphoria', 'Euphoria'],
+  ['distress', 'Distress'],
+  ['panic', 'Panic'],
+] as const;
+---
+<nav class="phase-strip" aria-label="The five phases of a bubble">
+  {PHASES.map(([slug, label]) => (
+    <a href={`/pattern/#${slug}`} class={`phase phase-${slug}`}>{label}</a>
+  ))}
+</nav>
