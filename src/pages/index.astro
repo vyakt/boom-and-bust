@@ -2,6 +2,7 @@
 import MapTour from '../components/MapTour.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 <Base title="Boom & Bust — a visual history of financial crashes">
   <section class="hub-hero parchment">
@@ -15,7 +16,7 @@ import Base from '../layouts/Base.astro';
     </p>
     <div class="hub-strip">
       <PhaseStrip />
-      <a class="pattern-link" href="/pattern/">How every bubble works →</a>
+      <a class="pattern-link" href={url("/pattern/")}>How every bubble works →</a>
     </div>
   </section>
 

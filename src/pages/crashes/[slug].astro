@@ -4,6 +4,7 @@ import Fingerprint from '../../components/Fingerprint.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import Base from '../../layouts/Base.astro';
 import type { Point } from '../../lib/chart';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const crashes = await getCollection('crashes');
@@ -41,7 +42,7 @@ const fpSeries = entry.data.dataDir
     </div>
     <footer class="reckoning-nav parchment">
       <PhaseStrip />
-      {next && <a class="next-crash" href={`/crashes/${next.id}/`}>Next crash: {next.data.title} →</a>}
+      {next && <a class="next-crash" href={url(`/crashes/${next.id}/`)}>Next crash: {next.data.title} →</a>}
     </footer>
   </article>
   <script>

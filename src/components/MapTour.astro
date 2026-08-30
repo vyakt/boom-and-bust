@@ -4,6 +4,7 @@ import { feature } from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
 import { TIMELINE } from '../data/timeline';
 import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
 
 const builtIds = new Set((await getCollection('crashes')).map((e) => e.id));
 
@@ -84,7 +85,7 @@ const firstYear = TIMELINE[0].years;
     <p class="side-label">When</p>
     <div class="tour-items">
       {TIMELINE.map((t, i) => {
-        const href = t.slug && builtIds.has(t.slug) ? `/crashes/${t.slug}/` : undefined;
+        const href = t.slug && builtIds.has(t.slug) ? url(`/crashes/${t.slug}/`) : undefined;
         return (
           <div class={`tour-item tier-${t.tier}`} data-idx={i} data-country={t.country}>
             <button type="button" class="tour-row">

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { url } from '../lib/url';
 
 interface Props { title: string; description?: string }
 const {
@@ -23,10 +24,10 @@ const {
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href="/">Boom &amp; Bust</a>
+      <a class="wordmark" href={url("/")}>Boom &amp; Bust</a>
       <nav>
-        <a href="/pattern/">The Pattern</a>
-        <a href="/about/">About</a>
+        <a href={url("/pattern/")}>The Pattern</a>
+        <a href={url("/about/")}>About</a>
       </nav>
     </header>
     <slot />
@@ -34,7 +35,7 @@ const {
       <p>
         An independent visual companion to <em>Manias, Panics, and Crashes</em>
         (Kindleberger, Aliber &amp; McCauley, 8th ed., 2023). All text paraphrased;
-        see <a href="/about/">About</a> for data sources.
+        see <a href={url("/about/")}>About</a> for data sources.
       </p>
     </footer>
   </body>

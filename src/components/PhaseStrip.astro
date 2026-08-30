@@ -1,4 +1,6 @@
 ---
+import { url } from '../lib/url';
+
 const PHASES = [
   ['displacement', 'Displacement'],
   ['boom', 'Boom'],
@@ -9,6 +11,6 @@ const PHASES = [
 ---
 <nav class="phase-strip" aria-label="The five phases of a bubble">
   {PHASES.map(([slug, label]) => (
-    <a href={`/pattern/#${slug}`} class={`phase phase-${slug}`}>{label}</a>
+    <a href={url(`/pattern/#${slug}`)} class={`phase phase-${slug}`}>{label}</a>
   ))}
 </nav>
