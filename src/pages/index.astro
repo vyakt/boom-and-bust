@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Fingerprint from '../components/Fingerprint.astro';
+import MapTour from '../components/MapTour.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
 import { TIMELINE, type TimelineEntry } from '../data/timeline';
 import Base from '../layouts/Base.astro';
@@ -44,6 +45,8 @@ for (const t of TIMELINE) {
       <a class="pattern-link" href="/pattern/">How every bubble works →</a>
     </div>
   </section>
+
+  <MapTour />
 
   <section class="wrap">
     <ol class="spine">

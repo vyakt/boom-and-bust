@@ -164,6 +164,59 @@ a:hover { color: var(--ink); }
 .hub-strip { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
 .pattern-link { font-size: 0.95rem; }
 
+/* ============ Map tour ============ */
+.map-tour {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 76rem;
+  margin: 2.5rem auto 0;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 901px) {
+  .map-tour { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+}
+.map-pane svg { width: 100%; height: auto; display: block; }
+.map-tour .land { fill: #e7ddc4; stroke: var(--ink); stroke-width: 0.4; stroke-opacity: 0.5; }
+.crisis-marker { cursor: pointer; }
+.crisis-marker .dot { fill: var(--oxblood); stroke: var(--paper); stroke-width: 1.2; }
+.crisis-marker .halo { fill: none; stroke: var(--oxblood); stroke-width: 1.2; opacity: 0; }
+/* Enhanced (JS) state: only the tour's current/past markers are solid */
+.tour-enhanced .crisis-marker.is-future .dot { fill: transparent; stroke: var(--oxblood); opacity: 0.45; }
+.tour-enhanced .crisis-marker.is-past .dot { opacity: 0.75; }
+.tour-enhanced .crisis-marker.is-current .dot { fill: var(--oxblood); opacity: 1; }
+.tour-enhanced .crisis-marker.is-current .halo { opacity: 1; animation: halo-pulse 1.8s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes halo-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-enhanced .crisis-marker.is-current .halo { animation: none; opacity: 0.9; transform: scale(1.4); }
+}
+.tour-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+#tour-play {
+  font-size: 0.85rem;
+  line-height: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: var(--parchment);
+  color: var(--ink);
+  cursor: pointer;
+}
+#tour-play:hover { background: var(--oxblood); color: #fff; border-color: var(--oxblood); }
+#tour-slider { flex: 1; accent-color: var(--oxblood); }
+.tour-year { font-family: var(--font-display); font-weight: 700; color: var(--oxblood); min-width: 5.5rem; text-align: right; }
+.tour-card { border: 1px solid rgba(120, 90, 40, 0.3); border-radius: 3px; padding: 1.2rem 1.4rem; }
+.tour-card h3 { margin-bottom: 0.25rem; }
+.tour-blurb { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.tour-card .eyebrow { margin-bottom: 0.3rem; }
+
 /* ============ Timeline spine ============ */
 .spine {
   list-style: none;

@@ -1,0 +1,126 @@
+---
+import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import land110 from 'world-atlas/land-110m.json';
+import { TIMELINE } from '../data/timeline';
+import { getCollection } from 'astro:content';
+
+const builtIds = new Set((await getCollection('crashes')).map((e) => e.id));
+
+const W = 960;
+const H = 470;
+const land = feature(land110 as any, (land110 as any).objects.land) as any;
+const projection = geoNaturalEarth1().fitSize([W, H], land);
+const landPath = geoPath(projection)(land)!;
+
+// Cluster offsets for markers sharing a city (e.g. New York appears four times)
+const RING: Array<[number, number]> = [[0, 0], [12, -8], [12, 8], [-12, 8], [-12, -8], [24, 0]];
+const seen = new Map<string, number>();
+const points = TIMELINE.map((t) => {
+  const [px, py] = projection(t.coords)!;
+  const key = `${Math.round(px)},${Math.round(py)}`;
+  const k = seen.get(key) ?? 0;
+  seen.set(key, k + 1);
+  const [dx, dy] = RING[Math.min(k, RING.length - 1)];
+  return { t, x: px + dx, y: py + dy };
+});
+
+const firstYear = TIMELINE[0].years;
+---
+<section class="map-tour" aria-label="World tour of financial crises">
+  <div class="map-pane">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="World map of 22 financial crises, 1636 to 2022">
+      <path class="land" d={landPath} />
+      {points.map((p, i) => (
+        <g class={`crisis-marker tier-${p.t.tier}`} data-idx={i} transform={`translate(${p.x},${p.y})`}>
+          <circle class="halo" r={p.t.tier === 1 ? 8 : 6} />
+          <circle class="dot" r={p.t.tier === 1 ? 6.5 : 4.5} />
+          <title>{p.t.years} · {p.t.title} ({p.t.place})</title>
+        </g>
+      ))}
+    </svg>
+    <div class="tour-controls">
+      <button id="tour-play" type="button" aria-label="Play the tour">▶</button>
+      <input
+        id="tour-slider"
+        type="range"
+        min="0"
+        max={TIMELINE.length - 1}
+        step="1"
+        value="0"
+        aria-label="Step through crises in time"
+      />
+      <span id="tour-year" class="tour-year">{firstYear}</span>
+    </div>
+    <noscript><style>.tour-controls { display: none; }</style></noscript>
+  </div>
+
+  <aside class="tour-side">
+    {TIMELINE.map((t, i) => {
+      const href = t.slug && builtIds.has(t.slug) ? `/crashes/${t.slug}/` : undefined;
+      return (
+        <article class="tour-card parchment" data-idx={i} hidden={i !== 0}>
+          <p class="eyebrow">{t.years} · {t.place}</p>
+          <h3>{href ? <a href={href}>{t.title}</a> : t.title}</h3>
+          <p class="tour-blurb">{t.blurb}</p>
+          {href
+            ? <a class="entry-cta" href={href}>Read the deep dive →</a>
+            : <span class="entry-soon">{t.tier === 1 ? 'Deep dive coming soon' : 'Episode coming soon'}</span>}
+        </article>
+      );
+    })}
+  </aside>
+</section>
+
+<script>
+  const tour = document.querySelector('.map-tour');
+  const slider = document.getElementById('tour-slider') as HTMLInputElement | null;
+  const playBtn = document.getElementById('tour-play') as HTMLButtonElement | null;
+  const yearEl = document.getElementById('tour-year');
+
+  if (tour && slider && playBtn && yearEl) {
+    const markers = Array.from(tour.querySelectorAll<SVGGElement>('.crisis-marker'));
+    const cards = Array.from(tour.querySelectorAll<HTMLElement>('.tour-card'));
+    const last = markers.length - 1;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    const setIdx = (idx: number) => {
+      const i = Math.max(0, Math.min(last, idx));
+      markers.forEach((m, k) => {
+        m.classList.toggle('is-current', k === i);
+        m.classList.toggle('is-past', k < i);
+        m.classList.toggle('is-future', k > i);
+      });
+      cards.forEach((c, k) => { c.hidden = k !== i; });
+      slider.value = String(i);
+      const card = cards[i]?.querySelector('.eyebrow');
+      yearEl.textContent = card ? (card.textContent ?? '').split('·')[0].trim() : '';
+    };
+
+    const stop = () => {
+      if (timer !== null) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶';
+      playBtn.setAttribute('aria-label', 'Play the tour');
+    };
+
+    const play = () => {
+      if (Number(slider.value) >= last) setIdx(0);
+      timer = setInterval(() => {
+        const next = Number(slider.value) + 1;
+        if (next > last) { stop(); return; }
+        setIdx(next);
+      }, 2600);
+      playBtn.textContent = '❚❚';
+      playBtn.setAttribute('aria-label', 'Pause the tour');
+    };
+
+    playBtn.addEventListener('click', () => (timer === null ? play() : stop()));
+    slider.addEventListener('input', () => { stop(); setIdx(Number(slider.value)); });
+    markers.forEach((m, k) => {
+      m.addEventListener('click', () => { stop(); setIdx(k); });
+    });
+
+    tour.classList.add('tour-enhanced');
+    setIdx(0);
+  }
+</script>
