@@ -1,0 +1,4 @@
+*.pdf
+.superpowers/
+node_modules/
+dist/
