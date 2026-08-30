@@ -36,13 +36,15 @@ export function buildChart(
   opts: ChartOptions = {},
 ): ChartModel {
   if (series.length < 2) throw new Error('buildChart: series needs at least 2 points');
+  const sorted = [...series].sort((a, b) => toTime(a.date) - toTime(b.date));
   const width = opts.width ?? 720;
   const height = opts.height ?? 400;
   const m = opts.margin ?? { top: 28, right: 20, bottom: 36, left: 56 };
   const inner = { left: m.left, right: width - m.right, top: m.top, bottom: height - m.bottom };
 
-  const times = series.map((p) => toTime(p.date));
-  const [lo, hi] = extent(series, (p) => p.value) as [number, number];
+  const times = sorted.map((p) => toTime(p.date));
+  const [lo, hi] = extent(sorted, (p) => p.value) as [number, number];
+  if (opts.log && lo <= 0) throw new Error('buildChart: log scale requires positive values');
   const x = scaleUtc().domain([times[0], times[times.length - 1]]).range([inner.left, inner.right]);
   const y = (opts.log ? scaleLog() : scaleLinear())
     .domain([lo * 0.9, hi * 1.05])
@@ -51,7 +53,7 @@ export function buildChart(
   const linePath = d3Line<Point>()
     .x((p) => x(toTime(p.date)))
     .y((p) => y(p.value))
-    .curve(curveMonotoneX)(series)!;
+    .curve(curveMonotoneX)(sorted)!;
 
   const clampX = (t: number) => Math.max(inner.left, Math.min(inner.right, x(t)));
   const bands: Band[] = phases.map((ph, i) => {
@@ -61,7 +63,7 @@ export function buildChart(
   });
 
   const nearest = (t: number) =>
-    series.reduce((a, b) => (Math.abs(toTime(b.date) - t) < Math.abs(toTime(a.date) - t) ? b : a));
+    sorted.reduce((a, b) => (Math.abs(toTime(b.date) - t) < Math.abs(toTime(a.date) - t) ? b : a));
   const markers: Marker[] = events.map((e, i) => {
     const t = toTime(e.date);
     return { x: clampX(t), y: y(nearest(t).value), label: e.label, step: e.step ?? i };

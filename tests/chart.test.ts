@@ -62,3 +62,24 @@ test('log scale accepts positive-only data and YYYY-MM dates work', () => {
 test('throws on fewer than 2 points', () => {
   expect(() => buildChart([{ date: '2020-01-01', value: 1 }])).toThrow();
 });
+
+test('unsorted input produces the same linePath as sorted equivalent', () => {
+  const unsorted: Point[] = [
+    { date: '1932-07-01', value: 41 },
+    { date: '1927-01-01', value: 100 },
+    { date: '1929-09-01', value: 381 },
+    { date: '1928-01-01', value: 200 },
+    { date: '1931-01-01', value: 150 },
+  ];
+  const mSorted = buildChart(series);
+  const mUnsorted = buildChart(unsorted);
+  expect(mUnsorted.linePath).toBe(mSorted.linePath);
+});
+
+test('log scale throws on non-positive values', () => {
+  const withZero = [
+    { date: '2020-01-01', value: 100 },
+    { date: '2021-01-01', value: 0 },
+  ];
+  expect(() => buildChart(withZero, [], [], { log: true })).toThrow('buildChart: log scale requires positive values');
+});
