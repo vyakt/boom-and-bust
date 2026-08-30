@@ -1,0 +1,120 @@
+---
+title: 'Japan’s Twin Bubbles'
+years: '1985–2003'
+tagline: 'Stocks and land inflate together, then deflate for a decade'
+order: 5
+dataDir: 'japan'
+stat: { value: '−80%', label: 'Nikkei 225, December 1989 peak to April 2003 trough' }
+phases:
+  - { name: displacement, from: '1985-09-01', to: '1986-12-31', step: 0 }
+  - { name: boom, from: '1987-01-01', to: '1988-12-31', step: 1 }
+  - { name: euphoria, from: '1989-01-01', to: '1989-12-29', step: 2 }
+  - { name: distress, from: '1990-01-01', to: '1990-09-30', step: 3 }
+  - { name: panic, from: '1990-10-01', to: '2003-04-30', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramJapan from '../../components/diagrams/DiagramJapan.astro';
+import series from '../../data/japan/series.json';
+
+## The Setup
+
+The displacement was diplomatic. At the Plaza Accord in September 1985,
+Japan agreed to let the yen soar to shrink America’s trade deficit — and
+the yen promptly doubled against the dollar. Terrified of an
+endaka recession in its export machine, the Bank of Japan cut its discount
+rate to a then-unheard-of 2.5% and left it there for two years while the
+economy boomed.
+
+The cheap money met a financial system built to amplify it. Japanese banks
+lent against land — and Japanese land “never fell.” Corporations, flush
+with cheap capital, ran zaitech trading books beside their factories.
+Banks and industrial groups held each other’s shares, and regulators
+counted the unrealized gains as bank capital.
+
+<DiagramJapan />
+
+At the top, the grounds of the Imperial Palace were notionally worth more
+than California, and Tokyo golf-club memberships traded like securities —
+with their own listed index.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '1985-09-30', label: 'Plaza Accord', step: 0 },
+        { date: '1987-02-28', label: 'Discount rate 2.5%', step: 1 },
+        { date: '1989-12-29', label: 'Peak: 38,916', step: 2 },
+        { date: '1990-08-31', label: 'BOJ at 6%', step: 3 },
+        { date: '1997-11-30', label: 'Yamaichi fails', step: 4 },
+        { date: '2003-04-30', label: 'Trough: 7,608', step: 4 },
+      ]}
+      title="Nikkei 225, monthly, 1980–2003"
+      source="Nikkei via FRED (NIKKEI225)"
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 1985–86</h3>
+      <p>
+        The soaring yen is supposed to slow Japan down. Instead, emergency
+        interest rates redirect the export machine’s savings into assets at
+        home. The correction becomes the accelerant.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, 1987–88</h3>
+      <p>
+        Tokyo shrugs off Black Monday in a week — proof, it seems, that
+        Japanese finance plays by better rules. Land collateral, zaitech
+        profits, and cross-holdings compound; the Nikkei doubles while
+        Japanese earnings grow a fraction of that.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, 1989</h3>
+      <p>
+        Price-earnings ratios above 60 are explained away with new
+        arithmetic — hidden assets, land values, uniquely Japanese growth.
+        On the year’s final trading day the Nikkei prints 38,916, a number
+        that will hang over Japan for thirty-four years.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, 1990</h3>
+      <p>
+        A new BOJ governor raises rates five times to 6% to kill the land
+        bubble specifically. Stocks fall 40% in a year, but land barely
+        moves at first — and because land is the collateral, the banking
+        system still looks solvent. The rot spreads out of sight.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>The long deflation, 1990–2003</h3>
+      <p>
+        There is no Black Thursday — just thirteen years of lower highs.
+        Land follows stocks down; borrowers become zombies rolled over by
+        banks whose capital was the bubble itself; Yamaichi, a Big Four
+        broker, fails in 1997. The Nikkei bottoms at 7,608 in April 2003,
+        eighty percent below the peak.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="−80%" label="Nikkei, 1989 peak to 2003 trough" />
+  <StatCallout value="34 yrs" label="until the 1989 peak was regained (2024)" />
+  <StatCallout value="2.5%" label="the emergency rate that lit the fuse" />
+</div>
+
+Japan’s crash is the book’s great counterexample to 1929: the authorities
+did eventually lend freely, nobody queued outside banks, and the price was
+paid instead in decades — deflation, zombie firms, and a lost generation
+of growth. A credit bubble collateralized on land does its damage slowly,
+through the banking system’s balance sheets, whether or not anyone
+panics on a single famous day.
