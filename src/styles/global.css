@@ -159,30 +159,84 @@ a:hover { color: var(--ink); }
 .next-crash { font-family: var(--font-display); font-size: 1.15rem; }
 
 /* ============ Hub ============ */
-.hub-hero { padding: 5rem 1.25rem 3.5rem; text-align: center; }
-.hub-hero .lede { max-width: 58ch; margin: 0 auto 1.8rem; font-size: 1.15rem; }
+.hub-hero { padding: 3rem 1.25rem 2.5rem; text-align: center; }
+.hub-hero .lede { max-width: 58ch; margin: 0 auto 1.4rem; font-size: 1.1rem; }
 .hub-strip { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
 .pattern-link { font-size: 0.95rem; }
-.timeline-heading { margin: 3rem 0 1.5rem; text-align: center; }
-.timeline { list-style: none; margin: 0 auto; padding: 0; max-width: 46rem; display: grid; gap: 1rem; }
-.timeline-entry {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr auto;
-  gap: 1rem;
-  align-items: center;
-  padding: 1.2rem 1.4rem;
+
+/* ============ Timeline spine ============ */
+.spine {
+  list-style: none;
+  margin: 3rem auto 0;
+  padding: 0;
+  position: relative;
+  max-width: 64rem;
+}
+.spine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.1rem;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.45;
+}
+.spine-entry { position: relative; padding: 0 0 2.2rem 3rem; }
+.node {
+  position: absolute;
+  left: 1.1rem;
+  top: 1.5rem;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--oxblood);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.spine-entry.tier-2 .node { width: 10px; height: 10px; }
+.spine-card {
   border: 1px solid rgba(120, 90, 40, 0.3);
   border-radius: 3px;
+  padding: 1.1rem 1.4rem;
 }
-.timeline-entry.tier-2 { opacity: 0.92; }
-.entry-years { font-family: var(--font-display); font-weight: 700; color: var(--oxblood); }
-.entry-main h3 { margin-bottom: 0.2rem; }
-.entry-main p { margin: 0 0 0.3rem; font-size: 0.95rem; color: var(--ink-soft); }
+.spine-entry.tier-2 .spine-card { opacity: 0.93; }
+.entry-years {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--oxblood);
+  margin-bottom: 0.15rem;
+}
+.spine-card h3 { margin-bottom: 0.2rem; }
+.spine-card p { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .entry-cta { font-size: 0.9rem; }
 .entry-soon { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); }
+.era-marker { position: relative; padding: 0.5rem 0 2rem 3rem; }
+.era-chip {
+  display: inline-block;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid rgba(120, 90, 40, 0.45);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+@media (min-width: 900px) {
+  .spine::before { left: 50%; }
+  .spine-entry { width: 50%; padding: 0 2.6rem 2.5rem 0; }
+  .spine-entry .node { left: auto; right: 0; transform: translate(50%, -50%); }
+  .spine-entry.side-right { margin-left: 50%; padding: 0 0 2.5rem 2.6rem; }
+  .spine-entry.side-right .node { right: auto; left: 0; transform: translate(-50%, -50%); }
+  .era-marker { text-align: center; padding: 0.5rem 0 2.2rem; }
+  .era-marker .era-chip { position: relative; }
+}
 @media (max-width: 640px) {
-  .timeline-entry { grid-template-columns: 1fr; }
-  .timeline-entry .fingerprint { display: none; }
+  .spine-card .fingerprint { display: none; }
 }
 
 /* ============ Pattern page ============ */

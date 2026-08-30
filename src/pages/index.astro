@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Fingerprint from '../components/Fingerprint.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
-import { TIMELINE } from '../data/timeline';
+import { TIMELINE, type TimelineEntry } from '../data/timeline';
 import Base from '../layouts/Base.astro';
 import type { Point } from '../lib/chart';
 
@@ -11,6 +11,23 @@ const seriesModules = import.meta.glob<Point[]>('../data/*/series.json', {
   eager: true,
   import: 'default',
 });
+
+type SpineItem =
+  | { kind: 'era'; label: string }
+  | { kind: 'entry'; t: TimelineEntry; side: 'left' | 'right' };
+
+const spine: SpineItem[] = [];
+let lastEra = '';
+let entryCount = 0;
+for (const t of TIMELINE) {
+  const era = `${t.years.match(/\d{4}/)![0].slice(0, 2)}00s`;
+  if (era !== lastEra) {
+    spine.push({ kind: 'era', label: era });
+    lastEra = era;
+  }
+  spine.push({ kind: 'entry', t, side: entryCount % 2 === 0 ? 'left' : 'right' });
+  entryCount += 1;
+}
 ---
 <Base title="Boom & Bust — a visual history of financial crashes">
   <section class="hub-hero parchment">
@@ -29,22 +46,32 @@ const seriesModules = import.meta.glob<Point[]>('../data/*/series.json', {
   </section>
 
   <section class="wrap">
-    <h2 class="timeline-heading">Four centuries of crashes</h2>
-    <ol class="timeline">
-      {TIMELINE.map((t) => {
+    <ol class="spine">
+      {spine.map((item) => {
+        if (item.kind === 'era') {
+          return (
+            <li class="era-marker">
+              <span class="era-chip parchment">{item.label}</span>
+            </li>
+          );
+        }
+        const { t, side } = item;
         const href = t.slug && builtIds.has(t.slug) ? `/crashes/${t.slug}/` : undefined;
         const series = t.dataDir ? seriesModules[`../data/${t.dataDir}/series.json`] : undefined;
         return (
-          <li class={`timeline-entry parchment tier-${t.tier}`}>
-            <span class="entry-years">{t.years}</span>
-            <div class="entry-main">
+          <li class={`spine-entry side-${side} tier-${t.tier}`}>
+            <span class="node" aria-hidden="true"></span>
+            <div class="spine-card parchment">
+              <span class="entry-years">{t.years}</span>
               <h3>{href ? <a href={href}>{t.title}</a> : t.title}</h3>
               <p>{t.blurb}</p>
-              {href
-                ? <a class="entry-cta" href={href}>Read the deep dive →</a>
-                : <span class="entry-soon">{t.tier === 1 ? 'Deep dive coming soon' : 'Episode coming soon'}</span>}
+              <div class="card-foot">
+                {href
+                  ? <a class="entry-cta" href={href}>Read the deep dive →</a>
+                  : <span class="entry-soon">{t.tier === 1 ? 'Deep dive coming soon' : 'Episode coming soon'}</span>}
+                {series && <Fingerprint series={series} />}
+              </div>
             </div>
-            {series && <Fingerprint series={series} />}
           </li>
         );
       })}
