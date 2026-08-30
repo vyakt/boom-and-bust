@@ -52,7 +52,12 @@ const firstYear = TIMELINE[0].years;
       />
       <span id="tour-year" class="tour-year">{firstYear}</span>
     </div>
-    <noscript><style>.tour-controls { display: none; }</style></noscript>
+    <noscript><style>
+      .tour-controls { display: none; }
+      /* Without JS the tour can't run: show every crisis card as a plain list */
+      .tour-card[hidden] { display: block; }
+      .tour-side { display: grid; gap: 1rem; }
+    </style></noscript>
   </div>
 
   <aside class="tour-side">
