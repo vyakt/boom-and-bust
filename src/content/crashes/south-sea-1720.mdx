@@ -1,0 +1,121 @@
+---
+title: 'The South Sea Bubble'
+years: '1719–1721'
+tagline: 'A debt conversion becomes a national mania — Sir Isaac Newton included'
+order: 3
+dataDir: 'south-sea'
+stat: { value: '−84%', label: 'South Sea stock, June to December 1720' }
+phases:
+  - { name: displacement, from: '1719-12-01', to: '1720-03-31', step: 0 }
+  - { name: boom, from: '1720-04-01', to: '1720-05-31', step: 1 }
+  - { name: euphoria, from: '1720-06-01', to: '1720-06-24', step: 2 }
+  - { name: distress, from: '1720-06-25', to: '1720-08-31', step: 3 }
+  - { name: panic, from: '1720-09-01', to: '1720-12-31', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramSouthSea from '../../components/diagrams/DiagramSouthSea.astro';
+import series from '../../data/south-sea/series.json';
+
+## The Setup
+
+London watched Paris mint millionnaires through 1719 with a mixture of
+horror and envy — the displacement here was partly Law himself. Britain’s
+version arrived dressed as public finance: the South Sea Company, whose
+trade with South America was mostly notional, offered to take over the
+unwieldy national debt, swapping government annuities for its own shares.
+
+The arithmetic gave the scheme its engine. The conversion terms were fixed
+in nominal debt, so the higher the share price, the fewer shares it cost
+the company to retire each pound of annuities — the surplus shares were
+pure profit for insiders. Everyone connected to the scheme therefore
+needed the price to rise, and the company made sure it did.
+
+<DiagramSouthSea />
+
+Subscriptions ran on 10–20% down. The company’s in-house Sword Blade Bank
+lent cash against South Sea stock so buyers could subscribe again. Bribes
+in free shares seated the scheme comfortably in Parliament.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '1720-04-14', label: 'First money subscription', step: 1 },
+        { date: '1720-06-24', label: 'Peak: £1,050', step: 2 },
+        { date: '1720-08-18', label: 'Bubble Act writs fly', step: 3 },
+        { date: '1720-09-24', label: 'Sword Blade stops payment', step: 4 },
+        { date: '1720-12-01', label: 'Parliament’s inquest opens', step: 4 },
+      ]}
+      title="South Sea Company stock, £, December 1719 – March 1721"
+      source="Neal (1990); Frehen, Goetzmann & Rouwenhorst (2013)"
+      log={true}
+      reconstruction={true}
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, winter 1719–20</h3>
+      <p>
+        The company outbids the Bank of England for the debt conversion,
+        greasing the vote with share options for ministers. The stock, £128
+        in January, is already moving before the Act passes.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, April–May 1720</h3>
+      <p>
+        Four subscription rounds on easy installments, plus company loans
+        against its own stock, manufacture the demand the scheme’s
+        arithmetic requires. Imitators multiply — bubble companies for
+        insuring horses and “an undertaking of great advantage, but nobody
+        to know what it is.”
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, June 1720</h3>
+      <p>
+        The stock touches £1,050 midsummer. Newton, who had sold in April at
+        a solid profit, reportedly buys back near the top — the origin of
+        his lament that he could calculate the motions of heavenly bodies,
+        but not the madness of people.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, July–August 1720</h3>
+      <p>
+        The Bubble Act — passed in June to protect the South Sea scheme from
+        competitors — is enforced in August, and the writs prick the whole
+        market. Investors selling rival shares to meet calls must sell South
+        Sea too. The tide turns quietly, then all at once.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, autumn 1720</h3>
+      <p>
+        September breaks the price from £775 toward £190; the Sword Blade
+        Bank stops payment on the 24th, taking the credit machine with it.
+        Goldsmiths and country banks fail down the chain. By December
+        Parliament wants blood, and gets it.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="8×" label="January to June 1720" />
+  <StatCallout value="−84%" label="June peak to December" />
+  <StatCallout value="105 yrs" label="the Bubble Act constrains joint-stock companies" />
+</div>
+
+Parliament confiscated the directors’ estates, and Robert Walpole built a
+career — and effectively the office of Prime Minister — on screening the
+establishment from the fallout. The deeper legacy was the Bubble Act
+itself: England answered its first stock mania by outlawing the corporate
+form for a century. The pattern the book traces was already complete —
+including the reflex, after every crash, to ban the last bubble’s
+machinery rather than the credit dynamics beneath it.
