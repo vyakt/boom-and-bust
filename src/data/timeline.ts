@@ -19,7 +19,7 @@ export const TIMELINE: TimelineEntry[] = [
   { years: "1921–32", title: "The Great Crash", slug: "1929-wall-street", dataDir: "1929", tier: 1, blurb: "Call loans feed the Coolidge bull market until October 1929; the Dow loses 89% and takes 25 years to recover." },
   { years: "1920s–31", title: "The German Credit Wave", tier: 2, blurb: "Reparations, US loans, and a fragile banking system make Central Europe the epicenter of 1931." },
   { years: "1982", title: "The LDC Debt Crisis", tier: 2, blurb: "Petrodollars recycled to developing countries stop flowing; Mexico’s August default opens a lost decade." },
-  { years: "1985–90", title: "Japan's Twin Bubbles", tier: 1, blurb: "Land under the Imperial Palace outvalues California; the Nikkei’s 1989 peak stands unbeaten for 34 years." },
+  { years: "1985–90", title: "Japan’s Twin Bubbles", tier: 1, blurb: "Land under the Imperial Palace outvalues California; the Nikkei’s 1989 peak stands unbeaten for 34 years." },
   { years: "1987", title: "Black Monday", tier: 2, blurb: "Portfolio insurance turns a bad week into −23% in a single day — the largest one-day crash on record." },
   { years: "1980s–90s", title: "The US S&L Crisis", tier: 2, blurb: "Deregulated thrifts gamble for resurrection with insured deposits; over a thousand fail." },
   { years: "1990–94", title: "The Nordic Banking Crises", tier: 1, blurb: "Financial liberalization lights property booms in Finland, Sweden, and Norway; all three banking systems burn." },
@@ -29,5 +29,5 @@ export const TIMELINE: TimelineEntry[] = [
   { years: "2002–09", title: "The Global Financial Crisis", tier: 1, blurb: "Subprime mortgages, securitized and leveraged, take down Wall Street; the lender of last resort goes global." },
   { years: "2008–11", title: "Iceland & Ireland", tier: 2, blurb: "Two small countries let their banks outgrow their economies eightfold; both learn what \"too big to save\" means." },
   { years: "2018–22", title: "The Crypto Mania", slug: "crypto-2022", dataDir: "crypto", tier: 1, blurb: "Digital scarcity plus leverage plus stablecoin alchemy: a $3 trillion market round-trips in two years." },
-  { years: "2021–", title: "China's Real Estate Long Squeeze", tier: 2, blurb: "The biggest asset class on earth — Chinese property — meets three red lines; Evergrande is only the start." },
+  { years: "2021–", title: "China’s Real Estate Long Squeeze", tier: 2, blurb: "The biggest asset class on earth — Chinese property — meets three red lines; Evergrande is only the start." },
 ];
