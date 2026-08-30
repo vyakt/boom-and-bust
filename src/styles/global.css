@@ -1,0 +1,85 @@
+/* ============ Tokens ============ */
+:root {
+  --paper: #f4efe6;
+  --parchment: #efe4cc;
+  --ink: #1a1712;
+  --oxblood: #8a2e2e;
+  --forest: #2e4a3d;
+  --brass: #b98c3a;
+  --ph-displacement: #4a7fb5;
+  --ph-boom: #4aa578;
+  --ph-euphoria: #d9a53a;
+  --ph-distress: #d97b3a;
+  --ph-panic: #c0392b;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-text: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --ink-soft: rgba(26, 23, 18, 0.7);
+  --ink-faint: rgba(26, 23, 18, 0.12);
+  /* fine paper grain — subtle, for reading surfaces */
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.46 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* aged parchment stains — heavy, for heroes/dividers/callouts only */
+  --tex-parchment: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.015' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.18 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ Base ============ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: var(--tex-grain);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 900; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+a { color: var(--oxblood); }
+a:hover { color: var(--ink); }
+
+/* ============ Parchment surfaces (heroes, dividers, callouts only) ============ */
+.parchment {
+  position: relative;
+  background-color: var(--parchment);
+  background-image: var(--tex-parchment);
+}
+.parchment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(120, 90, 40, 0.25) 100%);
+}
+.parchment > * { position: relative; z-index: 1; }
+
+/* ============ Utilities ============ */
+.eyebrow {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  margin: 0 0 0.6em;
+}
+.prose { max-width: 68ch; margin-inline: auto; padding-inline: 1.25rem; }
+.prose p { margin: 0 0 1.1em; }
+.divider { height: 3.5rem; margin: 2.5rem 0; }
+.wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+/* ============ Header / footer ============ */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--ink-faint);
+}
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.site-header nav { display: flex; gap: 1.2rem; font-size: 0.95rem; }
+.site-footer { margin-top: 4rem; padding: 2rem 1.25rem; font-size: 0.9rem; color: var(--ink-soft); }
+.site-footer p { max-width: 60ch; margin: 0 auto; text-align: center; }
