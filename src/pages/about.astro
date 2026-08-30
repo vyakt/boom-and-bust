@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About · Boom & Bust">
+  <section class="hero parchment" style="padding: 4.5rem 1.25rem 3rem; text-align: center;">
+    <h1>About this site</h1>
+  </section>
+  <div class="prose" style="padding-top: 2.5rem;">
+    <h2>The book</h2>
+    <p>
+      This site is an independent visual companion to
+      <em>Manias, Panics, and Crashes: A History of Financial Crises</em>, 8th edition (2023),
+      by Charles P. Kindleberger, Robert Z. Aliber, and Robert N. McCauley. The framing —
+      Minsky’s crisis model applied to four centuries of history — is the book’s.
+      All text on this site is paraphrased in our own words; nothing here substitutes
+      for reading the book, which is warmly recommended.
+    </p>
+    <h2>The data</h2>
+    <p>
+      Modern price series are genuine public market data; each chart names its source
+      in the caption. Series for early episodes are published academic reconstructions
+      and are labeled as such. Where no trustworthy series exists, we draw the mechanics
+      instead of inventing a curve.
+    </p>
+    <h2>Colophon</h2>
+    <p>
+      Built with Astro, D3 (build-time SVG), and GSAP ScrollTrigger. Type is Playfair Display
+      and Source Serif 4. The parchment is procedural — SVG turbulence noise, no images.
+      Nothing on this site is investment advice.
+    </p>
+  </div>
+</Base>

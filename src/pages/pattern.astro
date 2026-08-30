@@ -1,0 +1,66 @@
+---
+import PhaseStrip from '../components/PhaseStrip.astro';
+import Base from '../layouts/Base.astro';
+
+const PHASES = [
+  {
+    id: 'displacement',
+    name: '1 · Displacement',
+    text: 'Every mania starts with something real: a new technology, a war ending, a deregulation, a discovery. The displacement changes what the future looks like, and it genuinely justifies higher prices for something — railways, land, dot-coms, digital money. The error never lies in the story itself. It lies in what credit does with the story next.',
+  },
+  {
+    id: 'boom',
+    name: '2 · Boom',
+    text: 'Money starts flowing toward the opportunity, and the financial system amplifies it. Banks lend against the rising asset; new credit instruments appear as if on schedule — call loans in 1928, securitized subprime in 2005, perpetual futures in 2020. Rising prices make the loans look safe, which justifies more loans, which raise prices. The feedback loop is the engine of every bubble.',
+  },
+  {
+    id: 'euphoria',
+    name: '3 · Euphoria',
+    text: 'Speculation detaches from the original story. Assets are bought purely to be resold to someone else at a higher price — the "greater fool" stage. Kindleberger’s summary of the psychology: there is nothing so disturbing to one’s well-being and judgment as to see a friend get rich. Outsiders flood in, leverage climbs, frauds flourish unseen, and the smart money quietly begins to leave.',
+  },
+  {
+    id: 'distress',
+    name: '4 · Distress',
+    text: 'Somewhere near the top, the flow of new money slows. Insiders are selling; the marginal buyer is fully invested and fully borrowed. Prices stall, and the arithmetic that only worked while prices rose starts to fail: interest exceeds rental income, margin calls arrive, refinancing gets harder. A firm fails somewhere — often a fraud exposed by the tide going out — and everyone starts watching everyone else.',
+  },
+  {
+    id: 'panic',
+    name: '5 · Panic',
+    text: 'The rush for the exit. Everyone tries to swap assets for money at once, and the credit that inflated prices on the way up vanishes on the way down. Prices collapse until buyers of last resort appear — or until a lender of last resort steps in to stop the spiral, the remedy the book spends its second half debating: rescue too readily and you breed the next mania; refuse and you get 1931.',
+  },
+];
+---
+<Base title="The Anatomy of a Crash · Boom & Bust">
+  <section class="hero parchment" style="padding: 4.5rem 1.25rem 3rem; text-align: center;">
+    <p class="eyebrow">The Pattern</p>
+    <h1>The Anatomy of a Crash</h1>
+    <p class="tagline">Hyman Minsky’s five phases, applied to four centuries by Charles Kindleberger</p>
+    <div style="display: flex; justify-content: center; margin-top: 1rem;"><PhaseStrip /></div>
+  </section>
+
+  <div class="prose" style="padding-top: 2.5rem;">
+    <p>
+      The crashes on this site happened in different centuries, in different countries,
+      to different assets — tulip bulbs, colonial shares, railway stock, houses, tokens.
+      The book’s central claim is that they are the same event, wearing different costumes.
+      The sequence below is the template; every deep dive on this site maps its story onto it.
+    </p>
+
+    {PHASES.map((p) => (
+      <section id={p.id} class="phase-section">
+        <h2><span class={`phase-dot dot-${p.id}`}></span>{p.name}</h2>
+        <p>{p.text}</p>
+      </section>
+    ))}
+
+    <section class="phase-section">
+      <h2>And then it happens again</h2>
+      <p>
+        The aftermath brings regulation, sobriety, and vows of never again — which last
+        roughly a generation, the time it takes for the people who remember to retire.
+        Credit is a hardy perennial; so, therefore, is the crash. The only variables are
+        which asset, whose money, and how far the contagion spreads.
+      </p>
+    </section>
+  </div>
+</Base>
