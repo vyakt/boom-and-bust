@@ -1093,11 +1093,11 @@ git commit -m "feat: episode page for China's property squeeze — every timelin
 
 - [ ] **Step 1: Fetch and convert**
 
-`$SCRATCH` = the session scratchpad directory. The NBER Dow series is the same source already used for the 1929 flagship and covers 1885–1937.
+`$SCRATCH` = the session scratchpad directory. The NBER Dow table on FRED is split across sibling series: M1109AUSM293NNBR covers 1897-01 to 1916-09 (use this one for 1907), while M1109BUSM293NNBR — used by the 1929 flagship — starts only in 1914-12.
 
 ```bash
 mkdir -p src/data/1907
-curl -sL "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M1109BUSM293NNBR" -o "$SCRATCH/dji1907.csv"
+curl -sL "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M1109AUSM293NNBR" -o "$SCRATCH/dji1907.csv"
 head -2 "$SCRATCH/dji1907.csv"
 node scripts/csv-to-series.mjs "$SCRATCH/dji1907.csv" --col 1 --monthly --from 1903-01-01 --to 1912-12-31 > src/data/1907/series.json
 ```
@@ -1126,9 +1126,9 @@ Expected: ~120 points and a drawdown in the thirties. **Record the printed `−N
 
 - Series: Dow Jones Industrial Average (NBER historical series), monthly,
   1903-01 to 1912-12.
-- Source: NBER via FRED, series M1109BUSM293NNBR,
-  https://fred.stlouisfed.org/graph/fredgraph.csv?id=M1109BUSM293NNBR —
-  the same series used for the 1929 flagship page.
+- Source: NBER via FRED, series M1109AUSM293NNBR,
+  https://fred.stlouisfed.org/graph/fredgraph.csv?id=M1109AUSM293NNBR —
+  the 1897–1916 sibling of the series used by the 1929 flagship page.
 - Retrieved: 2026-08-30 via `scripts/csv-to-series.mjs --col 1 --monthly`.
 - Notes: monthly observations, so the chart shows the shape of the 1906–07
   decline rather than the daily extremes of October 1907. The drawdown
@@ -1151,7 +1151,7 @@ import series from '../../data/1907/series.json';
     { date: '1907-10-22', label: 'Knickerbocker suspends' },
   ]}
   title="Dow Jones Industrial Average (NBER series), monthly, 1903–1912"
-  source="NBER via FRED (M1109BUSM293NNBR)"
+  source="NBER via FRED (M1109AUSM293NNBR)"
 />
 ```
 
