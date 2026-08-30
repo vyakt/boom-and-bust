@@ -4,8 +4,9 @@ years: '1906–1908'
 tagline: 'A cornering scheme fails, and a private banker becomes the central bank'
 order: 5
 place: 'New York'
+dataDir: '1907'
 stats:
-  - { value: '−37%', label: 'peak-to-trough fall in US share prices' }
+  - { value: '−44%', label: 'peak-to-trough fall in US share prices' }
   - { value: '$25m', label: 'Morgan''s pooled rescue for the trusts, in days' }
   - { value: '1913', label: 'the Federal Reserve Act this panic produced' }
 phases: [boom, distress, panic]
@@ -19,6 +20,20 @@ loop:
   feedback: 'rising stocks made the loans look safe'
   caption: 'Trust companies took deposits like banks but kept a fraction of the reserves, and lent the difference into the stock market. Nothing stood behind them but confidence — and in October 1907, confidence was withdrawn in person, in queues.'
 ---
+
+import Chart from '../../components/Chart.astro';
+import series from '../../data/1907/series.json';
+
+<Chart
+  series={series}
+  events={[
+    { date: '1906-04-18', label: 'San Francisco earthquake' },
+    { date: '1907-10-16', label: 'United Copper corner fails' },
+    { date: '1907-10-22', label: 'Knickerbocker suspends' },
+  ]}
+  title="Dow Jones Industrial Average (NBER series), monthly, 1903–1912"
+  source="NBER via FRED (M1109AUSM293NNBR)"
+/>
 
 The San Francisco earthquake of 1906 had drained gold from New York to pay
 insurance claims, leaving the money market tight for a year. Into that
