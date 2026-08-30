@@ -1,0 +1,122 @@
+---
+title: 'The Mississippi Bubble'
+years: '1716–1721'
+tagline: "John Law prints the money that buys his own company's shares"
+order: 2
+dataDir: 'mississippi'
+stat: { value: '−90%', label: 'Compagnie des Indes, December 1719 to December 1720' }
+phases:
+  - { name: displacement, from: '1719-01-01', to: '1719-06-30', step: 0 }
+  - { name: boom, from: '1719-07-01', to: '1719-10-31', step: 1 }
+  - { name: euphoria, from: '1719-11-01', to: '1720-01-31', step: 2 }
+  - { name: distress, from: '1720-02-01', to: '1720-05-20', step: 3 }
+  - { name: panic, from: '1720-05-21', to: '1720-12-31', step: 4 }
+---
+import Chart from '../../components/Chart.astro';
+import StatCallout from '../../components/StatCallout.astro';
+import DiagramMississippi from '../../components/diagrams/DiagramMississippi.astro';
+import series from '../../data/mississippi/series.json';
+
+## The Setup
+
+France came out of Louis XIV's wars effectively bankrupt, and into that
+opening walked John Law — Scottish gambler, duelist, and the most original
+monetary mind of his age. His theory was genuinely ahead of its time: money
+is a means of exchange, not a store of silver, so a paper currency managed
+by a bank could revive trade where coin shortage strangled it.
+
+The Regent let him try. Law's Banque Générale (1716) became the Banque
+Royale; his Compagnie d'Occident took the Mississippi colonial concession,
+then swallowed the rival trading companies, the tobacco monopoly, the mint,
+and the entire national tax farm. By late 1719 one enterprise — bank and
+conglomerate under one man — issued France's money and collected France's
+taxes.
+
+<DiagramMississippi />
+
+Shares could be paid for in depreciated government paper, in installments,
+with each new issue priced above the last. The crowd in the Rue
+Quincampoix invented a new word for what the shares made them:
+millionnaire.
+
+<div class="scrolly">
+  <div class="scrolly-figure">
+    <Chart
+      series={series}
+      phases={frontmatter.phases}
+      events={[
+        { date: '1719-08-01', label: 'Company takes the tax farms', step: 1 },
+        { date: '1719-12-01', label: '≈10,000 livres', step: 2 },
+        { date: '1720-03-01', label: 'Bank pegs the price', step: 3 },
+        { date: '1720-05-21', label: 'Deflation decree', step: 4 },
+        { date: '1720-12-01', label: 'Law flees France', step: 4 },
+      ]}
+      title="Compagnie des Indes share price, livres, 1719–1720"
+      source="Garber (1990)"
+      log={true}
+      reconstruction={true}
+    />
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="0">
+      <h3>Displacement, 1716–mid-1719</h3>
+      <p>
+        Paper money works: trade revives, rates fall, and the state's debts
+        become manageable. The System is, for a moment, exactly the reform
+        France needed — which is what makes what follows so seductive.
+      </p>
+    </div>
+    <div class="step" data-step="1">
+      <h3>Boom, summer–autumn 1719</h3>
+      <p>
+        Each acquisition justifies a new share issue; each issue is payable
+        in installments that let buyers control ten shares with the cash for
+        one. From 500 livres in May, the price passes 6,000 by October.
+      </p>
+    </div>
+    <div class="step" data-step="2">
+      <h3>Euphoria, winter 1719–20</h3>
+      <p>
+        Near 10,000 livres, the company is notionally worth more than all
+        the coin in Europe. Dukes and chambermaids alike are millionnaires;
+        the Rue Quincampoix charges rent by the hour for a table to trade on.
+      </p>
+    </div>
+    <div class="step" data-step="3">
+      <h3>Distress, spring 1720</h3>
+      <p>
+        Winners start converting paper into land, jewels, and foreign coin.
+        Law's answer is the fatal one: the bank guarantees the share price
+        near 9,000 livres — printing money to buy stock. The bubble stops
+        being in shares and starts being in the currency itself; prices in
+        Paris shops nearly double.
+      </p>
+    </div>
+    <div class="step" data-step="4">
+      <h3>Panic, May–December 1720</h3>
+      <p>
+        The May 21 decree, meant to deflate gently by halving notes and
+        shares in steps, instead announces that the money is elastic — in
+        the wrong direction. Runs on the bank follow, price controls fail,
+        and by December the shares have lost ninety percent. Law leaves
+        France with a coach and his life.
+      </p>
+    </div>
+  </div>
+</div>
+
+## The Reckoning
+
+<div class="stats">
+  <StatCallout value="20×" label="share price rise, May to December 1719" />
+  <StatCallout value="≈2×" label="Paris prices during the peg, 1720" />
+  <StatCallout value="~80 yrs" label="before France trusts a bank again" />
+</div>
+
+The System's collapse discredited banks, paper money, and even the word
+banque in France for generations — a caution that arguably cost the
+monarchy the financial flexibility England enjoyed, all the way to 1789.
+For the book's purposes, Mississippi is the purest specimen ever recorded:
+mania, credit expansion, and monetary authority fused in a single pair of
+hands, so the feedback loop between new money and asset prices ran without
+any brake at all.
