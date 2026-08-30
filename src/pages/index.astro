@@ -1,10 +1,53 @@
 ---
+import { getCollection } from 'astro:content';
+import Fingerprint from '../components/Fingerprint.astro';
+import PhaseStrip from '../components/PhaseStrip.astro';
+import { TIMELINE } from '../data/timeline';
 import Base from '../layouts/Base.astro';
+import type { Point } from '../lib/chart';
+
+const builtIds = new Set((await getCollection('crashes')).map((e) => e.id));
+const seriesModules = import.meta.glob<Point[]>('../data/*/series.json', {
+  eager: true,
+  import: 'default',
+});
 ---
 <Base title="Boom & Bust — a visual history of financial crashes">
-  <section class="hero parchment" style="padding: 4rem 1.25rem; text-align: center;">
-    <p class="eyebrow">1636 – 2022</p>
+  <section class="hub-hero parchment">
+    <p class="eyebrow">1636 – 2022 · After Kindleberger</p>
     <h1>Boom &amp; Bust</h1>
-    <p>A visual history of financial crashes.</p>
+    <p class="lede">
+      For four hundred years, markets have repeated the same story: something new
+      changes the world, credit makes everyone brave, prices detach from reality —
+      and then someone asks for their money back. This site retells the great
+      financial crashes, one by one, as variations on that single pattern.
+    </p>
+    <div class="hub-strip">
+      <PhaseStrip />
+      <a class="pattern-link" href="/pattern/">How every bubble works →</a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="timeline-heading">Four centuries of crashes</h2>
+    <ol class="timeline">
+      {TIMELINE.map((t) => {
+        const href = t.slug && builtIds.has(t.slug) ? `/crashes/${t.slug}/` : undefined;
+        const series = t.dataDir ? seriesModules[`../data/${t.dataDir}/series.json`] : undefined;
+        return (
+          <li class={`timeline-entry parchment tier-${t.tier}`}>
+            <span class="entry-years">{t.years}</span>
+            <div class="entry-main">
+              <h3>{href ? <a href={href}>{t.title}</a> : t.title}</h3>
+              <p>{t.blurb}</p>
+              {href
+                ? <a class="entry-cta" href={href}>Read the deep dive →</a>
+                : <span class="entry-soon">{t.tier === 1 ? 'Deep dive coming soon' : 'Episode coming soon'}</span>}
+            </div>
+            {series && <Fingerprint series={series} />}
+          </li>
+        );
+      })}
+    </ol>
   </section>
 </Base>
