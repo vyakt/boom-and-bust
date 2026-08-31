@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Fingerprint from '../../components/Fingerprint.astro';
+import HumanCost from '../../components/HumanCost.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import Base from '../../layouts/Base.astro';
 import type { Point } from '../../lib/chart';
@@ -39,6 +40,14 @@ const fpSeries = entry.data.dataDir
     </header>
     <div class="prose flagship-body">
       <Content />
+      {entry.data.humanCost && (
+        <HumanCost
+          lede={entry.data.humanCost.lede}
+          tolls={entry.data.humanCost.tolls}
+          vignette={entry.data.humanCost.vignette}
+          aftermath={entry.data.humanCost.aftermath}
+        />
+      )}
     </div>
     <footer class="reckoning-nav parchment">
       <PhaseStrip />

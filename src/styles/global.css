@@ -401,3 +401,44 @@ a:hover { color: var(--ink); }
   .cycle-enhanced .cycle-band .band-fill,
   .cycle-enhanced .cycle-band .band-key { transition: none; }
 }
+
+/* ============ "What it cost" sections ============ */
+.human-cost {
+  margin: 3.5rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--oxblood);
+}
+.human-cost h2 { margin-bottom: 0.6rem; }
+.human-cost-lede { font-size: 1.1rem; }
+.toll-list {
+  list-style: none;
+  margin: 1.75rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.toll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(120, 90, 40, 0.35);
+  border-radius: 3px;
+}
+.toll-value { font-family: var(--font-display); font-weight: 900; font-size: 1.7rem; color: var(--oxblood); }
+.toll-label { font-size: 0.9rem; line-height: 1.4; }
+.toll-source { font-size: 0.72rem; font-style: italic; color: var(--ink-soft); margin-top: 0.35rem; }
+.vignette {
+  margin: 2rem 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 3px solid var(--brass);
+}
+.vignette p { margin: 0 0 0.5em; }
+.vignette figcaption { font-size: 0.75rem; font-style: italic; color: var(--ink-soft); }
+.aftermath { margin: 2rem 0 0; }
+.aftermath h3 { margin-bottom: 0.35em; }
+.aftermath-source { font-size: 0.75rem; font-style: italic; color: var(--ink-soft); }
+@media (max-width: 30rem) {
+  .toll-list { grid-template-columns: 1fr; }
+}
