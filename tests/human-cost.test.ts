@@ -21,6 +21,10 @@ const REQUIRED = [
   'episodes/latin-america-1825',
   'episodes/overend-gurney-1866',
   'episodes/barings-1890',
+  'episodes/panic-1907',
+  'episodes/ldc-debt-1982',
+  'episodes/black-monday-1987',
+  'episodes/savings-and-loan',
 ];
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };
