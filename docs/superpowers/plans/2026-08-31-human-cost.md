@@ -6,7 +6,7 @@
 
 **Architecture:** The content lives in a new optional `humanCost` frontmatter block on both content collections, rendered by one shared `HumanCost.astro` component that both page templates drop in after `<Content />` (which is after "The Reckoning" on flagships and after the prose on episodes). A vitest content-lint test enforces the honesty rules — every figure carries a source, no straight quotes — and a `REQUIRED` slug list in that test grows task by task, so each task has a red-green cycle. The final task flips the schema field from optional to required, which makes a missing block a build failure forever after.
 
-**Tech Stack:** Astro 5 content collections (Zod schemas in `src/content/config.ts`), `.astro` components with styles in `src/styles/global.css`, vitest, MDX frontmatter in YAML.
+**Tech Stack:** Astro 5 content collections (Zod schemas in `src/content.config.ts`), `.astro` components with styles in `src/styles/global.css`, vitest, MDX frontmatter in YAML.
 
 **Spec:** `docs/superpowers/specs/2026-08-31-human-cost-design.md` (read it before Task 1; it is short and it is the argument this plan implements).
 
@@ -29,7 +29,7 @@
 
 | File | Responsibility |
 |---|---|
-| `src/content/config.ts` (modify) | `humanCost` Zod schema, shared by both collections |
+| `src/content.config.ts` (modify) | `humanCost` Zod schema, shared by both collections |
 | `src/components/HumanCost.astro` (create) | Renders one "What it cost" section |
 | `src/styles/global.css` (modify, append) | `.human-cost` block styles — the project keeps all styles here, components carry no `<style>` blocks |
 | `src/pages/crashes/[slug].astro` (modify) | Renders `<HumanCost>` after `<Content />` inside `.prose` |
@@ -49,7 +49,7 @@ Builds the whole mechanism and proves it on the two hardest pages: 1929 (the fla
 **Files:**
 - Modify: `package.json`
 - Create: `tests/human-cost.test.ts`
-- Modify: `src/content/config.ts`
+- Modify: `src/content.config.ts`
 - Create: `src/components/HumanCost.astro`
 - Modify: `src/styles/global.css` (append)
 - Modify: `src/pages/crashes/[slug].astro:44-46`
@@ -182,7 +182,7 @@ Expected: FAIL — "every required page carries a humanCost block" reports both 
 
 - [ ] **Step 4: Extend the content schema**
 
-In `src/content/config.ts`, add above `const crashes = defineCollection({`:
+In `src/content.config.ts`, add above `const crashes = defineCollection({`:
 
 ```ts
 const cited = z.object({
@@ -781,7 +781,7 @@ Locks the work in: a page without a "What it cost" section can no longer build, 
 
 **Files:**
 - Modify: `tests/human-cost.test.ts` (`REQUIRED` → all 22)
-- Modify: `src/content/config.ts` (drop `.optional()`)
+- Modify: `src/content.config.ts` (drop `.optional()`)
 - Modify: `src/pages/about.astro`
 
 **Interfaces:** consumes everything above; produces nothing new.
@@ -806,7 +806,7 @@ Expected: PASS — all 22 pages already have blocks. If any slug is reported mis
 
 - [ ] **Step 3: Make the schema field required**
 
-In `src/content/config.ts`, change the field in **both** collections from:
+In `src/content.config.ts`, change the field in **both** collections from:
 
 ```ts
     humanCost: humanCost.optional(),
