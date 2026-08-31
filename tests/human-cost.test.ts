@@ -25,6 +25,8 @@ const REQUIRED = [
   'episodes/ldc-debt-1982',
   'episodes/black-monday-1987',
   'episodes/savings-and-loan',
+  'episodes/iceland-ireland-2008',
+  'episodes/china-property-2021',
 ];
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };
