@@ -28,6 +28,11 @@ function pages() {
   return out;
 }
 
+/** Prose is measured in words; sentence splitting trips over U.S., p.p. and 8th ed. */
+function words(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
 /** Every string inside a humanCost block, for typography checks. */
 function strings(hc: HumanCost): string[] {
   const cited = (c?: Cited) => (c ? [c.text ?? '', c.source ?? '', c.link?.label ?? ''] : []);
@@ -50,9 +55,15 @@ describe('humanCost blocks are well formed', () => {
     const hc = page.data.humanCost;
     if (!hc) continue;
 
-    test(`${page.id}: lede is real prose`, () => {
-      expect(hc.lede ?? '').toMatch(/\S/);
-      expect((hc.lede ?? '').length).toBeGreaterThan(80);
+    test(`${page.id}: lede is real prose, 80-600 characters`, () => {
+      const lede = hc.lede ?? '';
+      expect(lede).toMatch(/\S/);
+      expect(lede.length, `${page.id}: humanCost.lede is too short (2-4 sentences)`).toBeGreaterThan(
+        80,
+      );
+      expect(lede.length, `${page.id}: humanCost.lede is too long (2-4 sentences)`).toBeLessThanOrEqual(
+        600,
+      );
     });
 
     test(`${page.id}: at most three tolls, each with a value, a label and a source`, () => {
@@ -67,15 +78,47 @@ describe('humanCost blocks are well formed', () => {
     });
 
     test(`${page.id}: vignette and aftermath cite their sources`, () => {
-      for (const c of [hc.vignette, hc.aftermath]) {
+      for (const [field, c] of [
+        ['vignette', hc.vignette],
+        ['aftermath', hc.aftermath],
+      ] as const) {
         if (!c) continue;
-        expect(c.text ?? '').toMatch(/\S/);
-        expect((c.source ?? '').length).toBeGreaterThan(8);
+        expect(c.text ?? '', `${page.id}: humanCost.${field}.text is empty`).toMatch(/\S/);
+        expect(
+          (c.source ?? '').length,
+          `${page.id}: humanCost.${field}.source is not a citation`,
+        ).toBeGreaterThan(8);
         if (c.link) {
-          expect(c.link.href ?? '').toMatch(/^\/(crashes|episodes|pattern)\//);
-          expect(c.link.label ?? '').toMatch(/\S/);
+          expect(
+            c.link.href ?? '',
+            `${page.id}: humanCost.${field}.link.href is not a site route`,
+          ).toMatch(/^\/(crashes|episodes|pattern)\//);
+          expect(c.link.label ?? '', `${page.id}: humanCost.${field}.link.label is empty`).toMatch(
+            /\S/,
+          );
         }
       }
+    });
+
+    // The spec asks for 40-90 words; the band is a guard against gross drift.
+    test(`${page.id}: vignette runs 35-110 words`, () => {
+      if (!hc.vignette?.text) return;
+      const n = words(hc.vignette.text);
+      expect(n, `${page.id}: humanCost.vignette.text is ${n} words, wanted 35-110`).toBeGreaterThanOrEqual(
+        35,
+      );
+      expect(n, `${page.id}: humanCost.vignette.text is ${n} words, wanted 35-110`).toBeLessThanOrEqual(
+        110,
+      );
+    });
+
+    test(`${page.id}: aftermath is at most 700 characters`, () => {
+      if (!hc.aftermath?.text) return;
+      const n = hc.aftermath.text.length;
+      expect(
+        n,
+        `${page.id}: humanCost.aftermath.text is ${n} characters, wanted at most 700 (2-4 sentences)`,
+      ).toBeLessThanOrEqual(700);
     });
 
     test(`${page.id}: typography is curly (frontmatter is not auto-curled)`, () => {

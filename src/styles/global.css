@@ -414,14 +414,20 @@ a:hover { color: var(--ink); }
   list-style: none;
   margin: 1.75rem 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 .toll {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  flex: 1 1 11rem;
+  min-width: 11rem;
+  /* Three tolls cannot fit one row of the 68ch column, so the list wraps to
+     2 + 1. The cap keeps that last card the width of the two above it rather
+     than letting flex stretch it across the column. */
+  max-width: calc(50% - 0.5rem);
   padding: 1rem 1.2rem;
   border: 1px solid rgba(120, 90, 40, 0.35);
   border-radius: 3px;
@@ -439,6 +445,8 @@ a:hover { color: var(--ink); }
 .aftermath { margin: 2rem 0 0; }
 .aftermath h3 { margin-bottom: 0.35em; }
 .aftermath-source { font-size: 0.75rem; font-style: italic; color: var(--ink-soft); }
+/* Below two columns min-width would beat the cap and strand the cards at
+   11rem in a wider container, so let them fill the row instead. */
 @media (max-width: 30rem) {
-  .toll-list { grid-template-columns: 1fr; }
+  .toll { max-width: none; }
 }

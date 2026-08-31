@@ -13,7 +13,13 @@ const phase = z.object({
 const cited = z.object({
   text: z.string().min(1),
   source: z.string().min(1),
-  link: z.object({ href: z.string().startsWith('/'), label: z.string().min(1) }).optional(),
+  // Routes are directory-style, so a href without its trailing slash 404s.
+  link: z
+    .object({
+      href: z.string().startsWith('/').endsWith('/'),
+      label: z.string().min(1),
+    })
+    .optional(),
 });
 
 const humanCost = z.object({
