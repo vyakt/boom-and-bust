@@ -13,6 +13,10 @@ const REQUIRED = [
   'crashes/japan-1990',
   'crashes/nordics-1990s',
   'crashes/mexico-1994',
+  'crashes/asia-1997',
+  'crashes/dot-com-2000',
+  'crashes/gfc-2008',
+  'crashes/crypto-2022',
 ];
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };

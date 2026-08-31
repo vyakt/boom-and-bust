@@ -11,6 +11,49 @@ phases:
   - { name: euphoria, from: '2005-07-01', to: '2006-07-31', step: 2 }
   - { name: distress, from: '2006-08-01', to: '2008-09-14', step: 3 }
   - { name: panic, from: '2008-09-15', to: '2009-06-30', step: 4 }
+humanCost:
+  lede: >-
+    By the time the Financial Crisis Inquiry Commission reported in January 2011,
+    about four million American families had lost their homes to foreclosure and
+    another four and a half million had slipped into the foreclosure process or
+    were seriously behind on their mortgage payments. US unemployment had peaked
+    at 10.0% in October 2009, 15.4 million people. In Europe the bill arrived
+    later and stayed longer: Greek unemployment reached 27.8% in 2013, Spanish
+    unemployment 26.1%.
+  tolls:
+    - value: '~4 million'
+      label: 'American families that had lost their homes to foreclosure by the time the Commission reported, with another four and a half million in the foreclosure process or seriously behind on their payments'
+      source: 'Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report, January 2011, preface and chapter 22'
+    - value: '10.0%'
+      label: 'US unemployment in October 2009, 15.4 million people out of work, against 4.6% and 7.1 million for 2007 as a whole'
+      source: 'Economic Report of the President 2013, Table B-35, on Bureau of Labor Statistics data'
+    - value: '9.8% → 27.8%'
+      label: 'Greece’s unemployment rate, 2009 to 2013; Spain’s went from 17.9% to 26.1% over the same four years'
+      source: 'Eurostat, Unemployment by sex and age — annual data (une_rt_a), ages 15–74, both sexes'
+  vignette:
+    text: >-
+      Karen Mann, an appraiser from Discovery Bay, California, testified to the
+      Commission about her own family. Her daughter and son-in-law had refinanced
+      into an adjustable-rate mortgage; when the rate adjusted upward, new
+      financial trouble put the payments beyond them. Because the house was worth
+      about what they owed, their attempts to have the mortgage modified came to
+      nothing, and a short sale they had lined up was nixed. The couple and their
+      four children moved in with Mann and filed for bankruptcy. Two months after
+      the bankruptcy was completed, the lender asked them if they wanted to modify
+      their mortgage.
+    source: 'Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report, January 2011, chapter 22, on Mann’s testimony to the Commission'
+  aftermath:
+    text: >-
+      The governments that fell were European. The Congressional Research Service
+      counted governments in Greece, Ireland, Italy, the Netherlands, Portugal,
+      Slovenia, Slovakia and Spain that had collapsed or been voted out of office
+      after calling early elections, each after deep cuts in public spending,
+      rising unemployment and recession. In Greece the neo-fascist Golden Dawn
+      entered the national parliament at the elections of May and June 2012.
+    source: 'Congressional Research Service, The Eurozone Crisis: Overview and Issues for Congress, R42377, 25 March 2013'
+    link:
+      href: '/episodes/iceland-ireland-2008/'
+      label: 'Iceland and Ireland, 2008'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';
