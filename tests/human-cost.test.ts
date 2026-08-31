@@ -57,13 +57,10 @@ describe('humanCost blocks are well formed', () => {
 
     test(`${page.id}: lede is real prose, 80-600 characters`, () => {
       const lede = hc.lede ?? '';
-      expect(lede).toMatch(/\S/);
-      expect(lede.length, `${page.id}: humanCost.lede is too short (2-4 sentences)`).toBeGreaterThan(
-        80,
-      );
-      expect(lede.length, `${page.id}: humanCost.lede is too long (2-4 sentences)`).toBeLessThanOrEqual(
-        600,
-      );
+      const size = `${page.id}: humanCost.lede is ${lede.length} characters, wanted 80-600`;
+      expect(lede, `${page.id}: humanCost.lede is empty`).toMatch(/\S/);
+      expect(lede.length, size).toBeGreaterThan(80);
+      expect(lede.length, size).toBeLessThanOrEqual(600);
     });
 
     test(`${page.id}: at most three tolls, each with a value, a label and a source`, () => {

@@ -445,8 +445,12 @@ a:hover { color: var(--ink); }
 .aftermath { margin: 2rem 0 0; }
 .aftermath h3 { margin-bottom: 0.35em; }
 .aftermath-source { font-size: 0.75rem; font-style: italic; color: var(--ink-soft); }
-/* Below two columns min-width would beat the cap and strand the cards at
-   11rem in a wider container, so let them fill the row instead. */
-@media (max-width: 30rem) {
+/* Two cards share a row once the container reaches 2 x .toll min-width + the
+   1rem list gap = 23rem, and .prose gives the container the viewport less its
+   2 x 1.25rem padding — so the list is single-column below a 25.5rem viewport.
+   There min-width beats max-width and would strand every card at 11rem in a
+   wider row, so release the cap just under that threshold. Recompute 25.49rem
+   if .toll min-width, the list gap or .prose padding change. */
+@media (max-width: 25.49rem) {
   .toll { max-width: none; }
 }
