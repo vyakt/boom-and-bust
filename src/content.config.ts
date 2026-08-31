@@ -32,6 +32,7 @@ const humanCost = z.object({
         source: z.string().min(1),
       }),
     )
+    .min(1)
     .max(3),
   vignette: cited.optional(),
   aftermath: cited.optional(),

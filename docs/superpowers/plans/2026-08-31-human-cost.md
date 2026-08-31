@@ -20,7 +20,7 @@
 - **Curly typography in frontmatter.** Astro curls quotes in MDX *prose* but NOT in frontmatter. All `humanCost` strings must be written with `’`, `“`, `”` directly. The lint test fails on a straight `'` or `"` inside any `humanCost` string.
 - **Internal links go through `url()`** (`src/lib/url.ts`); the site is served from base path `/boom-and-bust` and `scripts/check-links.mjs` fails the build on a bare internal href.
 - **Tone:** plain declarative sentences, no melodrama, no editorialising adjectives. The facts are heavy enough; the site's voice does not lean on them.
-- **Length:** lede 2–4 sentences; 2–3 tolls per page; vignette 40–90 words; aftermath 2–4 sentences.
+- **Length:** lede 2–4 sentences; 2–3 tolls per page; vignette 35–110 words; aftermath 2–4 sentences. (The 35–110 band is what `tests/human-cost.test.ts` enforces, and it is the binding constraint; aim for the middle of it rather than the edges.)
 - **Branch:** all work happens on branch `human-cost`, created in place in `/home/arun/crash` (not a worktree). Merging to `main` publishes publicly and is the user's call.
 
 ---
@@ -391,7 +391,7 @@ humanCost:
       source: 'FDIC, Historical Statistics on Banking'
   vignette:
     text: >-
-      …verified account, 40–90 words, our own words…
+      …verified account, 35–110 words, our own words…
     source: 'Friedman & Schwartz, A Monetary History of the United States'
   aftermath:
     text: >-
