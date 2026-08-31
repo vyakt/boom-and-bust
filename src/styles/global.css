@@ -361,3 +361,43 @@ a:hover { color: var(--ink); }
   gap: 1.25rem;
 }
 .episode-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-family: var(--font-display); }
+
+/* ============ Minsky cycle diagram (/pattern/) ============ */
+.cycle-diagram { margin: 2.5rem 0 1rem; }
+.cycle-diagram svg { width: 100%; height: auto; display: block; }
+.cycle-curve { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.cycle-baseline { stroke: var(--ink); stroke-width: 1; opacity: 0.35; }
+.cycle-band .band-fill { opacity: 0.13; }
+.cycle-band .band-key { opacity: 0.85; }
+.cycle-band .band-label {
+  font: 0.68rem var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: #fff;
+}
+/* Light bands take ink text, matching the phase strip's contrast rule */
+.band-boom .band-label,
+.band-euphoria .band-label,
+.band-distress .band-label { fill: var(--ink); }
+.band-displacement .band-fill, .band-displacement .band-key { fill: var(--ph-displacement); }
+.band-boom .band-fill, .band-boom .band-key { fill: var(--ph-boom); }
+.band-euphoria .band-fill, .band-euphoria .band-key { fill: var(--ph-euphoria); }
+.band-distress .band-fill, .band-distress .band-key { fill: var(--ph-distress); }
+.band-panic .band-fill, .band-panic .band-key { fill: var(--ph-panic); }
+.cycle-marker circle { fill: var(--oxblood); }
+.cycle-marker text { font: italic 0.72rem var(--font-text); fill: var(--oxblood); }
+.cycle-return { fill: none; stroke: var(--oxblood); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.cycle-return-label { font: italic 0.72rem var(--font-text); fill: var(--oxblood); }
+.cycle-diagram figcaption { font: italic 0.8rem var(--font-text); color: var(--ink-soft); margin-top: 0.5rem; }
+/* Enhanced state (JS only): dim inactive bands as the reader moves through the phases */
+.cycle-enhanced .cycle-band { cursor: pointer; }
+.cycle-enhanced .cycle-band .band-fill { opacity: 0.04; transition: opacity 0.4s; }
+.cycle-enhanced .cycle-band .band-key { opacity: 0.3; transition: opacity 0.4s; }
+.cycle-enhanced .cycle-band.is-past .band-fill { opacity: 0.1; }
+.cycle-enhanced .cycle-band.is-past .band-key { opacity: 0.65; }
+.cycle-enhanced .cycle-band.is-active .band-fill { opacity: 0.2; }
+.cycle-enhanced .cycle-band.is-active .band-key { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cycle-enhanced .cycle-band .band-fill,
+  .cycle-enhanced .cycle-band .band-key { transition: none; }
+}

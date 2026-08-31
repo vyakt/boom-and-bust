@@ -1,4 +1,5 @@
 ---
+import CycleDiagram from '../components/CycleDiagram.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
 import Base from '../layouts/Base.astro';
 
@@ -38,7 +39,11 @@ const PHASES = [
     <div style="display: flex; justify-content: center; margin-top: 1rem;"><PhaseStrip /></div>
   </section>
 
-  <div class="prose" style="padding-top: 2.5rem;">
+  <div class="wrap">
+    <CycleDiagram />
+  </div>
+
+  <div class="prose" style="padding-top: 1.5rem;">
     <p>
       The crashes on this site happened in different centuries, in different countries,
       to different assets — tulip bulbs, colonial shares, railway stock, houses, tokens.
@@ -63,4 +68,8 @@ const PHASES = [
       </p>
     </section>
   </div>
+  <script>
+    import { initCycle } from '../scripts/cycle';
+    initCycle();
+  </script>
 </Base>
