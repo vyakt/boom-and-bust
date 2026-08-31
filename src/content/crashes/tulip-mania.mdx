@@ -11,6 +11,45 @@ phases:
   - { name: euphoria, from: '1636-12-15', to: '1637-02-03', step: 2 }
   - { name: distress, from: '1637-02-04', to: '1637-02-08', step: 3 }
   - { name: panic, from: '1637-02-09', to: '1637-05-01', step: 4 }
+humanCost:
+  lede: >-
+    Anne Goldgar spent years in the notarial records, small-claims courts and
+    wills of Haarlem, Amsterdam, Alkmaar and Enkhuizen, looking for the people
+    the story says were ruined. What she found was a few hundred merchants and
+    skilled craftsmen who had sold to people they already knew, and who then had
+    to watch those people refuse to pay. The damage was to trust and reputation
+    inside a small interlocking world, and it stopped there.
+  tolls:
+    - value: '~350'
+      label: 'people Goldgar could identify anywhere in the archives as having traded bulbs at all, a count she notes is on the low side because she did not search every town'
+      source: 'Goldgar, Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age, 2007, as she described the work to History, The Real Story Behind the 17th-Century Tulip Mania Financial Crash'
+    - value: '37'
+      label: 'of them spent more than 300 guilders on bulbs — roughly a master craftsman’s wage for a year'
+      source: 'Goldgar, Tulip mania: the classic story of a Dutch financial bubble is mostly wrong, The Conversation, 12 February 2018'
+    - value: 'Not one'
+      label: 'bankrupt in those years whom Goldgar could identify as someone dealt the fatal financial blow by tulip mania'
+      source: 'Goldgar, Tulip mania: the classic story of a Dutch financial bubble is mostly wrong, The Conversation, 12 February 2018'
+  vignette:
+    text: >-
+      On 5 February 1637, the week the market broke, the orphanage board at
+      Alkmaar auctioned the bulbs left by Wouter Bartholomeusz, a tavern keeper
+      who had died the year before leaving seven children in its care. The
+      printed list of that sale survives and totals 68,553 guilders. Within days
+      the bulb trade stopped. Garber, working from the list, notes that its terms
+      of payment were never recorded — and the courts went on to uphold no tulip
+      contract at all.
+    source: 'Garber, Famous First Bubbles, on the price list published by Posthumus in the Economisch-Historisch Jaarboek and reproduced by Krelage; Dash, Tulipomania'
+  aftermath:
+    text: >-
+      There was no aftermath to speak of. The provincial court of Holland told
+      buyers and sellers to talk it out among themselves and stay out of the
+      courts, and nobody in authority ever answered for it. What survived was the
+      story. Charles Mackay gave tulip mania a chapter of his Extraordinary
+      Popular Delusions in 1841 and took most of his detail
+      from the satirical songs of 1637, written to mock the traders — which is
+      how a quarrel among a few hundred florists became the founding myth of
+      financial folly.
+    source: 'Goldgar, Tulip mania: the classic story of a Dutch financial bubble is mostly wrong, The Conversation, 2018; Goldgar, Tulipmania, 2007'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

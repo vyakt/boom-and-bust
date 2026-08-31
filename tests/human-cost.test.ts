@@ -4,7 +4,13 @@ import { parse } from 'yaml';
 import { describe, expect, test } from 'vitest';
 
 /** Pages that must carry a humanCost block. Each content task appends its slugs. */
-const REQUIRED = ['crashes/1929-wall-street', 'episodes/german-credit-1931'];
+const REQUIRED = [
+  'crashes/1929-wall-street',
+  'episodes/german-credit-1931',
+  'crashes/tulip-mania',
+  'crashes/mississippi-1720',
+  'crashes/south-sea-1720',
+];
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };
 type HumanCost = {
