@@ -17,6 +17,10 @@ const REQUIRED = [
   'crashes/dot-com-2000',
   'crashes/gfc-2008',
   'crashes/crypto-2022',
+  'episodes/amsterdam-1763',
+  'episodes/latin-america-1825',
+  'episodes/overend-gurney-1866',
+  'episodes/barings-1890',
 ];
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };
