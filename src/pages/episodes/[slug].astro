@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import HumanCost from '../../components/HumanCost.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import StatCallout from '../../components/StatCallout.astro';
@@ -45,6 +46,15 @@ const { loop } = entry.data;
       />
 
       <Content />
+
+      {entry.data.humanCost && (
+        <HumanCost
+          lede={entry.data.humanCost.lede}
+          tolls={entry.data.humanCost.tolls}
+          vignette={entry.data.humanCost.vignette}
+          aftermath={entry.data.humanCost.aftermath}
+        />
+      )}
 
       <p class="episode-phases">
         <span class="label">Phases on show:</span>

@@ -11,6 +11,48 @@ phases:
   - { name: euphoria, from: '1989-09-01', to: '1990-08-31', step: 2 }
   - { name: distress, from: '1990-09-01', to: '1991-08-31', step: 3 }
   - { name: panic, from: '1991-09-01', to: '1993-12-31', step: 4 }
+humanCost:
+  lede: >-
+    Deregulation’s bill came due mostly in unemployment, not on a single
+    crash day. Finnish unemployment quadrupled between 1990 and 1993, from
+    3.5% to 16.5%, on Gorodnichenko, Mendoza and Tesar’s figures; Sweden’s
+    went from around 2% to over 8%, on Jonung’s. Finland’s suicide rate did
+    not follow the same curve: Statistics Finland records its peak in 1990,
+    before the worst of the slump, and a decline through the recession years
+    that came after.
+  tolls:
+    - value: '3.5% → 16.5%'
+      label: 'Finland’s unemployment rate, 1990 to its 1993 peak — a quadrupling'
+      source: 'Gorodnichenko, Mendoza and Tesar, The Finnish Great Depression: From Russia with Love, American Economic Review, 2012'
+    - value: '~2% → over 8%'
+      label: 'Sweden’s unemployment rate, from the end of the 1980s boom to the depth of the crisis, when it came close to the OECD average'
+      source: 'Jonung, Financial Crisis and Crisis Management in Sweden: Lessons for Today, ADBI Working Paper 165, 2009'
+    - value: '12.8% of GDP'
+      label: 'gross fiscal outlays on rescuing Finland’s banks, 1991–95 — much the most expensive of the three, against 3.6% in Sweden and 2.7% in Norway'
+      source: 'Laeven and Valencia, Systemic Banking Crises Database: An Update, IMF Working Paper 12/163, 2012, Table A1'
+  vignette:
+    text: >-
+      Until 1993 Finland had no way for a court to write down what a private
+      person owed. On 25 January that year, at the bottom of the slump, it
+      enacted the Act on the Adjustment of the Debts of a Private Individual
+      — passed, Kinnunen writes, to help people with serious debt problems
+      following the depression. District courts took 10,285 applications in
+      the first year and 14,003 in 1995, still the busiest year on record;
+      more than 72,000 arrived in the Act’s first decade, against roughly
+      4,000 a year now. Around 100,000 Finns have had debts adjusted under
+      it.
+    source: 'Statistics Finland, StatFin table 11ht, applications for restructuring of private debts, 1993–2025; Kinnunen, Personal Insolvency in Finland, Economic Policy Council, 2021; Finlex, Act 57/1993'
+  aftermath:
+    text: >-
+      Both electorates turned once the acute crisis had passed. Sweden’s
+      centre-right coalition under Carl Bildt, which had defended the krona
+      and taken the failed banks into public hands, lost the election in the
+      autumn of 1994 immediately after the crisis, Jonung writes, ceding
+      power to the Social Democrats. Finland swung the same way the following
+      year: the Centre Party, which had topped the poll in 1991 as the slump
+      deepened, fell from 24.8% of the vote to 19.8% in 1995, while the
+      Social Democrats rose from 22.1% to 28.3%.
+    source: 'Jonung, Financial Crisis and Crisis Management in Sweden: Lessons for Today, ADBI Working Paper 165, 2009; Statistics Finland, StatFin table 13sw, party support in parliamentary elections'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';
@@ -112,8 +154,10 @@ Soviet trade and a casino stock market, ran hottest of all.
 
 The Nordic resolution became the modern textbook: act fast, guarantee
 broadly, nationalize honestly, park the wreckage in bad banks — Sweden’s
-Securum — and sell it off in daylight. Taxpayers were largely made whole,
-and 2008’s crisis managers studied Stockholm openly. The book files the
-episode under its most reliable rule: financial liberalization, wherever
-it arrives, is followed within a decade by a credit boom and a banking
-crisis — even in economies famous for good government.
+Securum — and sell it off in daylight. Swedish taxpayers were largely made
+whole once the bad banks had sold down; Finnish taxpayers were not, and
+Finland’s bill net of asset sales still came to around 5% of GDP. 2008’s
+crisis managers studied Stockholm openly. The book files the episode under
+its most reliable rule: financial liberalization, wherever it arrives, is
+followed within a decade by a credit boom and a banking crisis — even in
+economies famous for good government.

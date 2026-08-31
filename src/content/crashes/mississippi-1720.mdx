@@ -11,6 +11,42 @@ phases:
   - { name: euphoria, from: '1719-11-01', to: '1720-01-31', step: 2 }
   - { name: distress, from: '1720-02-01', to: '1720-05-20', step: 3 }
   - { name: panic, from: '1720-05-21', to: '1720-12-31', step: 4 }
+humanCost:
+  lede: >-
+    The share price is the smallest part of what the System cost. Its collapse
+    reached people who never owned a share: Parisians whose banknotes were halved
+    by decree, households that had to take their paper to a notary and account
+    for where it came from, and the men and women shipped to Louisiana to make the
+    colony behind the shares look real. The heaviest of it was paid there.
+  tolls:
+    - value: '~500,000'
+      label: 'claims filed in the visa of 1721, the audit of Law’s paper, in a France of about four million households; half were for 500 livres or less, perhaps half a household’s yearly income'
+      source: 'Velde, What We Learn from a Sovereign Debt Restructuring in France in 1721, Federal Reserve Bank of Chicago, Economic Perspectives 40:5, 2016'
+    - value: '5,000 → under 2,000'
+      label: 'the European population of Louisiana between 1721 and the end of the decade, from high death rates and from settlers abandoning the colony'
+      source: 'Pasquier and Greenwald, French Colonial Louisiana, 64 Parishes, Louisiana Endowment for the Humanities'
+    - value: '6,700+'
+      label: 'Africans the Company of the Indies bought and shipped to Louisiana between 1719 and 1731; more than six thousand survived the crossing to be sold there'
+      source: 'Greenwald, An Ignominious Anniversary, and Rodrigue, Slavery in French Colonial Louisiana, both 64 Parishes, Louisiana Endowment for the Humanities'
+  vignette:
+    text: >-
+      In December 1719, with the shares near their peak, La Mutine sailed from Le
+      Havre for Louisiana carrying 132 women taken from the Salpêtrière prison in
+      Paris. Joan DeJean, who traced them through police and prison records,
+      found that most were poor and illiterate and had been labelled prostitutes
+      on no evidence; one, Manon Fontaine, had been held for the better part of
+      two decades on a murder charge resting on dubious witnesses and no credible
+      evidence. They were being sent to settle the colony that gave the shares
+      their story.
+    source: 'DeJean, Mutinous Women: How French Convicts Became Founding Mothers of the Gulf Coast, 2022, with her own account of it in Time, 26 April 2022, and Penn Today'
+  aftermath:
+    text: >-
+      Law died in Venice in 1729, a poor man. What he left behind was the visa
+      of 1721, a national audit of his paper: holders had to bring their
+      securities to a notary and account for how they had come by them, and
+      anything not brought in was cancelled outright. The write-down across all
+      of it came to 27%.
+    source: 'Velde, What We Learn from a Sovereign Debt Restructuring in France in 1721, Federal Reserve Bank of Chicago, 2016; Britannica on John Law'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

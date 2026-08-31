@@ -11,6 +11,48 @@ phases:
   - { name: euphoria, from: '1997-01-01', to: '1997-07-01', step: 2 }
   - { name: distress, from: '1997-07-02', to: '1997-10-31', step: 3 }
   - { name: panic, from: '1997-11-01', to: '1998-01-31', step: 4 }
+humanCost:
+  lede: >-
+    On the World Bank’s calculation, urban poverty in South Korea more than
+    doubled between 1997 and 1998, from 8.6% to 19.2%, while the urban standard
+    of living fell 21.6%; in Indonesia the share of the population below the
+    national poverty line went from 11.0% to 19.9%. Independent reconstructions
+    of the Indonesian household data put the peak far higher. Thailand, where the
+    crisis began, came off comparatively lightly.
+  tolls:
+    - value: '15% → 33%'
+      label: 'Indonesia’s poverty rate from the onset of the crisis in mid-1997 to its peak late in 1998 — a rise of 18 percentage points, or about 36 million more people below the line; it was back near 15% by the end of 1999'
+      source: 'Suryahadi, Sumarto and Pritchett, The Evolution of Poverty during the Crisis in Indonesia, SMERU Research Institute working paper, revised March 2003, abstract'
+    - value: '2.6% → 6.8%'
+      label: 'South Korea’s unemployment rate, 1997 and 1998 yearly averages — 556,000 people out of work, then 1,463,000'
+      source: 'Se-Il Park, The Labor Market Policy and Social Safety Net in Korea: After the 1997 Crisis, Brookings appendix, Table 1-1, on National Statistical Office data'
+    - value: '11.0% → 12.9%'
+      label: 'Thailand’s nationally defined poverty rate, 1997 to 1998, on the World Bank’s mid-1999 calculation; incomes fell 13.6%, but the crash there mainly hit the urban middle classes, still a small share of the population'
+      source: 'Congressional Research Service, Asian Financial Crisis and Recovery: Status and Implications for U.S. Interests, RL30517, 6 April 2000'
+  vignette:
+    text: >-
+      In mid-May 1998, as the rupiah fell, mobs in Jakarta and other cities looted
+      and burned commercial districts, and the ethnic Chinese community was a
+      particular target of the violence. Government sources put the death toll at
+      499, many of them looters trapped in burning stores; the National Human
+      Rights Commission said it had received a report listing 1,188 deaths. The
+      joint fact-finding team the government convened in July verified 85 reports
+      of violence against women, including 66 rapes, the majority of the victims
+      Sino-Indonesian, and said the number was probably higher because witnesses
+      and victims had been intimidated.
+    source: 'US Department of State, 1998 Country Reports on Human Rights Practices: Indonesia, 26 February 1999'
+  aftermath:
+    text: >-
+      Suharto had been in power since 1967. After the Trisakti shootings, the
+      riots, and the huge student demonstrations at the parliament complex that
+      began on 18 May, he resigned on 21 May 1998; his hand-picked vice-president, B.J.
+      Habibie, set in motion the elections of June 1999, the first open ones since
+      1955. Thailand’s crisis had already forced out Prime Minister Chavalit
+      Yongchaiyudh in November 1997 and tipped the balance towards a new
+      constitution, the sixteenth since 1932. In Korea it boosted the campaign of
+      Kim Dae Jung, whose election that December was widely read as strengthening
+      democratisation.
+    source: 'US Department of State, 1998 Country Reports on Human Rights Practices: Indonesia; US Department of State, 1997 Country Reports on Human Rights Practices: Thailand, 30 January 1998; Congressional Research Service, Asian Financial Crisis and Recovery, RL30517, 2000; CRS, Indonesia: May 1998 Political Crisis and Implications for U.S. Policy, 98-468F, 18 May 1998'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

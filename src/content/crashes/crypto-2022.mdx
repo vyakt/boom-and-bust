@@ -11,6 +11,47 @@ phases:
   - { name: euphoria, from: '2021-01-01', to: '2021-11-10', step: 2 }
   - { name: distress, from: '2021-11-11', to: '2022-05-08', step: 3 }
   - { name: panic, from: '2022-05-09', to: '2022-11-21', step: 4 }
+humanCost:
+  lede: >-
+    A BIS study of retail holdings found that almost three-quarters of crypto app
+    users downloaded their app when bitcoin was above $20,000, and that in nearly
+    all the economies it covered a majority of them probably lost money on it.
+    Larger and more sophisticated investors tended to sell just before the steep
+    falls; the smaller ones were still buying.
+  tolls:
+    - value: '~600,000'
+      label: 'Celsius Earn accounts on the day it filed, holding cryptocurrency worth about $4.2bn on 10 July 2022, which the bankruptcy court then ruled was property of the estate'
+      source: 'Memorandum Opinion and Order Regarding Ownership of Earn Account Assets, In re Celsius Network LLC, No. 22-10964 (MG), US Bankruptcy Court, Southern District of New York, 4 January 2023'
+    - value: '$431'
+      label: 'the median crypto app investor’s loss by December 2022 — almost half of the $900 the simulation has them investing since downloading the app; on monthly investing, over four fifths of users would have lost money'
+      source: 'Cornelli, Doerr, Frost and Gambacorta, Crypto shocks and retail losses, BIS Bulletin No 69, 20 February 2023'
+    - value: 'over $450bn'
+      label: 'crypto and DeFi asset value destroyed between May and June 2022, in the turmoil that followed the Terra/Luna collapse; another $200bn went after FTX filed in November'
+      source: 'Cornelli, Doerr, Frost and Gambacorta, Crypto shocks and retail losses, BIS Bulletin No 69, 20 February 2023'
+  vignette:
+    text: >-
+      When Celsius asked the court to declare the Earn deposits its own property,
+      the depositors answered in writing. More than twenty creditors filed
+      responses, some through counsel and some representing themselves; 452
+      joined one pair of objections and 340 another, and 397 signed a statement
+      that the official creditors’ committee had abdicated its responsibility to
+      represent them. Their common argument was that the terms of use said loan
+      and lending throughout, so a layperson would read them as leaving ownership
+      with the depositor. On 4 January 2023 Chief Judge Martin Glenn held that the terms
+      unambiguously transferred title to Celsius.
+    source: 'Memorandum Opinion and Order Regarding Ownership of Earn Account Assets, In re Celsius Network LLC, No. 22-10964 (MG), US Bankruptcy Court, Southern District of New York, 4 January 2023'
+  aftermath:
+    text: >-
+      No government fell. The reckoning ran through the courts and the
+      regulators. On 28 March 2024 Samuel Bankman-Fried was sentenced to 25
+      years in prison and over $11 billion in forfeiture, after conviction on
+      seven counts of fraud and conspiracy; FTX and Alameda were ordered that
+      August to pay $12.7 billion to customers and victims. In July 2023 the
+      Financial Stability Board published a global regulatory framework for
+      crypto-asset activities, strengthened in light of the previous year on
+      safeguarding client assets, conflicts of interest and cross-border
+      cooperation. Celsius’s Earn depositors were left with unsecured claims.
+    source: 'US Department of Justice, US Attorney for the Southern District of New York, Samuel Bankman-Fried Sentenced To 25 Years In Prison, 28 March 2024; CFTC Release Number 8938-24, CFTC Obtains $12.7 Billion Judgment Against FTX and Alameda, 8 August 2024; Financial Stability Board, FSB finalises global regulatory framework for crypto-asset activities, 17 July 2023; In re Celsius Network LLC, Memorandum Opinion of 4 January 2023'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

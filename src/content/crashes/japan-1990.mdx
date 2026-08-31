@@ -11,6 +11,49 @@ phases:
   - { name: euphoria, from: '1989-01-01', to: '1989-12-29', step: 2 }
   - { name: distress, from: '1990-01-01', to: '1990-09-30', step: 3 }
   - { name: panic, from: '1990-10-01', to: '2003-04-30', step: 4 }
+humanCost:
+  lede: >-
+    The collapse produced no single catastrophic day, so its toll surfaced as
+    accumulation. Japan’s suicide count jumped from 24,391 in 1997 to 32,863
+    in 1998 — a rise Chen, Choi, Mori, Sawada and Sugano find was closely
+    related to unemployment, most of it among people aged 45 and over — and
+    stayed above 30,000 every year until 2011. The generation that
+    left school into the slump, Japan’s “employment ice age” cohort, is still
+    working it off in middle age.
+  tolls:
+    - value: '24,391 → 32,863'
+      label: 'annual suicides recorded by the National Police Agency, 1997 to 1998; of the 34.7% rise the unemployed contribute 15.07 points, the employed 9.28 and the self-employed 5.44 — the unemployed here including elderly retirees'
+      source: 'Chen, Choi, Mori, Sawada and Sugano, Recession, Unemployment, and Suicide in Japan, Japan Labor Review, 2012, Table 1'
+    - value: '14 years'
+      label: 'straight years the annual count stayed above 30,000, from the 1998 jump until it fell to 27,766 in 2012'
+      source: 'Otsuka and Horita, Statistics on Suicides of Japanese Workers, Japan Labor Review, 2013, on National Police Agency figures'
+    - value: '~300,000'
+      label: 'men aged 35–44 still working as freeters — part-time or temporary — in 2017, down from 340,000 in 2012; Hori places the “employment ice age” generation in their late 30s and early 40s'
+      source: 'Hori, Japan’s “Employment Ice-age Generation” Today, Japan Labor Issues, JILPT, 2019'
+  vignette:
+    text: >-
+      On 24 November 1997 Yamaichi Securities, one of Japan’s “Big Four”
+      brokerages, gave up its licence under ¥3.5 trillion in liabilities,
+      ¥264.8 billion of them hidden off its books for years. It was the
+      largest company to collapse in Japan since the end of the Second World
+      War, and Kyodo News put the job losses at about 7,500. “It breaks my
+      heart that the situation has turned out like this,” its president,
+      Shohei Nozawa, told the news conference, apologising to customers and
+      investors. When Merrill Lynch bought 33 Yamaichi branches the following
+      year, it hired about 2,100 of the staff.
+    source: 'Kozo Mizoguchi, Associated Press, 24 November 1997, for the closure, the Kyodo job-loss figure and Nozawa’s words; Web Japan (Trends in Japan), 27 November 1997, for the liabilities; International Directory of Company Histories via Encyclopedia.com, for Merrill Lynch’s 1998 purchase'
+  aftermath:
+    text: >-
+      The recession that followed the bubble was one of several forces, not
+      the sole cause, behind the end of the LDP’s unbroken rule since 1955.
+      Britannica records that political corruption had by then become
+      almost endemic and the party was racked by a succession of scandals,
+      while slowing growth and widening income disparities heightened public
+      sensitivity to it. Prime Minister Miyazawa’s attempt at reform
+      legislation cost him the support of key LDP members, and in the July
+      1993 election the LDP lost its Diet majority to a coalition of
+      opposition parties.
+    source: 'Encyclopaedia Britannica, Japan — Political developments'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

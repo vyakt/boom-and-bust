@@ -10,6 +10,34 @@ const phase = z.object({
   step: z.number().optional(),
 });
 
+const cited = z.object({
+  text: z.string().min(1),
+  source: z.string().min(1),
+  // Routes are directory-style, so a href without its trailing slash 404s.
+  link: z
+    .object({
+      href: z.string().startsWith('/').endsWith('/'),
+      label: z.string().min(1),
+    })
+    .optional(),
+});
+
+const humanCost = z.object({
+  lede: z.string().min(1),
+  tolls: z
+    .array(
+      z.object({
+        value: z.string().min(1),
+        label: z.string().min(1),
+        source: z.string().min(1),
+      }),
+    )
+    .min(1)
+    .max(3),
+  vignette: cited.optional(),
+  aftermath: cited.optional(),
+});
+
 const crashes = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/crashes' }),
   schema: z.object({
@@ -20,6 +48,7 @@ const crashes = defineCollection({
     dataDir: z.string().optional(),
     stat: z.object({ value: z.string(), label: z.string() }),
     phases: z.array(phase),
+    humanCost,
   }),
 });
 
@@ -44,6 +73,7 @@ const episodes = defineCollection({
       feedback: z.string(),
       caption: z.string(),
     }),
+    humanCost,
   }),
 });
 

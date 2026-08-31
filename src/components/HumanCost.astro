@@ -1,0 +1,48 @@
+---
+import { url } from '../lib/url';
+
+export interface Toll { value: string; label: string; source: string }
+export interface Cited { text: string; source: string; link?: { href: string; label: string } }
+
+interface Props {
+  lede: string;
+  tolls: Toll[];
+  vignette?: Cited;
+  aftermath?: Cited;
+}
+const { lede, tolls, vignette, aftermath } = Astro.props;
+---
+<section class="human-cost" aria-labelledby="what-it-cost">
+  <h2 id="what-it-cost">What it cost</h2>
+  <p class="human-cost-lede">{lede}</p>
+
+  {tolls.length > 0 && (
+    <ul class="toll-list">
+      {tolls.map((t) => (
+        <li class="toll parchment">
+          <span class="toll-value">{t.value}</span>
+          <span class="toll-label">{t.label}</span>
+          <span class="toll-source">{t.source}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {vignette && (
+    <figure class="vignette">
+      <p>{vignette.text}</p>
+      <figcaption>{vignette.source}</figcaption>
+    </figure>
+  )}
+
+  {aftermath && (
+    <div class="aftermath">
+      <h3>What followed</h3>
+      <p>{aftermath.text}</p>
+      <p class="aftermath-source">
+        {aftermath.source}
+        {aftermath.link && <> · <a href={url(aftermath.link.href)}>{aftermath.link.label}</a></>}
+      </p>
+    </div>
+  )}
+</section>

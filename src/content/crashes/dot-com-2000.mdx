@@ -11,6 +11,47 @@ phases:
   - { name: euphoria, from: '1999-01-01', to: '2000-03-10', step: 2 }
   - { name: distress, from: '2000-03-11', to: '2000-12-31', step: 3 }
   - { name: panic, from: '2001-01-01', to: '2002-10-09', step: 4 }
+humanCost:
+  lede: >-
+    The bubble was financed with equity rather than credit, and the difference
+    shows in who paid. There was no foreclosure wave and no loss of deposits; the
+    paper losses stayed with the people who had bought the shares. US unemployment rose from 4.0% in 2000 to 6.0% in 2003, on the
+    Bureau of Labor Statistics figures tabulated in the Economic Report of the
+    President — mild beside every credit bust on this site. The exception was
+    telecoms.
+  tolls:
+    - value: '4.0% → 6.0%'
+      label: 'US unemployment rate, annual averages for 2000 and 2003; the number of unemployed went from 5.7 million to 8.8 million'
+      source: 'Economic Report of the President 2013, Table B-35, Civilian population and labor force, on Bureau of Labor Statistics data'
+    - value: '−337,000'
+      label: 'telecommunications jobs below the March 2001 peak by the end of 2005; the industry shed 25.3% of its employees, and wired carriers finished 2005 below their 1995 level'
+      source: 'Christopher C. Carbone, Cutting the cord: telecommunications employment shifts toward wireless, Monthly Labor Review, Bureau of Labor Statistics, July 2006'
+    - value: '649,000 → 1,936,000'
+      label: 'people in the US unemployed for 27 weeks or more, annual averages for 2000 and 2003; the median spell of unemployment lengthened from 5.9 weeks to 10.1'
+      source: 'Economic Report of the President 2013, Table B-44, Unemployment by duration and reason, on Bureau of Labor Statistics data'
+  vignette:
+    text: >-
+      On 26 June 2003 the US Department of Labor sued Enron, its board of
+      directors, Kenneth Lay and Jeffrey Skilling over the company’s 401(k) and
+      employee stock ownership plans. The suit alleged that they had failed to
+      consider the prudence of Enron stock as an investment for the retirement
+      plans and did nothing to protect the workers and retirees from extensive
+      losses, and that Lay had encouraged employees to buy the stock while
+      misrepresenting the company’s financial condition. The directors, officers
+      and committee members later paid $86.85 million, and the plans were given a
+      $356.25 million unsecured claim in the bankruptcy.
+    source: 'US Department of Labor news releases, Secretary of Labor Elaine L. Chao Announces Settlements Restoring at Least $66.5 Million to Enron Retirement Plans, and U.S. Secretary of Labor Elaine L. Chao Announces $356.25 Million Bankruptcy Claim for Enron Retirement Plans'
+  aftermath:
+    text: >-
+      The response was legal rather than political. The Sarbanes-Oxley Act became
+      law on 30 July 2002, written to protect investors by
+      improving the accuracy and reliability of corporate disclosures. Bernard
+      Ebbers of WorldCom was sentenced to 25 years on 13 July 2005. A Houston
+      jury convicted Jeffrey Skilling on nineteen counts in May 2006; he was
+      sentenced to 292 months, resentenced to 168 after the Fifth Circuit vacated
+      the first sentence, and forfeited about $42 million towards restitution for
+      Enron’s victims. No government fell.
+    source: 'Public Law 107-204, the Sarbanes-Oxley Act of 2002, on govinfo; US Department of Justice, Southern District of New York, United States v. Bernard Ebbers; US Department of Justice, Criminal Division, United States v. Jeffrey K. Skilling'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';
