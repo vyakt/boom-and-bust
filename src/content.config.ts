@@ -47,7 +47,7 @@ const crashes = defineCollection({
     dataDir: z.string().optional(),
     stat: z.object({ value: z.string(), label: z.string() }),
     phases: z.array(phase),
-    humanCost: humanCost.optional(),
+    humanCost,
   }),
 });
 
@@ -72,7 +72,7 @@ const episodes = defineCollection({
       feedback: z.string(),
       caption: z.string(),
     }),
-    humanCost: humanCost.optional(),
+    humanCost,
   }),
 });
 

@@ -3,31 +3,12 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, test } from 'vitest';
 
-/** Pages that must carry a humanCost block. Each content task appends its slugs. */
-const REQUIRED = [
-  'crashes/1929-wall-street',
-  'episodes/german-credit-1931',
-  'crashes/tulip-mania',
-  'crashes/mississippi-1720',
-  'crashes/south-sea-1720',
-  'crashes/japan-1990',
-  'crashes/nordics-1990s',
-  'crashes/mexico-1994',
-  'crashes/asia-1997',
-  'crashes/dot-com-2000',
-  'crashes/gfc-2008',
-  'crashes/crypto-2022',
-  'episodes/amsterdam-1763',
-  'episodes/latin-america-1825',
-  'episodes/overend-gurney-1866',
-  'episodes/barings-1890',
-  'episodes/panic-1907',
-  'episodes/ldc-debt-1982',
-  'episodes/black-monday-1987',
-  'episodes/savings-and-loan',
-  'episodes/iceland-ireland-2008',
-  'episodes/china-property-2021',
-];
+/** Every page must carry a humanCost block (enforced in the schema too, since Task 8). */
+const REQUIRED = ['crashes', 'episodes'].flatMap((collection) =>
+  readdirSync(join('src/content', collection))
+    .filter((f) => f.endsWith('.mdx'))
+    .map((f) => `${collection}/${f.replace(/\.mdx$/, '')}`),
+);
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };
 type HumanCost = {
