@@ -11,6 +11,49 @@ phases:
   - { name: euphoria, from: '1994-09-01', to: '1994-12-19', step: 2 }
   - { name: distress, from: '1994-12-20', to: '1994-12-21', step: 3 }
   - { name: panic, from: '1994-12-22', to: '1995-11-30', step: 4 }
+humanCost:
+  lede: >-
+    The peso crisis showed up less in bank statements than in household
+    budgets. Real wages fell 22% in the twelve months to December 1995 for
+    workers insured by Mexico’s social security institute, the OECD found,
+    while urban unemployment rose from under 4% to near 7%. In the
+    countryside the toll was worse: extreme poverty, at 32% in 1994, hit an
+    all-time high of 52% during the 1995–96 crisis, per World Bank research.
+  tolls:
+    - value: '−22%'
+      label: 'fall in real wages of IMSS-insured workers in the twelve months to December 1995'
+      source: 'OECD, OECD Economic Surveys: Mexico 1997'
+    - value: '3.9% → ~7%'
+      label: 'Mexico’s urban open unemployment rate, 1994 to its 1995 peak'
+      source: 'OECD, OECD Economic Surveys: Mexico 1997, Table 15'
+    - value: '32% → 52%'
+      label: 'extreme poverty in rural Mexico, 1994 to its 1995–96 peak — an all-time high'
+      source: 'Verner, Poverty in Rural and Semi-Urban Mexico during 1992–2002, World Bank Policy Research Working Paper 3576, 2005'
+  vignette:
+    text: >-
+      El Barzón began among indebted farmers in Mexico’s west and north in
+      1993, protesting interest rates already crippling before the peso
+      even fell, and was founded as a national movement in Monterrey in
+      October 1994. After the December devaluation, dollar-linked debts
+      grew to as much as ten times their original size and rates on
+      variable loans rocketed; membership peaked at roughly half a million
+      in 1996, with tractors blocking highways under a motto that
+      translates as “I owe, I don’t deny it, but I’ll pay what is fair.”
+    source: 'Strike Debt, Reflections on the History of Debt Resistance: The Case of El Barzón; Wikipedia, El Barzón, on the movement’s founding in Monterrey, October 1994'
+  aftermath:
+    text: >-
+      By 1997 the PRI’s grip on Congress was already breaking — the party
+      held just 39% of the Chamber of Deputies that year, its weakest
+      showing since 1929 — and in 2000 it lost the presidency to Vicente
+      Fox, ending 71 years of rule. The bank bailout became a battleground
+      of that new competition, not its cause: a newly contested Congress
+      took nine months to approve FOBAPROA’s guarantees, a Federal Reserve
+      account of the episode records, and the fight became a defining
+      scandal of Zedillo’s presidency. Historians treat the crisis as one
+      strand in the PRI’s decline, not the explanation for it — a study of
+      the 2000 vote found no clear sign voters punished the party over the
+      economy specifically.
+    source: 'McQuerry, The Banking Sector Rescue in Mexico, Federal Reserve Bank of Atlanta Economic Review, Q3 1999; Domínguez, The 2000 National Elections in Mexico, Harvard ReVista, DRCLAS'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

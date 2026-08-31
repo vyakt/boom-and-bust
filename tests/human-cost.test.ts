@@ -10,6 +10,9 @@ const REQUIRED = [
   'crashes/tulip-mania',
   'crashes/mississippi-1720',
   'crashes/south-sea-1720',
+  'crashes/japan-1990',
+  'crashes/nordics-1990s',
+  'crashes/mexico-1994',
 ];
 
 type Cited = { text?: string; source?: string; link?: { href?: string; label?: string } };

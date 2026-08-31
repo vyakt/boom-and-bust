@@ -11,6 +11,38 @@ phases:
   - { name: euphoria, from: '1989-09-01', to: '1990-08-31', step: 2 }
   - { name: distress, from: '1990-09-01', to: '1991-08-31', step: 3 }
   - { name: panic, from: '1991-09-01', to: '1993-12-31', step: 4 }
+humanCost:
+  lede: >-
+    Deregulation’s bill came due mostly in unemployment, not on a single
+    crash day. Finland’s rate went from about 3% in 1990 to close to 18% at
+    its 1994 peak, and Sweden’s rose from under 3% to around 10%, on Jonung,
+    Kiander and Vartia’s figures. Finland’s suicide rate did not follow the
+    same curve: Statistics Finland records its peak in 1990, before the
+    worst of the slump, and a decline through the recession years that came
+    after — recessions do not translate into human cost in any single, tidy
+    way.
+  tolls:
+    - value: '3% → 18%'
+      label: 'Finland’s unemployment rate, 1990 to its 1994 peak'
+      source: 'Jonung, Kiander and Vartia, The Great Financial Crisis in Finland and Sweden in the 1990s, AEA session on Nordic Financial Crises, 2011'
+    - value: '<3% → ~10%'
+      label: 'Sweden’s unemployment rate over the same years'
+      source: 'Jonung, Kiander and Vartia, The Great Financial Crisis in Finland and Sweden in the 1990s, AEA session on Nordic Financial Crises, 2011'
+    - value: '~8% of GNP'
+      label: 'the public cost of rescuing Finland’s banks — the most expensive of the three countries’ crises'
+      source: 'Halme, The 1990s Banking Crisis in Finland: Main Causes and Consequences, Lessons for the Future, Bank of Finland, 2002'
+  aftermath:
+    text: >-
+      Both governments that steered the acute crisis lost power to the
+      Social Democrats once it had passed. Sweden’s Carl Bildt, whose
+      coalition had defended the krona and unwound the failed banks, was
+      voted out in September 1994 as the recession continued, Britannica
+      records. Finland’s Esko Aho, whose government began just as the
+      crisis hit in 1991, lost the March 1995 election by a landslide — the
+      Social Democrats’ best result since the war — a defeat Britannica
+      attributes to austerity fatigue and the recession’s lingering
+      effects.
+    source: 'Encyclopaedia Britannica, Sweden — Domestic affairs through the 1990s; Encyclopaedia Britannica, History of Finland'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';

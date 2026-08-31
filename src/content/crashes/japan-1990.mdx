@@ -11,6 +11,45 @@ phases:
   - { name: euphoria, from: '1989-01-01', to: '1989-12-29', step: 2 }
   - { name: distress, from: '1990-01-01', to: '1990-09-30', step: 3 }
   - { name: panic, from: '1990-10-01', to: '2003-04-30', step: 4 }
+humanCost:
+  lede: >-
+    The collapse produced no single catastrophic day, so its toll surfaced as
+    accumulation. Japan’s suicide count jumped from 24,391 in 1997 to 32,863
+    in 1998 — a rise Chen, Choi, Mori, Sawada and Sugano trace largely to job
+    loss and business failure among middle-aged men — and stayed above 30,000
+    every year for more than a decade. The generation that left school into
+    the slump, Japan’s “employment ice age” cohort, is still working it off
+    in middle age.
+  tolls:
+    - value: '24,391 → 32,863'
+      label: 'annual suicides recorded by the National Police Agency, 1997 to 1998, a 34.7% jump concentrated among the unemployed and self-employed'
+      source: 'Chen, Choi, Mori, Sawada and Sugano, Recession, Unemployment, and Suicide in Japan, Japan Labor Review, 2012'
+    - value: '11 years'
+      label: 'straight years the annual toll stayed above 30,000 after 1998, against roughly 21,000–24,000 a year before it'
+      source: 'Chen, Choi, Mori, Sawada and Sugano, Recession, Unemployment, and Suicide in Japan, Japan Labor Review, 2012, citing National Police Agency data'
+    - value: '~300,000'
+      label: 'men aged 35–44 still working as freeters — part-time or temporary — in 2017, most of them the “employment ice age” generation'
+      source: 'Hori, Japan’s “Employment Ice-age Generation” Today, Japan Labor Issues, JILPT, 2019'
+  vignette:
+    text: >-
+      On 24 November 1997 Yamaichi Securities, one of Japan’s “Big Four”
+      brokerages, announced it would close under ¥3.5 trillion in
+      liabilities, ¥264.8 billion of them hidden off its books for years.
+      Its roughly 7,500 employees lost their jobs overnight. When Merrill
+      Lynch opened Japan’s first foreign-owned retail brokerage the next
+      year, it hired about 2,100 of them — leaving thousands more to find
+      their own way.
+    source: 'Web Japan (Trends in Japan), Yamaichi closure report, 27 November 1997; International Directory of Company Histories via Encyclopedia.com, on Merrill Lynch’s 1998 Japan hires'
+  aftermath:
+    text: >-
+      The recession that followed the bubble’s collapse was one of several
+      forces, not the sole cause, behind the end of the LDP’s unbroken rule
+      since 1955. Britannica records that as growth slowed after 1990,
+      income disparity sharpened public anger at a corruption-scandal chain
+      running back to Recruit in 1988; a failed reform bill then split the
+      party, and the July 1993 election left it with 223 seats, short of a
+      majority for the first time since its founding.
+    source: 'Encyclopaedia Britannica, Japan — Political developments; Wikipedia, 1993 Japanese general election, for the seat total'
 ---
 import Chart from '../../components/Chart.astro';
 import StatCallout from '../../components/StatCallout.astro';
