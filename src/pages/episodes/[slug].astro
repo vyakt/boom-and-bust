@@ -21,7 +21,7 @@ const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx < all.length - 1 ? all[idx + 1] : undefined;
 const { loop } = entry.data;
 ---
-<Base title={`${entry.data.title} · Boom & Bust`} description={entry.data.tagline}>
+<Base title={entry.data.searchTitle} description={entry.data.searchDescription} article years={entry.data.years}>
   <article class="episode">
     <header class="hero parchment">
       <p class="eyebrow">Episode · {entry.data.years} · {entry.data.place}</p>

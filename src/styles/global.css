@@ -454,3 +454,9 @@ a:hover { color: var(--ink); }
 @media (max-width: 25.49rem) {
   .toll { max-width: none; }
 }
+
+.site-footer .credit { margin-bottom: .75rem; color: var(--ink); }
+@media (max-width: 540px) {
+  .site-header { flex-direction: column; gap: .4rem; }
+  .site-header nav { flex-wrap: wrap; gap: .35rem 1rem; }
+}

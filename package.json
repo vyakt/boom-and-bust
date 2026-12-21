@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/search-assets.mjs",
     "preview": "astro preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
@@ -20,11 +21,15 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@napi-rs/canvas": "^0.1.80",
     "@types/d3-array": "^3.2.1",
     "@types/d3-geo": "^3.1.1",
     "@types/d3-scale": "^4.0.8",
     "@types/d3-shape": "^3.1.6",
     "@types/topojson-client": "^3.1.5",
+    "parse5": "^7.3.0",
     "typescript": "^5.6.0",
     "vitest": "^3.0.0",
     "yaml": "^2.9.0"

@@ -26,7 +26,7 @@ const fpSeries = entry.data.dataDir
   ? seriesModules[`../../data/${entry.data.dataDir}/series.json`]
   : undefined;
 ---
-<Base title={`${entry.data.title} · Boom & Bust`} description={entry.data.tagline}>
+<Base title={entry.data.searchTitle} description={entry.data.searchDescription} article years={entry.data.years}>
   <article class="flagship">
     <header class="hero parchment">
       <p class="eyebrow">Crash Nº {entry.data.order} · {entry.data.years}</p>
