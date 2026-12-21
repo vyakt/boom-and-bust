@@ -11,7 +11,7 @@ const label = atlas ? 'Share this crisis' : 'Share';
 <nav class:list={["share-story", { atlas }]} aria-label={atlas ? label : "Share this story"}>
   <span>{label}</span>
   {links.map(([name, icon, href]) => (
-    <a class={icon} href={href} target="_blank" rel="noopener noreferrer"
+    <a data-platform={name.toLowerCase()} class={icon} href={href} target="_blank" rel="noopener noreferrer"
       title={`Share on ${name}`} aria-label={`Share on ${name}`}>
       <img src={url(`/share/${icon}.svg`)} alt="" width="21" height="21" />
     </a>
@@ -26,8 +26,19 @@ const label = atlas ? 'Share this crisis' : 'Share';
 </nav>
 
 <script>
+  import { track } from '../lib/analytics';
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-story]')) {
     button.hidden = false;
+    const row = button.closest('nav')!;
+    row.addEventListener('click', event => {
+      const control = event.target instanceof Element && event.target.closest<HTMLElement>('a,button');
+      if (!control) return;
+      track('share-click', {
+        platform: control.dataset.platform ?? 'copy',
+        placement: row.classList.contains('atlas') ? 'atlas' : row.closest('header') ? 'top' : 'bottom',
+        section: 'boom-and-bust', path: new URL(button.dataset.copyStory!).pathname,
+      });
+    });
     const status = button.nextElementSibling!;
     let timer: number;
     button.addEventListener('click', async () => {

@@ -34,6 +34,7 @@ import { url } from '../lib/url';
       </select>
     </div>
     <script>
+      import { track } from '../lib/analytics';
       import { mountAtlas } from '../lib/atlas';
       import { TIMELINE } from '../data/timeline';
       const canvas=document.querySelector('canvas')!;
@@ -43,7 +44,10 @@ import { url } from '../lib/url';
       const hint=preview.textContent;
       if(new URLSearchParams(location.search).get('theme')==='dark')document.body.classList.add('dark');
       function openStory(href:string){
-        if(href && window.top)window.top.location.href=href;
+        if (!href || !window.top) return;
+        const story = TIMELINE.find(t => href.endsWith('/' + t.slug + '/'));
+        if (story) track('globe-select', { crisis: story.slug!, country: story.country, source: 'homepage' }, window.parent);
+        window.top.location.href = href;
       }
       const atlas=mountAtlas(canvas,{
         openAtlas(){document.querySelector<HTMLAnchorElement>('.controls a')!.click()},

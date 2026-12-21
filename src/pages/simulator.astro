@@ -69,6 +69,7 @@ const controls=[
   </div>
 </ExplorePage>
 <script>
+  import { track } from '../lib/analytics';
   import {chartFor,presets,type Conditions} from '../lib/bubble';
   const inputs=Array.from(document.querySelectorAll<HTMLInputElement>('.settings input'));
   const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-preset]'));
@@ -100,10 +101,20 @@ const controls=[
     inputs.forEach(i=>i.value=String(preset[i.name as keyof Conditions]));
     refresh();
   }
-  buttons.forEach(b=>b.onclick=()=>apply(presets[b.dataset.preset!]));
-  reset.onclick=()=>apply(presets['Credit boom']);
+  buttons.forEach(b => b.onclick = () => {
+    apply(presets[b.dataset.preset!]);
+    track('simulator-use', { action: 'preset', preset: b.dataset.preset! });
+  });
+  reset.onclick = () => {
+    apply(presets['Credit boom']);
+    track('simulator-use', { action: 'reset' });
+  };
   reset.hidden=buttons[0].parentElement!.hidden=false;
-  inputs.forEach(i=>{i.disabled=false;i.oninput=refresh});
+  inputs.forEach(i => {
+    i.disabled = false;
+    i.oninput = refresh;
+    i.onchange = () => track('simulator-use', { action: 'change', control: i.name });
+  });
   refresh();
 </script>
 <style>

@@ -123,6 +123,7 @@ const firstYear = TIMELINE[0].years;
 </section>
 
 <script>
+  import { track } from '../lib/analytics';
   import { shareLinks } from '../lib/share';
   import { mountAtlas } from '../lib/atlas';
   import { TIMELINE } from '../data/timeline';
@@ -187,6 +188,11 @@ const firstYear = TIMELINE[0].years;
       share.hidden = false;
     };
 
+    function selection(i: number, source: string) {
+      const story = TIMELINE[i];
+      track('globe-select', { crisis: story.slug!, country: story.country, source });
+    }
+
     const stop = () => {
       if (timer !== null) { clearInterval(timer); timer = null; }
       playBtn.textContent = '▶';
@@ -224,24 +230,29 @@ const firstYear = TIMELINE[0].years;
     share.addEventListener('pointerenter', stop);
     playBtn.addEventListener('click', () => (timer === null ? play() : stop()));
     slider.addEventListener('input', () => { stop(); setSel(visible[Number(slider.value)]); });
+    slider.addEventListener('change', () => selection(visible[Number(slider.value)], 'timeline'));
     markers.forEach((m, k) => {
       m.addEventListener('click', () => {
         if (m.classList.contains('is-filtered')) return;
         stop();
         setSel(k);
+        selection(k, 'map');
       });
     });
     items.forEach((it, k) => {
-      it.querySelector('.tour-row')?.addEventListener('click', () => { stop(); setSel(k); });
+      it.querySelector('.tour-row')?.addEventListener('click', () => { stop(); setSel(k); selection(k, 'list'); });
     });
     countryBtns.forEach((b) => {
-      b.addEventListener('click', () => applyFilter(b.dataset.country ?? ''));
+      b.addEventListener('click', () => {
+        applyFilter(b.dataset.country ?? '');
+        track('globe-filter', { country: b.dataset.country || 'All' });
+      });
     });
 
     tour.classList.add('tour-enhanced');
     const atlas = mountAtlas(canvas, {
       interrupt: stop,
-      select: setSel,
+      select(i) { setSel(i); selection(i, 'globe'); },
       preview: i => caption(i ?? visible[Number(slider.value)]),
     });
     modes.hidden = story.hidden = canvas.hidden = false;

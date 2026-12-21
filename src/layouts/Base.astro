@@ -37,6 +37,10 @@ const schema = { '@context': 'https://schema.org', '@graph': home ? [entity] : [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
+    {import.meta.env.PROD && <script is:inline defer src="https://cloud.umami.is/script.js"
+      data-website-id="79136b08-1023-49df-beda-8bbd470a4138"
+      data-domains="www.pratyaksha.in,pratyaksha.in"
+      data-exclude-search="true" data-exclude-hash="true"></script>}
     <link rel="canonical" href={canonical.href} />
     <meta name="author" content={author.name} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
@@ -81,5 +85,10 @@ const schema = { '@context': 'https://schema.org', '@graph': home ? [entity] : [
         see <a href={url("/about/")}>About</a> for data sources.
       </p>
     </footer>
+    <script>
+      import { storyEvents } from '../lib/analytics';
+      const prose = document.querySelector<HTMLElement>('article.flagship > .prose, article.episode > .prose');
+      if (prose) storyEvents(prose);
+    </script>
   </body>
 </html>

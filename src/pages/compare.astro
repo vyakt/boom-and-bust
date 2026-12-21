@@ -58,6 +58,7 @@ const pairs=[
   <noscript><p>Enable JavaScript to change the pair.</p></noscript>
 </ExplorePage>
 <script>
+  import { track } from '../lib/analytics';
   const panels=Array.from(document.querySelectorAll<HTMLElement>('[data-slug]'));
   const selects=Array.from(document.querySelectorAll('select'));
   const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pair]'));
@@ -77,7 +78,10 @@ const pairs=[
       for(const option of s.options) option.disabled=option.value===pair[1-i];
     });
     buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pair===pair.join(','))));
-    if(save) history.replaceState(null,'','?'+new URLSearchParams({left,right}));
+    if (save) {
+      history.replaceState(null, '', '?' + new URLSearchParams({left, right}));
+      track('compare-crises', { left, right });
+    }
   }
   const query=new URLSearchParams(location.search);
   show(query.get('left'),query.get('right'),false);
