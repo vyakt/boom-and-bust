@@ -57,6 +57,7 @@ humanCost:
       href: '/episodes/iceland-ireland-2008/'
       label: 'Iceland and Ireland, 2008'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramGfc from '../../components/diagrams/DiagramGfc.astro';
@@ -77,6 +78,8 @@ A bank could sell the mortgage to a firm that pooled thousands of loans. Investo
 The danger was shared exposure. When prices fell across many cities, borrowers who needed to refinance had fewer options at the same time. Investors struggled to value the pools. Lenders who had accepted those securities as collateral began demanding more security or refusing to renew loans.
 
 <DiagramGfc />
+
+In <a href={storyUrl('/episodes/amsterdam-1763/')}>Amsterdam in 1763</a>, merchants faced a similar deadline. A merchant who wanted to wait for grain prices to recover still needed credit to pay the bills coming due.
 
 ## Follow the turning points
 

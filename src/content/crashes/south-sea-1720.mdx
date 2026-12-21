@@ -55,6 +55,7 @@ humanCost:
       covering the losses.
     source: 'Encyclopaedia Britannica, 11th edition, 1911, South Sea Bubble; Velde, Britain’s Debt Restructuring, 1717–22, 2025'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramSouthSea from '../../components/diagrams/DiagramSouthSea.astro';
@@ -73,6 +74,8 @@ The South Sea Company offered holders of British government debt shares in excha
 The company also lent against its own stock. That made it easier to buy shares and left the lender exposed to the very price it was helping support. Its trading privileges included the trafficking of enslaved Africans to Spanish America.
 
 <DiagramSouthSea />
+
+Nearly three centuries later, <a href={storyUrl('/crashes/dot-com-2000/')}>internet companies</a> used their own shares to buy rivals. A falling price meant issuing more shares to pay the same purchase price.
 
 ## Follow the turning points
 

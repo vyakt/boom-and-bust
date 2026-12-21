@@ -57,6 +57,7 @@ humanCost:
       party over the economy.
     source: 'McQuerry, The Banking Sector Rescue in Mexico, Federal Reserve Bank of Atlanta Economic Review, Q3 1999; Domínguez, The 2000 National Elections in Mexico, Harvard ReVista, DRCLAS'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramMexico from '../../components/diagrams/DiagramMexico.astro';
@@ -75,6 +76,8 @@ Mexico managed the peso within a trading band. A foreign investor worried about 
 That made it easier to attract buyers in a difficult year. It also put currency risk on the government at a time when many bills would soon need to be repaid or replaced. Investors who received pesos could immediately try to buy dollars with them.
 
 <DiagramMexico />
+
+<a href={storyUrl('/episodes/german-credit-1931/')}>German banks in 1931</a> had also counted on foreign creditors renewing short loans. A factory could take years to earn the cash a creditor wanted that week.
 
 ## Follow the turning points
 

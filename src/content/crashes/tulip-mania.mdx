@@ -53,6 +53,7 @@ humanCost:
       financial folly.
     source: 'Goldgar, Tulip mania: the classic story of a Dutch financial bubble is mostly wrong, The Conversation, 2018; Goldgar, Tulipmania, 2007'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramTulip from '../../components/diagrams/DiagramTulip.astro';
@@ -71,6 +72,8 @@ A rare variety could take years to multiply. Some of the most coveted flowers ha
 The winter trade also reached common varieties. A buyer hoping to resell a contract before delivery depended on finding another buyer. Once prices fell, the terms on which a buyer could withdraw mattered as much as the last recorded sale.
 
 <DiagramTulip />
+
+For <a href={storyUrl('/episodes/china-property-2021/')}>buyers of unfinished apartments in China</a>, the order of payment and delivery mattered in a different way. Mortgage payments could begin before the buyer had a home to move into.
 
 ## Follow the turning points
 

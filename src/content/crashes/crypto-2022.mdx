@@ -55,6 +55,7 @@ humanCost:
       cooperation. Celsius’s Earn depositors were left with unsecured claims.
     source: 'US Department of Justice, US Attorney for the Southern District of New York, Samuel Bankman-Fried Sentenced To 25 Years In Prison, 28 March 2024; CFTC Release Number 8938-24, CFTC Obtains $12.7 Billion Judgment Against FTX and Alameda, 8 August 2024; Financial Stability Board, FSB finalises global regulatory framework for crypto-asset activities, 17 July 2023; In re Celsius Network LLC, Memorandum Opinion of 4 January 2023'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramCrypto from '../../components/diagrams/DiagramCrypto.astro';
@@ -73,6 +74,8 @@ A lender might accept $10,000 worth of tokens as security for a $6,000 loan. A 4
 Custody is a separate question. A customer who simply deposits assets with an exchange expects to get them back. The exchange can fail that test even when the customer has never taken out a loan.
 
 <DiagramCrypto />
+
+A trader buying shares on credit in <a href={storyUrl('/crashes/1929-wall-street/')}>New York in 1929</a> faced the same arithmetic. A small fall in the shares could wipe out the trader’s own stake.
 
 ## Follow the turning points
 

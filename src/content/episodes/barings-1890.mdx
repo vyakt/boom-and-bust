@@ -60,6 +60,7 @@ humanCost:
       brought arrests, exiles and revenge killings.
     source: 'Museo Casa Rosada, Secretaría General de la Presidencia de la Nación, Rendición del Parque; della Paolera and Taylor, Straining at the Anchor, 2001, chapter 3'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -76,6 +77,8 @@ Railways, ports and waterworks attracted British money to Argentina in the 1880s
 As the paper peso weakened and public finances deteriorated, investors questioned the borrowers’ ability to pay. Barings had committed to securities including those of a Buenos Aires water project. Each issue it failed to place tied up more of its own funds.
 
 <LoopDiagram {...frontmatter.loop} />
+
+During the <a href={storyUrl('/crashes/gfc-2008/')}>US mortgage crisis</a>, the funding problem reached buyers of mortgage securities. What happened when lenders stopped accepting those securities as collateral?
 
 ## What did a £17 million guarantee do?
 

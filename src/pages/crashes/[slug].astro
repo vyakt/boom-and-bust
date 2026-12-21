@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Fingerprint from '../../components/Fingerprint.astro';
+import ShareStory from '../../components/ShareStory.astro';
 import StoryLinks from '../../components/StoryLinks.astro';
 import HumanCost from '../../components/HumanCost.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
@@ -38,6 +39,7 @@ const fpSeries = entry.data.dataDir
         <span class="stat-label">{entry.data.stat.label}</span>
       </p>
       {fpSeries && <Fingerprint series={fpSeries} width={160} height={56} />}
+      <ShareStory title={entry.data.searchTitle} />
     </header>
     <div class="prose flagship-body">
       <Content />
@@ -51,6 +53,7 @@ const fpSeries = entry.data.dataDir
       )}
       {entry.id !== 'asia-1997' && <StoryLinks slug={entry.id} />}
     </div>
+    <ShareStory title={entry.data.searchTitle} />
     <footer class="reckoning-nav parchment">
       <PhaseStrip />
       {next && <a class="next-crash" href={url(`/crashes/${next.id}/`)}>Next crash: {next.data.title} →</a>}

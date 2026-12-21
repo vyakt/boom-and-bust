@@ -58,6 +58,7 @@ humanCost:
       changed; the count of unbuilt flats is still open.
     source: 'Freedom House, China Dissent Monitor, Issue 1: June–September 2022 and Issue 3: January–March 2023; NPR, Hong Kong court orders China’s Evergrande, which owes $300 billion, to liquidate, 29 January 2024'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -74,6 +75,8 @@ Presales gave developers cash before completion. When companies used those recei
 In 2020 officials introduced limits on borrowing for highly indebted developers. The rules became known as the three red lines. As financing tightened and sales weakened, developers with large unpaid bills found it harder to replace outgoing cash.
 
 <LoopDiagram {...frontmatter.loop} />
+
+<a href={storyUrl('/crashes/tulip-mania/')}>Dutch tulip traders</a> also signed contracts for delivery months ahead. The buyers faced a different worry. What if the goods were worth less than the agreed price when they arrived?
 
 ## Why did finishing apartments become a policy priority?
 

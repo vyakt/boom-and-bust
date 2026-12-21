@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,6 +8,7 @@ import config from '../astro.config.mjs';
 
 const root = new URL(config.base + '/', config.site);
 const locations = [];
+const storyImages = new Set();
 const unique = { title: new Set(), description: new Set(), image: new Set() };
 mkdirSync('dist/social', { recursive: true });
 for (const file of readdirSync('dist', { recursive: true }).sort()) {
@@ -54,6 +56,13 @@ for (const file of readdirSync('dist', { recursive: true }).sort()) {
   const png = socialCard(page, attr(body, 'data-years'));
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);
+  if (page['@type'] === 'Article') {
+    const digest = createHash('sha256').update(png).digest('hex');
+    assert(!storyImages.has(digest), 'Duplicate story preview on ' + file);
+    storyImages.add(digest);
+    assert.equal(tags['og:image:alt'], title, file);
+    assert.equal(tags['twitter:image:alt'], title, file);
+  }
   writeFileSync(join('dist', name), png);
 }
 assert(locations.includes(root.href));
@@ -63,4 +72,4 @@ writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${entries.join('\n')}
 </urlset>
 `);
-console.log(`Checked ${locations.length} canonicals, previews and sitemap entries.`);
+console.log(`Checked ${locations.length} canonicals, previews and sitemap entries, including ${storyImages.size} distinct story images.`);

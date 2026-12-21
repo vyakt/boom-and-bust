@@ -56,6 +56,7 @@ humanCost:
       Social Democrats rose from 22.1% to 28.3%.
     source: 'Jonung, Financial Crisis and Crisis Management in Sweden: Lessons for Today, ADBI Working Paper 165, 2009; Statistics Finland, StatFin table 13sw, party support in parliamentary elections'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramNordics from '../../components/diagrams/DiagramNordics.astro';
@@ -74,6 +75,8 @@ Norway, Finland and Sweden loosened lending restrictions at different points in 
 When rates rose or rental income fell, borrowers struggled to make payments. Selling a building into a weak market could leave the bank with a loss. The same problem turned up in many loan files at once.
 
 <DiagramNordics />
+
+During the <a href={storyUrl('/crashes/gfc-2008/')}>US housing bust</a>, the same fall in collateral values reached investors who had never made a mortgage loan. They owned securities backed by thousands of them.
 
 ## Follow the turning points
 

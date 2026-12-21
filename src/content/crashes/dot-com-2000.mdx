@@ -55,6 +55,7 @@ humanCost:
       Enron’s victims. No government fell.
     source: 'Public Law 107-204, the Sarbanes-Oxley Act of 2002, on govinfo; US Department of Justice, Southern District of New York, United States v. Bernard Ebbers; US Department of Justice, Criminal Division, United States v. Jeffrey K. Skilling'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramDotCom from '../../components/diagrams/DiagramDotCom.astro';
@@ -73,6 +74,8 @@ Set spending growth equal to the share of the original budget recovered from cus
 Venture funds financed expansion in the hope of a later sale or public listing. High stock prices made those exits attractive. A newly listed company could also use its own shares to acquire rivals. A falling share price weakened both routes to growth.
 
 <DiagramDotCom />
+
+The <a href={storyUrl('/crashes/south-sea-1720/')}>South Sea Company</a> had also found a use for a high share price. It could offer fewer shares to persuade a creditor to exchange government debt for stock.
 
 ## Follow the turning points
 

@@ -63,6 +63,7 @@ humanCost:
       being forgotten.
     source: 'Bank of England, The demise of Overend Gurney, Quarterly Bulletin 2016 Q2, quoting Bagehot, Lombard Street, 1873; Survey of London, volumes 43 and 44, The Isle of Dogs: Introduction'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -79,6 +80,8 @@ A short commercial bill has a date when cash should return. An investment in a r
 The firm converted into a limited company in 1865. New shareholders supplied capital, but changing the ownership structure did little to improve the quality of the old loans.
 
 <LoopDiagram {...frontmatter.loop} />
+
+A generation later, <a href={storyUrl('/episodes/barings-1890/')}>Baring Brothers</a> ran short of cash for a different reason. The firm had committed to buying bonds that it could no longer sell to investors.
 
 ## Why let Overend fail and lend to its rivals?
 

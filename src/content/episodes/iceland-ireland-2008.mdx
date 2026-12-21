@@ -62,6 +62,7 @@ humanCost:
       Fianna Fáil TDs; the thirty-first, elected in February 2011, had 20.
     source: 'The Reykjavík Grapevine, Ten Years Later: The Protests That Brought Down The Government, 30 January 2019; European Court of Human Rights, press release ECHR 357 (2017) on Haarde v. Iceland, 23 November 2017; Sigurður Einarsson and Others v. Iceland, application no. 39757/15, judgment of 4 June 2019, paragraphs 12–13; Houses of the Oireachtas members API, memberships live at the first sitting of the thirtieth Dáil on 14 June 2007 and of the thirty-first on 9 March 2011'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -78,6 +79,8 @@ Icelandic banks expanded abroad, borrowing in foreign currencies and attracting 
 Irish banks borrowed heavily in international markets and financed a domestic property boom. Ireland used the euro. When property developers could no longer repay loans, the question became how much of the loss would fall on public finances.
 
 <LoopDiagram {...frontmatter.loop} />
+
+The <a href={storyUrl('/episodes/savings-and-loan/')}>US savings and loan cleanup</a> shows how a promise to protect depositors can leave taxpayers paying for losses on property loans.
 
 ## Where did the losses go?
 

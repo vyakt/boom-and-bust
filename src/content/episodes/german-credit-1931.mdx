@@ -58,6 +58,7 @@ humanCost:
       measurable cause of what followed, not the whole of it.
     source: 'Britannica on Brüning; German Bundestag election records; Doerr, Gissler, Peydró and Voth, Journal of Finance, 2022'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -74,6 +75,8 @@ The Dawes Plan of 1924 reorganised German reparations payments. American investo
 Part of the money arriving in Germany took the form of short-term bank credits. Domestic borrowers used credit for industrial investment and public works. When foreign lending slowed, banks needed cash faster than those investments could return it.
 
 <LoopDiagram {...frontmatter.loop} />
+
+London’s <a href={storyUrl('/episodes/overend-gurney-1866/')}>Overend Gurney</a> had once made the timing problem even sharper. Its creditors could ask for their money back on demand.
 
 ## Why did the government close the banks?
 

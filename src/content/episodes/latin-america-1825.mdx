@@ -64,6 +64,7 @@ humanCost:
       href: '/episodes/barings-1890/'
       label: 'when Buenos Aires borrowed again'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -80,6 +81,8 @@ After the Napoleonic Wars, British savers looked beyond government bonds for hig
 Distance made the gap in information acute. Gregor MacGregor even sold bonds and passage to Poyais, an invented state. Settlers who sailed to the Central American coast discovered that the thriving town described to them did not exist.
 
 <LoopDiagram {...frontmatter.loop} />
+
+Investors in the <a href={storyUrl('/crashes/dot-com-2000/')}>dot-com boom</a> could visit the businesses they backed with a click. The harder question was how long those businesses could survive without another share sale.
 
 ## Why did British banks fail?
 

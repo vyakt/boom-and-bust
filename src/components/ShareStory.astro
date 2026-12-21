@@ -1,0 +1,85 @@
+---
+import { url } from '../lib/url';
+import { shareLinks } from '../lib/share';
+
+interface Props { title: string; atlas?: boolean }
+const { title, atlas = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const links = shareLinks(title, canonical);
+const label = atlas ? 'Share this crisis' : 'Share';
+---
+<nav class:list={["share-story", { atlas }]} aria-label={atlas ? label : "Share this story"}>
+  <span>{label}</span>
+  {links.map(([name, icon, href]) => (
+    <a class={icon} href={href} target="_blank" rel="noopener noreferrer"
+      title={`Share on ${name}`} aria-label={`Share on ${name}`}>
+      <img src={url(`/share/${icon}.svg`)} alt="" width="21" height="21" />
+    </a>
+  ))}
+  <button hidden type="button" data-copy-story={canonical} title="Copy link" aria-label="Copy link">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path class="link" d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8" />
+      <path class="check" d="m4 12 5 5L20 6" />
+    </svg>
+  </button>
+  <span role="status"></span>
+</nav>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-story]')) {
+    button.hidden = false;
+    const status = button.nextElementSibling!;
+    let timer: number;
+    button.addEventListener('click', async () => {
+      const link = button.dataset.copyStory!;
+      try {
+        await navigator.clipboard.writeText(link);
+        if (link !== button.dataset.copyStory) return;
+        button.classList.add('copied');
+        status.textContent = 'Copied!';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.classList.remove('copied');
+          status.textContent = '';
+        }, 2000);
+      } catch {
+        window.prompt('Copy this link', link);
+      }
+    });
+  }
+</script>
+
+<style>
+  .share-story {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    margin: 1rem auto 2rem;
+    font: 700 1rem var(--font-text);
+  }
+  .share-story.atlas { margin-block: .75rem 1.4rem; }
+  @media (max-width: 480px) {
+    .share-story.atlas > span:first-child { width: 100%; text-align: center; }
+  }
+  .share-story svg { width: 22px; height: 22px; }
+  .hero .share-story { margin-bottom: .5rem; }
+  a, button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .whatsapp { background: #098658; }
+  .twitter-x { background: #141414; }
+  .linkedin { background: #0a66c2; }
+  button { color: var(--ink); background: var(--paper); border: 1px solid var(--ink-faint); }
+  :is(a,button):is(:hover,:focus-visible) { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+  .copied .link, button:not(.copied) .check { display: none; }
+  [role=status] { position: absolute; top: 100%; color: var(--forest); font-size: .85rem; }
+</style>

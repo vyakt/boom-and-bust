@@ -1,4 +1,5 @@
 ---
+import ShareStory from './ShareStory.astro';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import land110 from 'world-atlas/land-110m.json';
@@ -83,6 +84,9 @@ const firstYear = TIMELINE[0].years;
       />
       <span id="tour-year" class="tour-year">{firstYear}</span>
     </div>
+    <div class="atlas-share" hidden>
+      <ShareStory atlas title={TIMELINE[0].title} />
+    </div>
     <noscript><style>
       .tour-controls, .tour-countries { display: none; }
       /* Without JS the tour can't run: show every crisis expanded as a plain list */
@@ -119,6 +123,7 @@ const firstYear = TIMELINE[0].years;
 </section>
 
 <script>
+  import { shareLinks } from '../lib/share';
   import { mountAtlas } from '../lib/atlas';
   import { TIMELINE } from '../data/timeline';
   const tour = document.querySelector('.map-tour');
@@ -138,10 +143,15 @@ const firstYear = TIMELINE[0].years;
     const flat = tour.querySelector<HTMLElement>('.flat-map')!;
     const modes = tour.querySelector<HTMLElement>('.atlas-switch')!;
     const story = tour.querySelector<HTMLAnchorElement>('.atlas-story')!;
+    const share = tour.querySelector<HTMLElement>('.atlas-share')!;
+    const shareAnchors = share.querySelectorAll('a');
+    const copy = share.querySelector('button')!;
+    const origin = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href).origin;
+    const entryLink = (i: number) => items[i].querySelector<HTMLAnchorElement>('a.entry-cta')!;
     const caption = (i: number) => {
       const t = TIMELINE[i];
       story.textContent = t.years + ' · ' + t.title + ' · ' + t.place + ' →';
-      story.href = items[i].querySelector<HTMLAnchorElement>('a.entry-cta')!.href;
+      story.href = entryLink(i).href;
     };
 
     const setSel = (g: number) => {
@@ -167,6 +177,14 @@ const firstYear = TIMELINE[0].years;
       slider.value = String(pos);
       yearEl.textContent = TIMELINE[g].years;
       atlas.focus(g);
+      const selected = TIMELINE[g];
+      const canonical = new URL(entryLink(g).pathname, origin).href;
+      const links = shareLinks(selected.title + ' · ' + selected.years, canonical);
+      shareAnchors.forEach((anchor, i) => anchor.href = links[i][2]);
+      copy.dataset.copyStory = canonical;
+      copy.classList.remove('copied');
+      share.querySelector('[role=status]')!.textContent = '';
+      share.hidden = false;
     };
 
     const stop = () => {
@@ -202,6 +220,8 @@ const firstYear = TIMELINE[0].years;
       playBtn.setAttribute('aria-label', 'Pause the tour');
     };
 
+    share.addEventListener('focusin', stop);
+    share.addEventListener('pointerenter', stop);
     playBtn.addEventListener('click', () => (timer === null ? play() : stop()));
     slider.addEventListener('input', () => { stop(); setSel(visible[Number(slider.value)]); });
     markers.forEach((m, k) => {

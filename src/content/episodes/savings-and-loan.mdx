@@ -60,6 +60,7 @@ humanCost:
       in prison.
     source: 'Curry and Shibut, FDIC Banking Review, 2000, for FIRREA; United States v. Keating, 147 F.3d 895 (9th Cir. 1998); Keating v. Hood, 191 F.3d 1053 (9th Cir. 1999)'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -76,6 +77,8 @@ Savings and loan associations, also called thrifts, financed long fixed-rate mor
 Regulators gave weak institutions more time to recover and expanded the kinds of investments they could make. Deposit brokers could direct insured savings to firms offering high rates. Some owners with little capital left took large risks in the hope of earning their way out of trouble.
 
 <LoopDiagram {...frontmatter.loop} />
+
+When <a href={storyUrl('/episodes/iceland-ireland-2008/')}>Irish banks ran into trouble in 2008</a>, the government went further. Its guarantee reached beyond depositors to cover many of the banks’ other creditors.
 
 ## Who paid for the cleanup?
 

@@ -58,6 +58,7 @@ humanCost:
       an annual 1,472%, telling Congress that Argentina was broke.
     source: 'UPI, State of siege declared in Argentina, 29 May 1989, and Menem inaugurated as Argentine president, 8 July 1989'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -74,6 +75,8 @@ Oil exporters deposited part of their earnings in international banks after the 
 As US monetary policy tightened, interest bills rose. A global slowdown weakened demand for exports. Borrowers needed more dollars just as earning them became harder. Banks that might have renewed a single loan became reluctant to extend new credit across the region.
 
 <LoopDiagram {...frontmatter.loop} />
+
+In <a href={storyUrl('/crashes/asia-1997/')}>Thailand in 1997</a>, a borrower could face a higher bill even at an unchanged interest rate. Each dollar of debt suddenly cost more baht to repay.
 
 ## Why did negotiations last so long?
 

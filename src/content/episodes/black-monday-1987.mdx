@@ -59,6 +59,7 @@ humanCost:
       over Black Monday.
     source: 'Report of the Presidential Task Force on Market Mechanisms, January 1988, conclusion; Bernhardt and Eckblad, Stock Market Crash of 1987, Federal Reserve History'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -75,6 +76,8 @@ Portfolio insurance attempted to limit losses by reducing exposure as shares fel
 Traders trying to profit from the gap could buy futures and sell shares. That transmitted pressure from one market to the other. Delayed prices and overloaded trading systems made it difficult to know what a portfolio was worth.
 
 <LoopDiagram {...frontmatter.loop} />
+
+In the <a href={storyUrl('/crashes/gfc-2008/')}>mortgage markets of 2008</a>, a lender could force a sale by asking for more collateral. Here the instruction to sell came from the investor’s own insurance strategy.
 
 ## What kept the market functioning?
 

@@ -62,6 +62,7 @@ humanCost:
       bankruptcies followed in 1766.
     source: 'Schnabel and Shin, The Crisis of 1763, pp.18–20; Narron and Skeie, Crisis Chronicles: The Commercial Credit Crisis of 1763, Federal Reserve Bank of New York, 2014'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -78,6 +79,8 @@ The Seven Years’ War created demand for provisions and opportunities for trade
 After peace in 1763, prices for goods including grain fell. A trader who had borrowed against a warehouse of grain might have to sell at a loss. Waiting for a better price required another round of credit.
 
 <LoopDiagram {...frontmatter.loop} />
+
+<a href={storyUrl('/episodes/german-credit-1931/')}>German banks in 1931</a> faced the same mismatch on a longer clock. They needed foreign lenders to renew short credits while factories took years to earn back the investment.
 
 ## How did the trouble reach other cities?
 

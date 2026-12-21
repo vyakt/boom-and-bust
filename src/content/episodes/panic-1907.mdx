@@ -56,6 +56,7 @@ humanCost:
       himself on 14 November 1907. No administration fell over the panic.
     source: 'Moen and Tallman, The Panic of 1907, Federal Reserve History, and its endnotes'
 ---
+import { url as storyUrl } from '../../lib/url';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 import Chart from '../../components/Chart.astro';
@@ -75,6 +76,8 @@ An attempt to corner United Copper shares had failed days earlier. The speculato
 Trust companies took deposits and made loans while holding smaller cash reserves than many national banks. They also lacked the same access to the assistance that clearinghouse members could offer one another.
 
 <LoopDiagram {...frontmatter.loop} />
+
+Customers of <a href={storyUrl('/crashes/crypto-2022/')}>crypto exchanges in 2022</a> also rushed to withdraw funds. Their first question was whether the assets shown in their accounts were still there.
 
 ## Who could supply cash fast enough?
 
