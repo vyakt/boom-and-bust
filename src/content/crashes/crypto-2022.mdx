@@ -3,10 +3,10 @@ title: 'The Crypto Mania'
 searchTitle: "The 2022 Crypto Crash, from Terra to FTX"
 searchDescription: "Follow the collapse of Terra, the lenders caught in the selloff and the failure of FTX. See how leverage turned falling prices into a run."
 years: '2018–2022'
-tagline: 'The most speculative asset ever invented meets the oldest pattern in finance'
+tagline: 'What a falling token price revealed about loans and customer funds'
 order: 11
 dataDir: 'crypto'
-stat: { value: '−77%', label: 'Bitcoin, Nov 2021 peak to Nov 2022 trough' }
+stat: { value: '−75%', label: 'Bitcoin in USDT, weekly closes in November 2021 and November 2022' }
 phases:
   - { name: displacement, from: '2018-12-15', to: '2020-03-31', step: 0 }
   - { name: boom, from: '2020-04-01', to: '2020-12-31', step: 1 }
@@ -55,29 +55,26 @@ humanCost:
       cooperation. Celsius’s Earn depositors were left with unsecured claims.
     source: 'US Department of Justice, US Attorney for the Southern District of New York, Samuel Bankman-Fried Sentenced To 25 Years In Prison, 28 March 2024; CFTC Release Number 8938-24, CFTC Obtains $12.7 Billion Judgment Against FTX and Alameda, 8 August 2024; Financial Stability Board, FSB finalises global regulatory framework for crypto-asset activities, 17 July 2023; In re Celsius Network LLC, Memorandum Opinion of 4 January 2023'
 ---
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import DiagramCrypto from '../../components/diagrams/DiagramCrypto.astro';
 import series from '../../data/crypto/series.json';
 
-## The Setup
+An exchange shows a balance on your screen. You ask to withdraw it. That request tests something the screen cannot show you. Does the exchange still have your assets, and can it return them today?
 
-After the 2018 crypto winter, the story got an upgrade. Bitcoin was no longer
-digital cash for the internet; it was "digital gold," an inflation hedge for an
-age of money printing — and when COVID hit in March 2020, the age of money
-printing duly arrived. Zero rates, stimulus checks, and a population stuck at
-home with trading apps: the displacement was macroeconomic, and it was real.
+In 2022 customers confronted that question after falling token prices had already exposed weaknesses at several crypto lenders. To understand one source of losses, start with a loan secured by tokens.
 
-What the cycle added was machinery. Stablecoins let dollars move at crypto
-speed; offshore exchanges offered 20–100× leverage through perpetual futures;
-DeFi protocols paid double-digit "yield" on deposits that were, functionally,
-loans to speculators.
+<Scenario kind="tokens" />
+
+## Why could a price fall force more selling?
+
+A lender might accept $10,000 worth of tokens as security for a $6,000 loan. A 40% fall removes the cushion. If the loan agreement requires extra protection, the borrower must add collateral or sell earlier. Several borrowers selling together can deepen a decline.
+
+Custody is a separate question. A customer who simply deposits assets with an exchange expects to get them back. The exchange can fail that test even when the customer has never taken out a loan.
 
 <DiagramCrypto />
 
-The 8th edition of the book gives this mania its own chapter, on the grounds
-that an asset with no cash flows, no issuer, and no anchor may be the purest
-speculative vehicle ever created — nothing to value it but the next buyer.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -87,72 +84,39 @@ speculative vehicle ever created — nothing to value it but the next buyer.
       events={[
         { date: '2020-03-13', label: 'COVID crash', step: 0 },
         { date: '2020-12-18', label: 'Corporate treasuries buy in', step: 1 },
-        { date: '2021-11-08', label: 'Peak: $69,000', step: 2 },
+        { date: '2021-11-08', label: 'Highest weekly close', step: 2 },
         { date: '2022-05-09', label: 'Terra breaks', step: 4 },
         { date: '2022-11-11', label: 'FTX files', step: 4 },
       ]}
-      title="Bitcoin / USDT, weekly close, 2018–2023 (log scale)"
+      title="Bitcoin / USDT, weekly close by week starting date, 2018–2023 (log scale)"
       source="Binance (BTCUSDT)"
       log={true}
     />
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, 2019–early 2020</h3>
-      <p>
-        The "digital gold" narrative takes hold as central banks ease. Even the
-        March 2020 COVID crash — bitcoin briefly halves in two days — reads, in
-        hindsight, as the last moment the asset was cheap.
-      </p>
+      <h3>2019–20 · A volatile asset</h3>
+      <p>Bitcoin fell sharply in March 2020 before recovering. The chart tracks the price of bitcoin in units of Tether, a token designed to trade close to one US dollar.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, 2020</h3>
-      <p>
-        Stimulus meets scarcity marketing. Public companies put bitcoin on their
-        balance sheets, PayPal opens the on-ramp to millions, and the halving
-        narrative does the rest. Price quadruples in nine months.
-      </p>
+      <h3>2020 · New borrowers</h3>
+      <p>Lenders offered interest to people who deposited crypto assets. The promised return depended on what the lender did with those assets and whether borrowers repaid.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, 2021</h3>
-      <p>
-        The greater-fool stage, industrialized: NFTs of rocks sell for millions,
-        memecoins mint overnight fortunes, exchanges buy Super Bowl ads, and
-        total crypto market value touches $3 trillion. In November, bitcoin
-        prints $69,000.
-      </p>
+      <h3>2021 · Rising collateral</h3>
+      <p>Higher prices let borrowers raise more money against the same tokens. Reinvesting the proceeds increased their exposure to the next price move.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, winter 2021–22</h3>
-      <p>
-        The Fed pivots hawkish and the marginal dollar stops arriving. Prices
-        grind down for months while the leverage stays in place — the system is
-        now a stack of collateralized positions waiting for a trigger.
-      </p>
+      <h3>Early 2022 · Less room for losses</h3>
+      <p>As prices fell, borrowers needed to find additional collateral. A lender relying on quick sales could discover that many other lenders were selling too.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, May–November 2022</h3>
-      <p>
-        Terra’s $60 billion algorithmic stablecoin unwinds in a week, taking
-        Celsius, Voyager, and Three Arrows with it. Six months later FTX — the
-        exchange that ran rescue operations all summer — turns out to have lent
-        its customers’ deposits to its own trading firm. Bitcoin bottoms near
-        $15,500; the panic ends only when the leverage is gone.
-      </p>
+      <h3>May–November · Different failures</h3>
+      <p>TerraUSD lost its dollar peg in May. Crypto lenders froze withdrawals over the summer. In November FTX filed for bankruptcy after a rush of withdrawal requests.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## What did a bitcoin chart miss?
 
-<div class="stats">
-  <StatCallout value="−77%" label="Bitcoin, Nov 2021 → Nov 2022" />
-  <StatCallout value="~$2tn" label="crypto market value erased in a year" />
-  <StatCallout value="0" label="taxpayer bailouts — and that's the interesting part" />
-</div>
-
-Every phase of the classic pattern ran at software speed, including the frauds
-revealed at low tide. What was missing was the other half of the book: no
-central bank stood behind crypto, so there was no lender of last resort — and
-also no case for one. The system burned out, the contagion barely touched the
-banks, and the cycle promptly began again. A hardy perennial indeed.
+Bitcoin’s decline shows the loss a holder faced. It cannot show which firms had lent out customer assets or hidden obligations. In its December 2022 complaint, the US Securities and Exchange Commission described how FTX customer funds had been diverted to Alameda Research. A recovering token price could not by itself restore access to those funds.

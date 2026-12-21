@@ -1,0 +1,95 @@
+---
+import { months, peak, repayment } from '../lib/baht';
+const example = repayment(1_000_000, peak, 0);
+const amount = (n: number) => '฿' + n.toLocaleString('en-US');
+---
+<section id="loan" aria-labelledby="loan-title">
+  <div class="eyebrow">Bangkok · Loan ledger</div>
+  <h2 id="loan-title">What would you owe?</h2>
+  <div class="inputs" hidden>
+    <label>Dollar loan
+      <select id="principal">
+        <option value="100000">$100,000</option>
+        <option value="1000000" selected>$1,000,000</option>
+        <option value="5000000">$5,000,000</option>
+      </select>
+    </label>
+    <label>Paid from dollar income
+      <select id="coverage">
+        <option value="0">None</option>
+        <option value="0.5">Half</option>
+        <option value="1">All</option>
+      </select>
+    </label>
+  </div>
+  <div class="ledger" aria-live="polite" aria-atomic="true">
+    <div>30 Jun 1997 <strong id="initial">{amount(example.initial)}</strong></div>
+    <div class="track"><div id="base" style={`width:${100 * example.initial/example.due}%`}></div></div>
+    <div><span id="date">30 Jan 1998</span> <strong id="due">{amount(example.due)}</strong></div>
+    <div class="track"><div id="current"></div></div>
+    <div id="difference">{amount(example.extra)} more to find</div>
+    <div id="rate">At ฿53.10 per US dollar</div>
+  </div>
+  <div id="period" hidden>
+    <label for="month">Move through the crisis</label>
+    <input id="month" type="range" min="0" max={months.length-1} value={peak} step="1" />
+    <div class="dates">
+      <button type="button" data-index="0">Jun ’97</button>
+      <button type="button" data-index={peak}>Jan ’98</button>
+      <button type="button" data-index={months.length-1}>Jun ’98</button>
+    </div>
+  </div>
+  <small>Bars show the baht needed to buy the remaining dollars. This example excludes interest and fees. Each date uses the last available <a href="https://fred.stlouisfed.org/series/DEXTHUS">Federal Reserve quote</a> of the month.</small>
+</section>
+<script>
+  import { months, peak, repayment } from '../lib/baht';
+  const panel = document.querySelector('#loan')!;
+  const principal = panel.querySelector<HTMLSelectElement>('#principal')!;
+  const coverage = panel.querySelector<HTMLSelectElement>('#coverage')!;
+  const month = panel.querySelector<HTMLInputElement>('#month')!;
+  const money = (n: number) => '฿' + n.toLocaleString('en-US');
+  function render() {
+    const i = Number(month.value);
+    const usd = Number(principal.value);
+    const { initial, due, extra, rate } = repayment(usd, i, Number(coverage.value));
+    const date = new Date(months[i].date).toLocaleDateString('en-GB', {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+    });
+    month.setAttribute('aria-valuetext', date);
+    panel.querySelector('#date')!.textContent = date;
+    panel.querySelector('#initial')!.textContent = money(initial);
+    panel.querySelector('#due')!.textContent = money(due);
+    panel.querySelector('#rate')!.textContent = 'At ฿' + rate.toFixed(2) + ' per US dollar';
+    panel.querySelector('#difference')!.textContent = !initial ? 'Dollar income covers the loan'
+      : extra === 0 ? 'No change from June 1997' : money(extra) + ' more to find';
+    const max = usd * months[peak].value;
+    panel.querySelector<HTMLElement>('#base')!.style.width = 100 * initial / max + '%';
+    panel.querySelector<HTMLElement>('#current')!.style.width = 100 * due / max + '%';
+  }
+  panel.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.onclick = () => {
+    month.value = b.dataset.index!;
+    render();
+  });
+  panel.addEventListener('input', render);
+  panel.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
+  render();
+</script>
+<style>
+  #loan { padding: clamp(1rem,4vw,2rem); background: #fffaf0; border-block: 3px double var(--brass); margin-block: 1.8rem; }
+  #loan h2 { margin: .35rem 0 1.3rem; }
+  .inputs:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .8rem; }
+  select, button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #aa9978; border-radius: 4px; min-height: 44px; cursor: pointer; }
+  select { display: block; width: 100%; padding: .3rem; }
+  label { font-size: .95rem; }
+  .ledger { margin-block: 1.4rem; font-variant-numeric: tabular-nums; }
+  .ledger > div { display: flex; justify-content: space-between; flex-wrap: wrap; }
+  .track { background: #eae0cc; height: .85rem; margin: .3rem 0 1rem; }
+  #base { background: var(--forest); }
+  #current { background: var(--oxblood); width: 100%; }
+  #difference { color: var(--oxblood); font: bold clamp(1.25rem,4vw,1.7rem)/1.2 var(--font-display); }
+  #rate, small { display: block; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); margin-top: .5rem; }
+  input { width: 100%; margin: 0; display: block; height: 36px; accent-color: var(--oxblood); cursor: pointer; }
+  .dates { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+  button { font-size: .9rem; padding-inline: .5rem; }
+  button:hover { background: var(--parchment); }
+</style>

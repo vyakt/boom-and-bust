@@ -1,12 +1,12 @@
 ---
 title: 'The Asian Financial Crisis'
 searchTitle: "What Caused the 1997 Asian Financial Crisis?"
-searchDescription: "Trace the fall of Thailand’s baht and see how currency pegs, short-term dollar loans and falling reserves spread the crisis across Asia."
+searchDescription: "Try a dollar loan at historical baht exchange rates. See why Thailand floated its currency in 1997 and how the crisis spread to Indonesia and South Korea."
 years: '1993–1998'
-tagline: 'Miracle economies discover what a pegged currency really costs'
+tagline: 'How a million-dollar loan more than doubled in baht'
 order: 8
 dataDir: 'asia'
-stat: { value: '−53%', label: 'Thai baht vs the dollar, June 1997 to the 1998 trough' }
+stat: { value: '−53%', label: 'Change in the baht’s dollar value, June 1997 to January 1998 (month-end)' }
 phases:
   - { name: displacement, from: '1994-01-01', to: '1995-12-31', step: 0 }
   - { name: boom, from: '1996-01-01', to: '1996-12-31', step: 1 }
@@ -57,105 +57,122 @@ humanCost:
     source: 'US Department of State, 1998 Country Reports on Human Rights Practices: Indonesia; US Department of State, 1997 Country Reports on Human Rights Practices: Thailand, 30 January 1998; Congressional Research Service, Asian Financial Crisis and Recovery, RL30517, 2000; CRS, Indonesia: May 1998 Political Crisis and Implications for U.S. Policy, 98-468F, 18 May 1998'
 ---
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
+import BahtLoan from '../../components/BahtLoan.astro';
 import DiagramAsia from '../../components/diagrams/DiagramAsia.astro';
 import series from '../../data/asia/series.json';
+import { url as storyUrl } from '../../lib/url';
 
-## The Setup
+Imagine you own an office building in Bangkok. Your tenants pay rent in baht.
+You owe a bank one million US dollars. On 30 June 1997, you could have bought
+those dollars for **25.15 million baht**.
 
-The World Bank called it the East Asian Miracle, and the growth was real:
-Thailand, Malaysia, Indonesia, and Korea had industrialized faster than
-any economies in history. The displacement of the 1990s was financial
-opening — Thailand’s offshore banking window, the Bangkok International
-Banking Facility, was built to import dollars, and it worked spectacularly.
+Two days later, Thailand stopped defending the baht’s exchange rate. By the end
+of January, buying the same million dollars took **53.1 million baht**.
+Where could you find another 27.95 million when your tenants still paid the same rent?
 
-Dollar loans came in short-term and cheap; pegged exchange rates made
-hedging look like a waste of money. The borrowed dollars went long — into
-Bangkok office towers, Jakarta conglomerates, Korean chaebol capacity —
-creating the double mismatch of currency and maturity that the book marks
-as the signature of every emerging-market bust since 1825.
+<BahtLoan />
 
-<DiagramAsia />
+Try paying half the loan from dollar income, as an exporter might.
+The extra baht you need in January falls to just under 14 million. An office
+landlord collecting only baht had no such protection unless they had arranged
+it in advance, for example by agreeing on a price for future dollars.
 
-By 1996 exports had stalled, the towers were empty, and the finance
-companies that funded them were quietly insolvent. The money kept coming
-anyway — the peg guaranteed it, everyone said.
+## How a cheap loan became a trap
 
-<div class="scrolly">
+For years a dollar cost about 25 baht. Thailand’s central bank kept the baht
+close to a basket of currencies dominated by the dollar. That arrangement,
+called a **peg**, made it tempting to take the lower interest rate on a dollar
+loan and assume the exchange rate would hold.
+
+A developer could borrow abroad, exchange the dollars for baht and pay local
+builders. Two problems were hidden in that transaction.
+
+- **The currency mismatch.** A fall in the baht raised the cost of repaying the dollar loan. The rent contract still promised the same number of baht.
+- **The timing mismatch.** Rent would come in over years. A short loan might fall due before the first tenant moved in. The developer would need a lender willing to renew it.
+
+Banks could face the same squeeze. A bank that borrowed dollars for six months
+and lent the money out for five years had to keep finding new funding, even
+when every customer paid on time.
+
+## The months the peg gave way
+
+Follow the price of one dollar. A rising line means a weaker baht.
+The [Federal Reserve series](https://fred.stlouisfed.org/series/DEXTHUS)
+shows the last available quote each month in this chart.
+
+<div class="scrolly asia-timeline">
   <div class="scrolly-figure">
-    <Chart
-      series={series}
-      phases={frontmatter.phases}
+    <Chart series={series} phases={frontmatter.phases}
       events={[
-        { date: '1997-02-05', label: 'Somprasong misses a payment', step: 2 },
-        { date: '1997-06-27', label: 'Finance companies suspended', step: 2 },
-        { date: '1997-07-02', label: 'The baht floats', step: 3 },
-        { date: '1997-11-21', label: 'Korea goes to the IMF', step: 4 },
-        { date: '1998-01-31', label: 'The baht’s weakest month', step: 4 },
+        { date: '1997-06-30', label: '฿25.15', step: 2 },
+        { date: '1998-01-30', label: '฿53.10', step: 4 },
       ]}
-      title="Thai baht per US dollar, monthly, 1994–1999 — a rising line means a weaker baht"
+      title="Baht per US dollar · Month-end observations, 1994–99"
       source="Federal Reserve H.10 via FRED (DEXTHUS)"
     />
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, 1993–95</h3>
-      <p>
-        Financial opening turns a trade miracle into a capital-inflow
-        machine. The baht sits welded at 25 to the dollar, which is
-        precisely what makes the borrowing feel safe.
-      </p>
+      <h3>1993–95 · Dollars arrive</h3>
+      <p>Thailand opened the Bangkok International Banking Facility in 1993. Banks could borrow abroad and lend to Thai businesses. The steady exchange rate made the cost of repayment look predictable.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom past the fundamentals, 1996</h3>
-      <p>
-        Export growth stops; construction doesn’t. Finance companies roll
-        short dollar funding into empty towers, and the current account
-        deficit hits 8% of GDP — Mexican territory, two years after Mexico.
-      </p>
+      <h3>1996 · The warning signs</h3>
+      <p>Export growth stalled and the property market weakened. A lender counting on a sale of the building to recover a bad loan now had to ask what a buyer would actually pay.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>The doomed defense, first half of 1997</h3>
-      <p>
-        Defaults begin — Somprasong in February, Finance One by May — and
-        speculators test the peg. The central bank fights back with $30bn
-        of forward sales it doesn’t really have, doubling the bet at the
-        top of the cycle. The chart stays flat to the last day.
-      </p>
+      <h3>Early 1997 · Defending the peg</h3>
+      <p>As investors sold baht, the Bank of Thailand sold dollars and bought baht. It also promised to deliver dollars later. Those promises tied up reserves that might otherwise have been available in an emergency.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress becomes contagion, July–October 1997</h3>
-      <p>
-        Floated on July 2, the baht drops by a fifth in a day — and every
-        dollar debtor in Asia is suddenly suspect. The Philippines,
-        Malaysia, and Indonesia follow within weeks; the rupiah goes into
-        free fall.
-      </p>
+      <h3>2 July 1997 · The float</h3>
+      <p>Thailand allowed the market to set the exchange rate. By the end of July, a dollar cost 32.30 baht. In a single month our landlord’s repayment bill had risen by 7.15 million baht.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, November 1997 – January 1998</h3>
-      <p>
-        Korea — the world’s eleventh-largest economy — runs out of reserves
-        rolling its banks’ short-term debt and signs with the IMF in
-        December. The baht bottoms −53% from June; Indonesia’s GDP will
-        shrink by an eighth, and Suharto’s thirty-year regime falls with
-        the rupiah.
-      </p>
+      <h3>January 1998 · The bill comes due</h3>
+      <p>At 53.10 baht per dollar, the landlord needed 111% more baht than in June. By June 1998, the rate had recovered to 42.15. A borrower whose bank demanded payment in January could hardly wait for that recovery.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Why did trouble in Bangkok reach Seoul?
 
-<div class="stats">
-  <StatCallout value="$118bn" label="IMF-led packages: Thailand, Indonesia, Korea" />
-  <StatCallout value="−13%" label="Indonesian GDP, 1998" />
-  <StatCallout value="2×" label="what a peg break does to a dollar debt" />
-</div>
+A lender who had just seen a seemingly stable exchange rate collapse in
+Thailand had good reason to check the rest of its loans. Which borrowers
+needed dollars soon? Which banks had enough dollars on hand?
 
-The rescues came with austerity that deepened the slump, and Asia drew a
-generational conclusion: never again depend on the IMF. The region spent
-the next decade hoarding the reserves that would cushion 2008. In the
-book’s framework, 1997 is the definitive twin crisis — banking and
-currency collapsing together — and the proof that the lender of last
-resort’s conditions matter as much as its money.
+When several lenders decided to take their money back at once, their
+caution made the shortage worse. Borrowers rushed to buy dollars, putting
+more pressure on local currencies. Economists call this transmission of
+financial stress across borders **contagion**.
+
+<DiagramAsia />
+
+## Why a 53% fall could more than double the bill
+
+The answer depends on which currency you start with. One baht bought
+about 3.98 US cents in June 1997 and just 1.88 cents in January 1998.
+It had lost about 53% of its dollar value. Looking the other way, the
+price of a dollar rose from 25.15 to 53.10 baht, a 111% increase.
+
+For the landlord, the cost of buying dollars could swallow the rent.
+For the bank, a missed payment meant less cash to repay its own creditors.
+That feedback between a falling currency and a weakened banking system
+helps explain why the crisis reached people who had never borrowed a dollar.
+
+Two other crises show how each risk can surface separately. In
+<a href={storyUrl('/crashes/mexico-1994/')}>Mexico in 1994</a>, the government
+faced a surge in the peso cost of dollar-linked debt. In
+<a href={storyUrl('/episodes/panic-1907/')}>New York in 1907</a>, depositors
+wanted cash faster than trust companies could sell their assets.
+
+<details>
+  <summary>Sources and calculations</summary>
+  <ul>
+    <li><a href="https://www.federalreservehistory.org/essays/asian-financial-crisis">Federal Reserve History · Asian Financial Crisis</a> traces how pressure on the baht spread across the region.</li>
+    <li><a href="https://fred.stlouisfed.org/data/DEXTHUS">Federal Reserve daily exchange rates</a>. The chart and calculator use month-end observations. The weakest daily rate can differ from the month-end figure.</li>
+    <li>The change in the baht’s dollar value is 25.15 ÷ 53.10 − 1. The change in the baht cost of a dollar is 53.10 ÷ 25.15 − 1.</li>
+    <li><a href="https://www.elibrary.imf.org/display/book/9781451965476/ch007.xml">IMF research on Asian credit markets</a> describes Bangkok’s offshore banking facility and the flow of foreign loans into real estate.</li>
+    <li><a href="https://www.elibrary.imf.org/display/book/9781557757838/ch01.xml">IMF review of the three crisis programs</a> covers reserve commitments, funding pressures and the policy response.</li>
+  </ul>
+</details>

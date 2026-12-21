@@ -3,7 +3,7 @@ title: 'The Nordic Banking Crises'
 searchTitle: "The Nordic Banking Crises of the 1990s"
 searchDescription: "Compare the credit booms in Norway, Sweden and Finland. Follow the shift from deregulation to property losses and bank rescues."
 years: '1985–1994'
-tagline: 'Three model economies deregulate credit and burn their banking systems'
+tagline: 'How property losses used up the capital of Nordic banks'
 order: 6
 dataDir: 'nordics'
 stat: { value: '−49%', label: 'Swedish share prices, 1989 peak to 1992 trough' }
@@ -56,30 +56,26 @@ humanCost:
       Social Democrats rose from 22.1% to 28.3%.
     source: 'Jonung, Financial Crisis and Crisis Management in Sweden: Lessons for Today, ADBI Working Paper 165, 2009; Statistics Finland, StatFin table 13sw, party support in parliamentary elections'
 ---
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import DiagramNordics from '../../components/diagrams/DiagramNordics.astro';
 import series from '../../data/nordics/series.json';
 
-## The Setup
+A bank has lent 100 million kronor. Its owners put up eight million and creditors supplied the rest. Even if borrowers repay nine tenths of the total, the bank has lost more than its owners invested.
 
-Norway, Sweden, and Finland entered the 1980s with the most regulated
-banking systems in the capitalist world — lending ceilings, interest caps,
-and currency controls that had made banking a boring public utility for
-fifty years. Then, within a few years of each other, all three swept the
-controls away. Sweden’s “November revolution” of 1985 abolished lending
-ceilings overnight.
+When property borrowers across the Nordic countries got into trouble, governments had to decide who would cover losses like these.
 
-Banks that had spent decades rationing credit suddenly competed for market
-share, and the finance houses beside them competed harder. The natural
-outlet was property. And because all three currencies were pegged, banks
-and firms could fund the boom in cheaper deutschmarks and dollars — FX
-risk was somebody else’s problem, later.
+<Scenario kind="bank" />
+
+## Why were so many loans exposed to property?
+
+Norway, Finland and Sweden loosened lending restrictions at different points in the 1980s. Banks competing for new business could expand quickly by financing property. Recent transactions provided reassuring appraisals while prices were rising.
+
+When rates rose or rental income fell, borrowers struggled to make payments. Selling a building into a weak market could leave the bank with a loss. The same problem turned up in many loan files at once.
 
 <DiagramNordics />
 
-Credit-to-GDP ratios jumped by a third in five years. Helsinki, riding
-Soviet trade and a casino stock market, ran hottest of all.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -99,67 +95,28 @@ Soviet trade and a casino stock market, ran hottest of all.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, 1985–87</h3>
-      <p>
-        Deregulation is the sensible modernization everyone recommended.
-        But fifty years of pent-up borrowing demand meets bankers with no
-        living memory of a credit loss — the most dangerous combination
-        the book knows.
-      </p>
+      <h3>1985–87 · Lending limits loosen</h3>
+      <p>Sweden removed lending ceilings in November 1985. Norwegian credit expansion was already under way. The three countries entered the cycle at different times.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, 1988–89</h3>
-      <p>
-        Property and shares double together. Real after-tax interest rates
-        are negative — generous deductions meet high inflation — so
-        borrowing is literally being paid to borrow.
-      </p>
+      <h3>1988–89 · The property cycle</h3>
+      <p>Purchases financed by larger loans helped lift prices. That in turn raised the amount another buyer could borrow against a similar building.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, 1989–90</h3>
-      <p>
-        Commercial rents price in a future that arithmetic can’t deliver;
-        Finnish conglomerates leverage into each other’s shares. The
-        Stockholm index peaks in August 1989, months before anyone admits
-        the party is over.
-      </p>
+      <h3>1989–90 · The Swedish market turns</h3>
+      <p>The chart follows Swedish shares, one measure of expectations in one country. It does not measure regional house prices or bank losses.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, 1990–91</h3>
-      <p>
-        The finance houses go first — Nyckeln’s September 1990 collapse
-        freezes the commercial-paper market that funded them. Property
-        stops selling; German reunification pushes European rates up just
-        as the pegs demand they be defended.
-      </p>
+      <h3>1990–91 · Funding dries up</h3>
+      <p>The Swedish finance company Nyckeln could no longer refinance its borrowing in 1990. Finland faced an additional blow when trade with the Soviet Union collapsed.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, 1991–93</h3>
-      <p>
-        Sweden’s share index gives back −49% peak to trough while banks’
-        property books implode; Finland loses over a tenth of GDP. The
-        Riksbank briefly sets its marginal rate at 500% in September 1992
-        to defend the krona, then lets it float in November. Two of the
-        three countries end up owning most of their banking systems.
-      </p>
+      <h3>1991–93 · The public response</h3>
+      <p>Governments supplied capital and reorganised troubled banks. In 1992 Sweden guaranteed a broad range of bank obligations and later allowed the krona to float.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Who did a guarantee protect?
 
-<div class="stats">
-  <StatCallout value="3" label="banking systems in systemic crisis" />
-  <StatCallout value="500%" label="the Riksbank’s peg-defense rate, Sept 1992" />
-  <StatCallout value="−11%" label="Finland’s output loss, 1991–93" />
-</div>
-
-The Nordic resolution became the modern textbook: act fast, guarantee
-broadly, nationalize honestly, park the wreckage in bad banks — Sweden’s
-Securum — and sell it off in daylight. Swedish taxpayers were largely made
-whole once the bad banks had sold down; Finnish taxpayers were not, and
-Finland’s bill net of asset sales still came to around 5% of GDP. 2008’s
-crisis managers studied Stockholm openly. The book files the episode under
-its most reliable rule: financial liberalization, wherever it arrives, is
-followed within a decade by a credit boom and a banking crisis — even in
-economies famous for good government.
+A promise to repay bank creditors could stop a rush to withdraw funds. Restoring a bank’s capital required a separate decision about losses, new investment and ownership. Sweden could protect creditors while requiring existing shareholders to absorb losses in rescued banks.

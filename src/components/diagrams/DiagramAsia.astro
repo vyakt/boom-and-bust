@@ -1,25 +1,54 @@
 ---
-// Offshore dollar borrowing behind a peg: the double mismatch.
+import { geoGraticule, geoOrthographic, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import land from 'world-atlas/land-110m.json';
+
+const projection = geoOrthographic().translate([150,150]).scale(139).rotate([-115,-15]);
+const path = geoPath(projection).digits(1);
+const places = [
+  { city: 'Bangkok', coords: [100.5,13.75], date: '2 July', country: 'Thailand',
+    detail: 'Thailand let the baht float after spending reserves and promising future dollar sales to defend its exchange rate.' },
+  { city: 'Jakarta', coords: [106.8,-6.2], date: '14 August', country: 'Indonesia',
+    detail: 'Indonesia let the rupiah float. As it fell, companies that earned rupiah struggled to buy the dollars they owed foreign lenders.' },
+  { city: 'Seoul', coords: [127,37.56], date: '4 December', country: 'South Korea',
+    detail: 'The IMF approved a rescue for South Korea. Banks faced a deadline as foreign creditors refused to renew short-term loans.' },
+].map(p => ({ ...p, point: projection(p.coords as [number, number])! }));
 ---
-<figure class="mech-diagram">
-  <svg viewBox="0 0 720 300" role="img" aria-label="How pegged currencies and offshore dollar loans built the Asian bubble">
-    <defs>
-      <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1a1712" />
-      </marker>
-    </defs>
-    <g class="box"><rect x="20" y="40" width="180" height="64" /><text x="110" y="66" text-anchor="middle">Offshore dollars</text><text x="110" y="84" text-anchor="middle">via the Bangkok IBF</text></g>
-    <g class="box"><rect x="280" y="40" width="160" height="64" /><text x="360" y="66" text-anchor="middle">Banks &amp; finance</text><text x="360" y="84" text-anchor="middle">companies</text></g>
-    <g class="box"><rect x="520" y="40" width="180" height="64" /><text x="610" y="66" text-anchor="middle">Property towers,</text><text x="610" y="84" text-anchor="middle">chaebol capacity</text></g>
-    <g class="box hot"><rect x="280" y="200" width="160" height="64" /><text x="360" y="226" text-anchor="middle">Collateral values</text><text x="360" y="244" text-anchor="middle">rise</text></g>
-    <path class="flow" d="M200,72 L278,72" marker-end="url(#arrA)" />
-    <text class="flow-label" x="239" y="60" text-anchor="middle">peg = “free” FX risk</text>
-    <path class="flow" d="M440,72 L518,72" marker-end="url(#arrA)" />
-    <text class="flow-label" x="479" y="60" text-anchor="middle">short-term dollars, long projects</text>
-    <path class="flow" d="M610,104 L610,232 L442,232" marker-end="url(#arrA)" />
-    <text class="flow-label" x="580" y="180" text-anchor="middle">prices ↑</text>
-    <path class="flow" d="M280,232 L110,232 L110,106" marker-end="url(#arrA)" />
-    <text class="flow-label" x="145" y="220" text-anchor="middle">looks safe → borrow more dollars</text>
+<figure class="region">
+  <svg viewBox="0 0 300 300" role="img" aria-label="Bangkok, Jakarta and Seoul on a globe centred on East and Southeast Asia">
+    <circle cx="150" cy="150" r="145" fill="none" stroke="var(--brass)" />
+    <circle cx="150" cy="150" r="139" fill="#fff7df" stroke="var(--brass)" />
+    <path d={path(feature(land as any, land.objects.land as any))} fill="#c9b890" stroke="#907951" stroke-width=".55" />
+    <path d={path(geoGraticule().step([15,15])())} fill="none" stroke="#74572e" opacity=".26" stroke-width=".55" />
+    {places.map(({ city, point: [x,y] },i) => (
+      <a href={'#city-' + i} aria-label={'Read about ' + city}>
+        <circle cx={x} cy={y} r="6" fill="var(--oxblood)" stroke="white" stroke-width="2" />
+        <text x={x+(i===1?10:-10)} y={y+5} text-anchor={i===1?'start':'end'}>{city}</text>
+      </a>
+    ))}
   </svg>
-  <figcaption>The double mismatch: short-term dollar debt funding long-term local assets, insured only by a peg. When the peg broke, every borrower’s debt doubled in the currency they earned.</figcaption>
+  <figcaption>
+    <div class="eyebrow">Three turning points · 1997</div>
+    {places.map((p,i) => (
+      <section id={'city-' + i} tabindex="-1">
+        <strong>{p.date} · {p.country}</strong>
+        <div>{p.detail}</div>
+      </section>
+    ))}
+    <a href="https://www.elibrary.imf.org/display/book/9781557757838/ch01.xml">IMF country accounts, boxes 1.1–1.3</a>
+  </figcaption>
 </figure>
+<style>
+  .region { margin: 1.6rem 0; display: grid; align-items: center; gap: 1rem; }
+  svg { width: min(100%, 320px); margin: auto; }
+  text { font: bold 15px var(--font-text); paint-order: stroke; stroke: #fff7df; stroke-width: 4; fill: var(--oxblood); text-decoration: underline; }
+  section { margin-bottom: .85rem; scroll-margin-top: 6rem; }
+  section:target, section:focus { outline: 1px solid var(--brass); outline-offset: 5px; background: var(--parchment); }
+  figcaption { line-height: 1.45; font-size: 1rem; }
+  strong { color: var(--oxblood); }
+  @media (min-width: 700px) {
+    .region { grid-template-columns: min(45%, 27.5rem) 1fr; gap: clamp(1.5rem, 5vw, 5rem); margin-block: 2.5rem; }
+    svg { width: 100%; }
+    figcaption { font-size: 1.125rem; line-height: 1.55; }
+  }
+</style>

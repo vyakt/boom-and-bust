@@ -3,13 +3,13 @@ title: 'The Amsterdam Crisis'
 searchTitle: "The Amsterdam Banking Crisis of 1763"
 searchDescription: "Trace the bills of exchange that linked Amsterdam and Hamburg, and see why the end of the Seven Years’ War put merchant banks under pressure."
 years: '1763'
-tagline: 'Peace breaks out, and the first modern banking panic follows'
+tagline: 'How one merchant’s signature put another merchant’s cash at risk'
 order: 1
 place: 'Amsterdam'
 stats:
-  - { value: '38', label: 'Amsterdam houses that failed or suspended' }
-  - { value: '~10×', label: 'leverage typical in acceptance-loan chains' }
-  - { value: '6 weeks', label: 'from first failure to the end of the panic' }
+  - { value: 'February', label: 'Peace ends the Seven Years’ War in Europe' }
+  - { value: 'Summer', label: 'De Neufville suspends payments' }
+  - { value: '3 cities', label: 'Amsterdam, Hamburg and Berlin shared credit links' }
 phases: [displacement, boom, distress, panic]
 loop:
   source: 'Merchant bankers'
@@ -18,8 +18,7 @@ loop:
   intermediaryNote: 'endorsed and re-endorsed'
   asset: 'Wartime commodities'
   assetNote: 'grain, sugar, tobacco'
-  feedback: 'rising prices justified the next bill'
-  caption: 'A bill of exchange endorsed by five houses looked five times as safe. When commodity prices broke, the same endorsements meant one failure was five failures.'
+  caption: 'When the buyer of a cargo could not pay, the accepting house still owed the holder of the bill. A signature could turn into a demand for cash.'
 humanCost:
   lede: >-
     1763 fell on a narrow world of merchant houses, and the record it left is a
@@ -63,31 +62,25 @@ humanCost:
       bankruptcies followed in 1766.
     source: 'Schnabel and Shin, The Crisis of 1763, pp.18–20; Narron and Skeie, Crisis Chronicles: The Commercial Credit Crisis of 1763, Federal Reserve Bank of New York, 2014'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-The Seven Years’ War had been extremely good for Amsterdam. Neutral Dutch
-merchants financed and shipped what the belligerents needed, and the great
-merchant-banking houses funded it with acceptance credit — bills of
-exchange that each house endorsed in turn, so that a single cargo might
-carry the guarantee of five firms at once. Each endorsement made the paper
-look safer, and safer paper meant more of it.
+A merchant in Hamburg has a bill signed by a respected Amsterdam house. He can sell it today for cash because the buyer expects the Amsterdam firm to pay at maturity. The firm earns a fee for lending its name.
 
-Peace, signed in February 1763, was the displacement in reverse. Wartime
-demand vanished, commodity prices fell hard, and the collateral behind the
-bills was suddenly worth less than the bills themselves. The house of De
-Neufville — the most aggressive of the accepting firms, and by then
-essentially a machine for turning endorsements into leverage — suspended
-payments in July.
+What if the firm has signed hundreds of such bills and the people who promised to reimburse it all need more time?
 
-Because the endorsements had bound the houses to each other, the failure
-did not stay local. It ran along the chains through Amsterdam, then to
-Hamburg and Berlin, taking dozens of firms with it in a matter of weeks.
-The Bank of Amsterdam, which had never conceived of itself as a rescuer,
-eventually lent against commodity collateral and slowed the collapse — an
-early, half-formed rehearsal of the lender of last resort the book spends
-its second half arguing about.
+<Scenario kind="bills" />
 
-Two centuries before securitization, 1763 had already produced its
-essential features: an instrument that made risk look diversified while
-concentrating it, a boom that ended not in a crash of prices but in a
-crisis of who owed what to whom, and the discovery that a chain of
-guarantees is only as strong as its weakest signatory.
+## Why did peace put merchants in trouble?
+
+The Seven Years’ War created demand for provisions and opportunities for traders who could move goods across borders. A bill of exchange allowed a merchant to finance a shipment before its sale. A banker who accepted the bill promised to honour it on a fixed date.
+
+After peace in 1763, prices for goods including grain fell. A trader who had borrowed against a warehouse of grain might have to sell at a loss. Waiting for a better price required another round of credit.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## How did the trouble reach other cities?
+
+The Amsterdam banking house of De Neufville suspended payments in the summer of 1763. Holders looked to other signatories for payment. Merchants in Hamburg and Berlin found that even sound bills were harder to sell.
+
+The Bank of Amsterdam expanded the collateral it would accept to include silver bullion. That gave merchants with silver a way to obtain spendable balances quickly. A trader with only depreciating grain faced a much harder problem.

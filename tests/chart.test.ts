@@ -94,3 +94,12 @@ test('log scale throws on non-positive values', () => {
   ];
   expect(() => buildChart(withZero, [], [], { log: true })).toThrow('buildChart: log scale requires positive values');
 });
+
+test('historical observations keep their dates and values and short axes show months', () => {
+  const values = [{ date: '1637-05-01', value: 11 }, { date: '1636-11-12', value: 10 }, { date: '1637-02-05', value: 199 }];
+  const m = buildChart(values);
+  expect(m.observations.map(p=>p.value)).toEqual([10,199,11]);
+  expect(m.observations[1].date).toBe('1637-02-05');
+  expect(m.observations[1].y).toBeLessThan(m.observations[0].y);
+  expect(new Set(m.xTicks.map(t=>t.label)).size).toBe(m.xTicks.length);
+});

@@ -3,12 +3,12 @@ title: The Great Crash
 searchTitle: "Wall Street Crash of 1929 and the Great Depression"
 searchDescription: "How did buying stocks on margin amplify the 1929 crash? Follow the Dow through the boom, the October selloff and the long decline to 1932."
 years: 1921–1932
-tagline: When the world’s biggest economy discovered what a margin call feels like
+tagline: 'Why a drop in share prices forced investors to sell'
 order: 4
 dataDir: "1929"
 stat:
   value: −89%
-  label: Dow Jones, peak (381) to trough (41)
+  label: Dow Jones daily closes, September 1929 to July 1932
 phases:
   - name: displacement
     from: "1921-08-01"
@@ -72,30 +72,26 @@ humanCost:
       label: 'The German credit wave, 1931'
 ---
 
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import Diagram1929 from '../../components/diagrams/Diagram1929.astro';
 import series from '../../data/1929/series.json';
 
-## The Setup
+A broker phones with a choice. Deposit more cash today or watch the broker sell your shares. You still believe the company will prosper, but the decision now belongs to whoever lent you the money.
 
-America came out of the 1921 recession into a genuinely new world: electrification,
-automobiles, radio, chain stores, and a Federal Reserve less than a decade old.
-Productivity was real, profits were real, and for a few years stock prices simply
-kept pace with them. The displacement wasn’t a swindle — it was the Roaring
-Twenties.
+That demand for more security is a **margin call**. Follow a buyer who supplied $200 of the $1,000 purchase price and borrowed the rest.
 
-What turned a bull market into a mania was the machinery built to finance it.
-Anyone could buy stock with 10% down, borrowing the rest from a broker; brokers
-funded those margin loans in the call money market, where banks — and increasingly
-ordinary corporations chasing 6–12% — parked cash overnight against stock
-collateral.
+<Scenario kind="margin" />
+
+## Why sell into a falling market?
+
+At a 20% fall the buyer has lost the entire $200 stake. A broker who wants a safety margin will demand money well before then. If the buyer cannot pay, the broker can sell. Each sale can push prices down and prompt calls to other buyers.
+
+During the 1920s, brokers themselves relied on loans that lenders could call in at short notice. Financing a stock purchase could therefore depend on two decisions to keep lending, one at the broker’s desk and another at a bank.
 
 <Diagram1929 />
 
-By 1929, brokers’ loans had grown to roughly $8.5 billion — money lent into the
-market not because lenders believed in radio, but because rising collateral made
-the loans look riskless.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -104,10 +100,10 @@ the loans look riskless.
       phases={frontmatter.phases}
       events={[
         { date: '1928-03-01', label: 'Call money boom', step: 2 },
-        { date: '1929-09-01', label: 'Peak: Dow 381', step: 2 },
-        { date: '1929-10-01', label: 'Hatry fails in London', step: 3 },
-        { date: '1929-11-01', label: 'Black Thursday & Tuesday', step: 4 },
-        { date: '1932-07-01', label: 'Bottom: Dow 41', step: 4 },
+        { date: '1929-09-01', label: 'Month of the daily peak', step: 2 },
+        { date: '1929-10-24', label: 'Black Thursday', step: 3 },
+        { date: '1929-10-29', label: 'Black Tuesday', step: 4 },
+        { date: '1932-07-01', label: 'July low', step: 4 },
       ]}
       title="Dow Jones Industrial Average, monthly, 1921–1935"
       source="NBER via FRED (M1109BUSM293NNBR)"
@@ -115,61 +111,28 @@ the loans look riskless.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, 1921–24</h3>
-      <p>
-        A young Fed cuts rates into a real productivity boom. Stocks rise with
-        earnings — nothing here yet that a historian would call a bubble.
-      </p>
+      <h3>1921–24 · A recovery</h3>
+      <p>After a sharp recession, factory output grew. Cars and household appliances gave investors tangible reasons to expect higher profits.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, 1925–28</h3>
-      <p>
-        Credit finds the market. Margin buying becomes a national pastime,
-        investment trusts multiply, and the Dow doubles while the economy —
-        solid but ordinary — grows a fraction of that.
-      </p>
+      <h3>1925–28 · Brokers borrow</h3>
+      <p>Brokers raised short-term money from banks and companies. They lent it to customers buying shares, using those same shares as security.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, 1928–29</h3>
-      <p>
-        The final year goes vertical. Call money rates hit double digits and still
-        the loans pour in; corporations lend their treasuries to speculators.
-        On September 3, 1929, the Dow touches 381 — a level it will not see
-        again until 1954.
-      </p>
+      <h3>1928–29 · Higher prices support more debt</h3>
+      <p>A rising share price increased the collateral behind a loan. The Dow reached a daily close of about 381 in September 1929. The chart shows monthly observations.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, September–October 1929</h3>
-      <p>
-        New money stops arriving. In London, the Hatry fraud collapses and tightens
-        credit worldwide; in New York, prices drift down through September as
-        insiders quietly leave. The market is now a queue in front of a narrow exit.
-      </p>
+      <h3>October 1929 · Buyers step back</h3>
+      <p>On Thursday 24 October selling overwhelmed the market. A group of bankers bought shares to steady prices. The respite lasted only a few days.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, October 1929 → July 1932</h3>
-      <p>
-        Margin calls force selling, which triggers margin calls. Black Thursday,
-        then Black Tuesday: thirteen million shares, then sixteen. The crash alone
-        wasn’t the catastrophe — the catastrophe was three years of debt deflation
-        and bank failures that followed, with no lender of last resort willing
-        to act. The Dow bottoms at 41, down 89%.
-      </p>
+      <h3>1929–32 · The decline continues</h3>
+      <p>Heavy selling resumed on 28 and 29 October. By July 1932 the Dow had closed near 41, almost nine tenths below its daily peak.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Why did the crash outlast October?
 
-<div class="stats">
-  <StatCallout value="−89%" label="Dow, peak to trough, 1929–32" />
-  <StatCallout value="25 years" label="until the Dow regained 381 (1954)" />
-  <StatCallout value="~9,000" label="US bank failures, 1930–33" />
-</div>
-
-The hearings that followed gave America the SEC, deposit insurance, and the
-Glass–Steagall wall between banking and speculation. Kindleberger’s verdict on
-1929 is less about the bubble than the response: the Federal Reserve let the
-banking system implode, and a stock market crash became the Great Depression.
-The lesson — that someone must lend freely in a panic — took a global
-catastrophe to learn, and 2008 to apply.
+The October break and the Great Depression unfolded on different clocks. Bank failures intensified in 1930 and 1931. Depositors lost access to savings, businesses lost lenders, and falling prices made fixed debts harder to repay. A stock chart captures only one part of that contraction.

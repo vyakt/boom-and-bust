@@ -3,23 +3,22 @@ title: 'Iceland & Ireland'
 searchTitle: "Iceland and Ireland in the 2008 Banking Crisis"
 searchDescription: "Compare two small economies with oversized banks. See how Iceland and Ireland handled bank failures and who bore the losses in each country."
 years: '2003–2011'
-tagline: 'Two small countries discover what “too big to save” means'
+tagline: 'Two banking systems, two decisions about which debts to protect'
 order: 10
 place: 'Reykjavík & Dublin'
 stats:
-  - { value: '~10×', label: 'Icelandic bank assets relative to GDP by 2008' }
-  - { value: '32%', label: 'of Irish GDP: the 2010 deficit after bank rescues' }
-  - { value: '−50%', label: 'Irish house prices, 2007 peak to 2013' }
+  - { value: 'September', label: 'Ireland announces a guarantee in 2008' }
+  - { value: 'October', label: 'Iceland intervenes in its largest banks' }
+  - { value: '3 banks', label: 'Major Icelandic banks split into old and new operations' }
 phases: [displacement, boom, euphoria, panic]
 loop:
-  source: 'Wholesale euro funding'
-  sourceNote: 'cheap after monetary union'
-  intermediary: 'Three banks apiece'
+  source: 'International funding'
+  sourceNote: 'foreign borrowing and deposits'
+  intermediary: 'Expanding banks'
   intermediaryNote: 'racing each other to grow'
   asset: 'Property & acquisitions'
   assetNote: 'Dublin estates, UK retail'
-  feedback: 'asset growth attracted more funding'
-  caption: "Both countries let their banking systems outgrow their economies — which is fine until the state has to stand behind the banks, and the sums exceed what the state is worth."
+  caption: 'A large banking system can create a large public exposure. The eventual bill depends on which debts are protected and what can be recovered from assets.'
 humanCost:
   lede: >-
     On figures from the Icelandic prime minister’s office, unemployment there
@@ -63,34 +62,25 @@ humanCost:
       Fianna Fáil TDs; the thirty-first, elected in February 2011, had 20.
     source: 'The Reykjavík Grapevine, Ten Years Later: The Protests That Brought Down The Government, 30 January 2019; European Court of Human Rights, press release ECHR 357 (2017) on Haarde v. Iceland, 23 November 2017; Sigurður Einarsson and Others v. Iceland, application no. 39757/15, judgment of 4 June 2019, paragraphs 12–13; Houses of the Oireachtas members API, memberships live at the first sitting of the thirtieth Dáil on 14 June 2007 and of the thirty-first on 9 March 2011'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-Iceland and Ireland ran the same experiment with different accents.
-Iceland privatised its banks in 2003; within five years Kaupthing,
-Landsbanki and Glitnir had grown assets to roughly ten times the national
-economy, funded by wholesale borrowing and by internet deposit accounts
-sold to British and Dutch savers. Ireland, cheap to borrow in after
-joining the euro, poured the same wholesale money into a property boom so
-large that construction reached a fifth of its economy.
+In autumn 2008 officials in Reykjavík and Dublin faced a similar deadline. Banks that depended on overseas lenders could no longer count on renewing their loans. Customers still expected to use their accounts on Monday.
 
-Both booms were validated by everyone whose opinion mattered: rating
-agencies, regulators, the IMF. Michael Lewis’s later account made the
-Icelandic version famous — fishermen turned currency traders — but the
-economics were mundane. Small countries with newly opened capital accounts
-attracted more foreign money than their productive capacity could use, and
-the surplus went into assets whose prices then rose, confirming the story.
+A government could promise to stand behind the banks. How large a bill could that promise create?
 
-In October 2008 the wholesale funding vanished for both. Iceland let its
-banks fail, refused to cover foreign depositors, imposed capital controls
-and devalued. Britain and the Netherlands paid out their own Icesave
-savers from their national guarantee schemes instead, and the EFTA
-Surveillance Authority took Iceland to court over the refusal; in January
-2013 the EFTA Court dismissed the case in full. Ireland did the
-opposite: on 30 September 2008 it guaranteed its banks’ liabilities in
-full, converting a banking crisis into a sovereign one, and by 2010
-needed an EU-IMF programme itself.
+<Scenario kind="guarantee" />
 
-The comparison is the book’s most pointed natural experiment in crisis
-management. Iceland’s output contraction was sharper and its recovery
-faster; Ireland protected its creditors and paid with a decade of
-austerity. Neither had the option that a large country has — being able to
-afford its own banks.
+## How did the banks grow so large?
+
+Icelandic banks expanded abroad, borrowing in foreign currencies and attracting overseas deposits. The central bank could create krónur, while many creditors wanted pounds or euros.
+
+Irish banks borrowed heavily in international markets and financed a domestic property boom. Ireland used the euro. When property developers could no longer repay loans, the question became how much of the loss would fall on public finances.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## Where did the losses go?
+
+In September 2008 Ireland guaranteed a wide range of liabilities at six domestic institutions. The government later supplied capital to banks as property losses grew. The cost of supporting the banks put pressure on Ireland’s own borrowing.
+
+In October Iceland placed its three largest banks under public control. New banks took over domestic deposits and selected assets. Many foreign claims remained with the old banks. The restructuring kept domestic payments working while creditors waited for recoveries. Households still faced a sharp currency depreciation and rising debt burdens.

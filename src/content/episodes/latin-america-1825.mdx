@@ -3,13 +3,13 @@ title: 'The Latin America Loan Bust'
 searchTitle: "Latin American Bonds and the Panic of 1825"
 searchDescription: "Follow London investors into the bonds of newly independent republics and the fictitious state of Poyais, then trace the panic back to British banks."
 years: '1822–1826'
-tagline: 'London lends to new republics, including one that does not exist'
+tagline: 'Why a bond sold in London could leave a new republic short of cash'
 order: 2
 place: 'London'
 stats:
-  - { value: '£21m', label: 'lent to Latin American governments, 1822–25' }
-  - { value: 'All', label: 'of those loans in default by 1827' }
-  - { value: '60+', label: 'English country banks that failed in the panic' }
+  - { value: '1822', label: 'Poyais bonds sold in London' }
+  - { value: '1825', label: 'Panic reaches British country banks' }
+  - { value: 'December', label: 'Bank of England expands lending' }
 phases: [displacement, boom, euphoria, panic]
 loop:
   source: 'London investors'
@@ -18,8 +18,7 @@ loop:
   intermediaryNote: 'paid in fees, not returns'
   asset: 'Bonds & mining shares'
   assetNote: 'sold on prospectus alone'
-  feedback: 'rising quotes proved the story true'
-  caption: 'The contractors earned their money at issue, not at maturity, so the only thing that had to work was the sale. Six thousand miles of ocean did the rest of the due diligence.'
+  caption: 'A contractor could earn a fee as soon as a loan sold. The investor had to wait for payments from a government an ocean away.'
 humanCost:
   lede: >-
     Poyais is usually told as a mass death on the Mosquito Coast, and the
@@ -65,31 +64,25 @@ humanCost:
       href: '/episodes/barings-1890/'
       label: 'when Buenos Aires borrowed again'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-The displacement was genuine and enormous: Spain’s American empire had
-broken apart, and a dozen new republics needed money. London had it.
-Government bonds paid little after Waterloo, and investors who had spent a
-decade in safe consols went looking for yield.
+A government signs a bond promising to repay £100. A London investor buys it for £75. Before the government has paid a single contractor or interest coupon, it has promised £25 more than it raised.
 
-The mechanism was the loan contractor, who bought a republic’s issue
-wholesale and sold it on to the public — earning a fee at the moment of
-sale, whatever happened afterwards. Nobody in the chain was paid to ask
-whether Peru could service its debt, and the distance made checking
-impractical anyway. Mining companies followed the bonds, floated on the
-promise of Andean silver that mostly stayed in the ground.
+For the newly independent states of Latin America, the price at which a loan sold mattered almost as much as the interest rate printed on it.
 
-The mania’s most famous product was Poyais, a country that did not exist.
-Gregor MacGregor, styling himself its Cazique, sold both its bonds and
-passage to settlers, over two hundred of whom sailed to a stretch of empty
-Honduran coast and landed to find no town there; most of the dying came
-later, after the settlement was broken up and the survivors were carried to
-Belize. That a fictional nation could raise money in London says everything
-about how little the paper’s buyers were checking.
+<Scenario kind="bond" />
 
-The reckoning came in 1825. The Bank of England, belatedly alarmed at its
-own reserve, tightened — and the country banks that had funded the
-speculation began to fail, more than sixty of them in weeks. What makes
-the episode matter to the book is the response: the Bank eventually lent
-“by every possible means, and in modes we never had adopted before,” as
-one director put it afterwards. It was the crudest possible version of
-Bagehot’s rule, arrived at forty years before Bagehot wrote it down.
+## Who could check a prospectus?
+
+After the Napoleonic Wars, British savers looked beyond government bonds for higher returns. Loan contractors arranged overseas issues and sold them to investors. Their fees came early. The question of whether customs revenues could cover years of payments would take much longer to settle.
+
+Distance made the gap in information acute. Gregor MacGregor even sold bonds and passage to Poyais, an invented state. Settlers who sailed to the Central American coast discovered that the thriving town described to them did not exist.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## Why did British banks fail?
+
+In 1825 the Bank of England was losing reserves and credit tightened. Speculative shares fell. Country banks facing demands for cash had difficulty collecting their own loans quickly. The failure of a London correspondent could leave a local bank without access to its funds.
+
+In December the Bank of England widened its emergency lending. It could supply liquidity to the British banking system. Overseas governments still had to find export earnings and tax receipts to keep servicing their debts.

@@ -3,13 +3,13 @@ title: 'Black Monday'
 searchTitle: "Black Monday, October 19, 1987"
 searchDescription: "Why did the Dow fall 22.6% in one trading day? See how portfolio insurance and futures selling amplified the stock market crash of 1987."
 years: '1987'
-tagline: 'The largest one-day crash on record, caused mostly by insurance against crashes'
+tagline: 'How a strategy to limit losses added to the rush to sell'
 order: 8
 place: 'New York'
 stats:
-  - { value: '−22.6%', label: 'Dow Jones, 19 October 1987 — one session' }
-  - { value: '$60bn+', label: 'equities under portfolio-insurance programmes' }
-  - { value: '2 years', label: 'to regain the August 1987 peak' }
+  - { value: '19 Oct', label: 'Black Monday in 1987' }
+  - { value: '−22.6%', label: 'One-day change in the Dow' }
+  - { value: '20 Oct', label: 'Federal Reserve signals liquidity support' }
 phases: [euphoria, distress, panic]
 loop:
   source: 'Institutional funds'
@@ -18,8 +18,7 @@ loop:
   intermediaryNote: 'sell futures into declines'
   asset: 'US equities'
   assetNote: 'up 44% by late August'
-  feedback: 'hedged downside justified more exposure'
-  caption: 'Portfolio insurance promised a floor by selling into declines. Sold to enough institutions at once, the floor became a trapdoor: every seller’s hedge was the next seller’s trigger.'
+  caption: 'When many funds followed similar rules, a price fall could generate further selling. Portfolio insurance was one contributor among several.'
 humanCost:
   lede: >-
     The Brady task force measured the loss: almost $1.0 trillion off the value
@@ -60,31 +59,25 @@ humanCost:
       over Black Monday.
     source: 'Report of the Presidential Task Force on Market Mechanisms, January 1988, conclusion; Bernhardt and Eckblad, Stock Market Crash of 1987, Federal Reserve History'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-Nothing much happened on 19 October 1987. No bank failed, no war began,
-no company of consequence went bankrupt. The Dow Jones Industrial Average
-fell 22.6% anyway — still, decades later, the worst single day in its
-history, nearly twice the worst day of 1929.
+On Monday 19 October 1987, the Dow Jones Industrial Average fell 22.6%. Imagine managing a pension fund with instructions to cut stock exposure after a fall. At the opening bell your rule says sell. Across town a dozen other managers receive the same instruction.
 
-The setup was a genuine boom: American shares had risen 44% in the seven
-months to late August, on takeover money, tax cuts and a widespread
-sense that equities had been too cheap for too long. The trigger was
-mundane — a widening trade deficit, rising rates, a poor Friday.
+The rule tells you how much to sell. It cannot tell you who will buy.
 
-The mechanism was the interesting part, and it was a machine built to
-prevent exactly this. Portfolio insurance was a strategy sold to
-institutions as synthetic downside protection: as the market falls, sell
-index futures, so losses in the portfolio are offset. Backtested on one
-fund, it worked. Applied to sixty billion dollars of equities
-simultaneously, it meant that a decline generated automatic selling, which
-generated more decline. The futures market gapped below the cash market,
-arbitrageurs sold stock against it, and the two markets chased each other
-down through a day when many stocks simply could not be traded.
+<Scenario kind="orders" />
 
-The Federal Reserve’s response, one sentence from Alan Greenspan
-affirming its readiness to supply liquidity, stopped it in a day. That is
-why the book files 1987 as an anomaly with a lesson rather than a
-catastrophe: an asset-price collapse with almost no credit behind it, met
-by an immediate lender of last resort, left the real economy essentially
-untouched. The lesson institutions actually drew — that the Fed would
-always be there — has been called the Greenspan put ever since.
+## How could insurance add to a decline?
+
+Portfolio insurance attempted to limit losses by reducing exposure as shares fell. Managers could sell stock index futures instead of selling each share individually. A large wave of futures sales could push futures prices below the value implied by the shares themselves.
+
+Traders trying to profit from the gap could buy futures and sell shares. That transmitted pressure from one market to the other. Delayed prices and overloaded trading systems made it difficult to know what a portfolio was worth.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## What kept the market functioning?
+
+The next morning the Federal Reserve said it was ready to provide liquidity. Banks extended credit to securities firms facing unusually large payments. Meeting those obligations allowed trades to settle even while prices remained uncertain.
+
+Exchanges later introduced coordinated trading pauses known as circuit breakers. A pause gives orders time to accumulate and participants a chance to check prices. It offers no guarantee about the price when trading resumes.

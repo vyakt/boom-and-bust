@@ -1,26 +1,12 @@
 ---
-// Deregulated banks, property collateral, and pegged-currency borrowing.
+import LoopDiagram from '../LoopDiagram.astro';
 ---
-<figure class="mech-diagram">
-  <svg viewBox="0 0 720 320" role="img" aria-label="How credit deregulation and pegged currencies inflated the Nordic property bubbles">
-    <defs>
-      <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1a1712" />
-      </marker>
-    </defs>
-    <g class="box"><rect x="20" y="40" width="180" height="64" /><text x="110" y="66" text-anchor="middle">Deregulation, 1985</text><text x="110" y="84" text-anchor="middle">lending ceilings abolished</text></g>
-    <g class="box"><rect x="280" y="40" width="160" height="64" /><text x="360" y="66" text-anchor="middle">Banks &amp; finance houses</text><text x="360" y="84" text-anchor="middle">fight for market share</text></g>
-    <g class="box"><rect x="520" y="40" width="180" height="64" /><text x="610" y="66" text-anchor="middle">Property</text><text x="610" y="84" text-anchor="middle">commercial &amp; housing</text></g>
-    <g class="box hot"><rect x="280" y="210" width="160" height="64" /><text x="360" y="236" text-anchor="middle">Collateral values</text><text x="360" y="254" text-anchor="middle">rise</text></g>
-    <path class="flow" d="M200,72 L278,72" marker-end="url(#arrN)" />
-    <text class="flow-label" x="239" y="60" text-anchor="middle">credit unchained</text>
-    <path class="flow" d="M440,72 L518,72" marker-end="url(#arrN)" />
-    <text class="flow-label" x="479" y="60" text-anchor="middle">property loans</text>
-    <path class="flow" d="M610,104 L610,242 L442,242" marker-end="url(#arrN)" />
-    <text class="flow-label" x="580" y="185" text-anchor="middle">prices ↑</text>
-    <path class="flow" d="M280,242 L110,242 L110,106" marker-end="url(#arrN)" />
-    <text class="flow-label" x="150" y="230" text-anchor="middle">lend more against it</text>
-    <g class="box"><rect x="20" y="210" width="170" height="80" style="stroke-dasharray:4 3" /><text x="105" y="236" text-anchor="middle">Pegged krona/markka:</text><text x="105" y="254" text-anchor="middle">borrow abroad cheaply —</text><text x="105" y="272" text-anchor="middle">until the peg breaks</text></g>
-  </svg>
-  <figcaption>Freed banks competed on volume, property collateral validated every loan, and pegged currencies made foreign borrowing look riskless — the same loop, in triplicate, in Oslo, Stockholm, and Helsinki.</figcaption>
-</figure>
+<LoopDiagram
+  source="Banks"
+  sourceNote="compete for customers"
+  intermediary="Property borrowers"
+  intermediaryNote="finance purchases"
+  asset="Appraisers"
+  assetNote="observe higher sale prices"
+  caption="When banks accepted higher appraisals as security, the same property could support a larger loan."
+/>

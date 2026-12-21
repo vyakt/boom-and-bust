@@ -11,7 +11,8 @@ interface Props {
   reconstruction?: boolean;
 }
 const { series, phases = [], events = [], title, source, log = false, reconstruction = false } = Astro.props;
-const m = buildChart(series, phases, events, { log });
+const m = buildChart(series, phases, events, { log, margin: { left: 78, right: 22, top: 28, bottom: 38 } });
+const peak = m.observations.reduce((best,p,i) => p.value>m.observations[best].value ? i : best, 0);
 ---
 <figure class="chart">
   <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-label={title}>
@@ -39,11 +40,57 @@ const m = buildChart(series, phases, events, { log });
       <g class="event" data-step={mk.step}>
         <line x1={mk.x} x2={mk.x} y1={mk.y + 4} y2={m.inner.bottom} />
         <circle cx={mk.x} cy={mk.y} r="3.5" />
-        {mk.label && <text x={mk.x} y={mk.y - 10} text-anchor={mk.anchor}>{mk.label}</text>}
+        <title>{mk.label}</title>
       </g>
     ))}
+    <g class="reading" visibility="hidden" stroke="var(--oxblood)">
+      <line y1={m.inner.top} y2={m.inner.bottom} stroke-dasharray="5 3" />
+      <circle r="6" fill="var(--oxblood)" stroke="white" stroke-width="2"/>
+    </g>
   </svg>
+  <div class="scrubber" hidden data-points={JSON.stringify(m.observations.map(p => [p.date,p.value,+p.x.toFixed(2),+p.y.toFixed(2)]))}>
+    <span>Explore the series</span> <output></output>
+    <input type="range" min="0" max={series.length-1} value={peak} aria-label="Explore historical values by date" />
+  </div>
   <figcaption>
     {title} · <span class="source">{reconstruction ? 'Reconstruction — ' : ''}{source}</span>
+    {events.length > 0 && <details>
+      <summary>Events on the chart</summary>
+      <ul>
+        {events.map(event => <li>
+          <time datetime={event.date}>{new Date(event.date).toLocaleDateString('en-GB', {
+            month:'short',year:'numeric',timeZone:'UTC'
+          })}</time> · {event.label}
+        </li>)}
+      </ul>
+    </details>}
   </figcaption>
 </figure>
+
+<script>
+  for (const control of document.querySelectorAll<HTMLElement>('.chart [data-points]')) {
+    const points: [string,number,number,number][] = JSON.parse(control.dataset.points!);
+    const input = control.querySelector('input')!;
+    const marker = control.closest('figure')!.querySelector('.reading')!;
+    function show() {
+      const [date,value,x,y] = points[input.valueAsNumber];
+      const day = new Date(date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+      const label = day + ' · ' + value.toLocaleString('en-US',{maximumFractionDigits:4});
+      control.querySelector('output')!.textContent = label;
+      input.setAttribute('aria-valuetext',label);
+      marker.setAttribute('visibility','visible');
+      marker.setAttribute('transform','translate('+x+',0)');
+      marker.querySelector('circle')!.setAttribute('cy',String(y));
+    }
+    input.oninput = show;
+    control.hidden = false;
+    show();
+  }
+</script>
+<style>
+  .scrubber:not([hidden]) { display:flex; flex-wrap:wrap; justify-content:space-between; font-size:1rem; }
+  details { margin-top:.5rem; font: .95rem/1.45 var(--font-text); }
+  details ul { padding-left:1.15rem; }
+  output { font-weight:bold; color:var(--oxblood); font-variant-numeric:tabular-nums; }
+  input { width:100%; min-width:0; height:40px; margin:0; accent-color:var(--oxblood); cursor:pointer; }
+</style>

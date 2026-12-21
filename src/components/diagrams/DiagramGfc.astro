@@ -1,25 +1,12 @@
 ---
-// The securitization machine, funded overnight in the shadow banking system.
+import LoopDiagram from '../LoopDiagram.astro';
 ---
-<figure class="mech-diagram">
-  <svg viewBox="0 0 720 320" role="img" aria-label="How securitization and overnight funding inflated the housing bubble">
-    <defs>
-      <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1a1712" />
-      </marker>
-    </defs>
-    <g class="box"><rect x="20" y="40" width="180" height="64" /><text x="110" y="66" text-anchor="middle">Mortgage originators</text><text x="110" y="84" text-anchor="middle">paid per loan, not per repayment</text></g>
-    <g class="box"><rect x="280" y="40" width="160" height="64" /><text x="360" y="66" text-anchor="middle">Wall Street</text><text x="360" y="84" text-anchor="middle">MBS → CDO → AAA</text></g>
-    <g class="box"><rect x="520" y="40" width="180" height="64" /><text x="610" y="66" text-anchor="middle">Global investors &amp; SIVs</text><text x="610" y="84" text-anchor="middle">funded overnight (repo, ABCP)</text></g>
-    <g class="box hot"><rect x="280" y="210" width="160" height="64" /><text x="360" y="236" text-anchor="middle">House prices</text><text x="360" y="254" text-anchor="middle">rise</text></g>
-    <path class="flow" d="M200,72 L278,72" marker-end="url(#arrG)" />
-    <text class="flow-label" x="239" y="60" text-anchor="middle">loans sold on</text>
-    <path class="flow" d="M440,72 L518,72" marker-end="url(#arrG)" />
-    <text class="flow-label" x="479" y="60" text-anchor="middle">ratings alchemy</text>
-    <path class="flow" d="M610,104 L610,242 L442,242" marker-end="url(#arrG)" />
-    <text class="flow-label" x="590" y="185" text-anchor="middle">demand for yield → demand for loans</text>
-    <path class="flow" d="M280,242 L110,242 L110,106" marker-end="url(#arrG)" />
-    <text class="flow-label" x="140" y="230" text-anchor="middle">standards fall to keep the machine fed</text>
-  </svg>
-  <figcaption>Originate-to-distribute severed lending from repayment: the machine needed mortgages, any mortgages, and overnight-funded shadow banks held the AAA output. Doubt the collateral, and the funding runs — a 1907 bank run wearing a repo haircut.</figcaption>
-</figure>
+<LoopDiagram
+  source="Households"
+  sourceNote="make mortgage payments"
+  intermediary="Mortgage pools"
+  intermediaryNote="combine thousands of loans"
+  asset="Investors"
+  assetNote="buy claims on payments"
+  caption="An investor borrowing against these securities could face a demand for cash long before the last mortgage payment was due."
+/>

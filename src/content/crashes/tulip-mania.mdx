@@ -3,10 +3,10 @@ title: 'Tulip Mania'
 searchTitle: "Tulip Mania and the Dutch Bulb Crash of 1637"
 searchDescription: "How did Dutch traders buy bulbs still in the ground? Explore tulip contracts, the price collapse of 1637 and what it cost the wider economy."
 years: '1634–1637'
-tagline: 'A flower, a futures market, and the first great popular delusion'
+tagline: 'What was a promise to buy a bulb worth after prices fell?'
 order: 1
 dataDir: 'tulip'
-stat: { value: '−94%', label: 'bulb-contract price index, February to May 1637' }
+stat: { value: '−94%', label: 'Reconstructed bulb contract index, February to May 1637' }
 phases:
   - { name: displacement, from: '1636-11-12', to: '1636-11-24', step: 0 }
   - { name: boom, from: '1636-11-25', to: '1636-12-14', step: 1 }
@@ -53,31 +53,26 @@ humanCost:
       financial folly.
     source: 'Goldgar, Tulip mania: the classic story of a Dutch financial bubble is mostly wrong, The Conversation, 2018; Goldgar, Tulipmania, 2007'
 ---
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import DiagramTulip from '../../components/diagrams/DiagramTulip.astro';
 import series from '../../data/tulip/series.json';
 
-## The Setup
+In a Haarlem winter, a bulb sat underground while promises to buy it changed hands. A buyer could agree on a price in February without seeing the flower or paying the full sum until delivery.
 
-The tulip arrived in the Netherlands from the Ottoman court in the late
-sixteenth century and became the status flower of Europe’s richest republic.
-The displacement was partly botanical: a virus “broke” some bulbs into
-flamed, feathered patterns no gardener could reproduce on demand, making
-single bulbs of varieties like Semper Augustus genuinely scarce — one
-reportedly traded for the price of a fine canal house.
+When bids disappeared, the buyer had a legal question as well as a gardening problem. Could the seller insist on the winter price?
 
-Through the early 1630s this was a connoisseur’s market run by professional
-growers. What changed in late 1636 was the machinery: trading moved to
-tavern “colleges,” the goods became winter futures on bulbs still in the
-ground, and payment became chains of promissory notes. Anyone could sign a
-note — and that winter, weavers, innkeepers, and barge captains did.
+<Scenario kind="bulb" />
+
+## What changed hands in winter?
+
+A rare variety could take years to multiply. Some of the most coveted flowers had streaked petals that growers could not reliably reproduce. Scarcity helped explain why collectors paid high prices for particular bulbs.
+
+The winter trade also reached common varieties. A buyer hoping to resell a contract before delivery depended on finding another buyer. Once prices fell, the terms on which a buyer could withdraw mattered as much as the last recorded sale.
 
 <DiagramTulip />
 
-The Dutch called it windhandel — the wind trade. Almost nobody intended to
-take delivery of a bulb. The point was to sell the promise to someone else
-at a higher price before planting season made the promises real.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -86,10 +81,10 @@ at a higher price before planting season made the promises real.
       phases={frontmatter.phases}
       events={[
         { date: '1636-11-25', label: 'Futures season opens', step: 1 },
-        { date: '1637-02-03', label: 'Peak of the index', step: 2 },
-        { date: '1637-02-05', label: 'Haarlem auction finds no bidders', step: 3 },
+        { date: '1637-02-03', label: 'February surge', step: 2 },
+        { date: '1637-02-05', label: 'Peak of the reconstructed index', step: 3 },
         { date: '1637-02-24', label: 'Florists vote to void contracts', step: 4 },
-        { date: '1637-05-01', label: 'Back where it started', step: 4 },
+        { date: '1637-05-01', label: 'Near the November level', step: 4 },
       ]}
       title="Price index for tulip-bulb contracts, November 1636 – May 1637"
       source="Thompson (2007)"
@@ -98,62 +93,28 @@ at a higher price before planting season made the promises real.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, to November 1636</h3>
-      <p>
-        Broken bulbs are genuinely rare and genuinely fashionable — the high
-        prices of the connoisseur years are strange, but they are not yet a
-        bubble. The market is professionals trading actual flowers.
-      </p>
+      <h3>November 1636 · Bulbs in the ground</h3>
+      <p>Growers planted bulbs in autumn. Buyers used written agreements to arrange purchases before the bulbs could be lifted.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, November–December 1636</h3>
-      <p>
-        The futures format opens the market to everyone. With bulbs safely
-        underground until spring, a position costs nothing but a signature,
-        and the tavern colleges run nightly. Prices double in weeks.
-      </p>
+      <h3>December · A market in promises</h3>
+      <p>Traders met in taverns to agree on quantities and prices. A buyer could promise delivery to another trader before receiving a bulb.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, winter 1636–37</h3>
-      <p>
-        By January even common bulbs — sold by the pound, like onions — are
-        caught in the updraft. The index triples in six weeks. Contracts
-        change hands five times before anyone asks who will actually pay.
-      </p>
+      <h3>Early February 1637 · A thin record</h3>
+      <p>The reconstructed index climbs sharply. Only a handful of observations survive in this series. The connecting line cannot tell us what happened every day.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, early February 1637</h3>
-      <p>
-        On February 3 the index peaks. Two days later a routine auction in
-        Haarlem — a city then riddled with plague — finds no bidders at the
-        asking prices. The news travels the college network in days.
-      </p>
+      <h3>February · The next buyer disappears</h3>
+      <p>When bids dried up, someone who had agreed to pay a high price faced a loss even if no cash had changed hands yet.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, February–May 1637</h3>
-      <p>
-        With no buyers, the note chains are worthless. Florists’ delegates
-        vote to void most winter contracts; the courts, treating the wind
-        trade as gambling debts, largely refuse to enforce them. Settlements
-        end up near a few percent of face value, and by May the index sits
-        where it started.
-      </p>
+      <h3>Spring · Who must pay?</h3>
+      <p>Buyers and growers disputed the contracts. A compromise could leave a grower with the bulb and a fraction of the promised price.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Did a whole economy collapse?
 
-<div class="stats">
-  <StatCallout value="20×" label="index rise in under three months" />
-  <StatCallout value="−94%" label="February peak to May 1637" />
-  <StatCallout value="0" label="Dutch banks brought down" />
-</div>
-
-The strangest thing about the most famous bubble in history is how little
-it broke. No banks failed — none had lent against tulips — and the Dutch
-economy sailed on into its golden age. Because the mania ran on private
-IOUs rather than bank credit, the losses stopped with the signatories.
-That is precisely why the book keeps Tulip Mania as its opening exhibit:
-the psychology arrives fully formed in 1636, but the catastrophe requires
-a later invention — leverage supplied by the banking system.
+The reconstructed price index falls by roughly 94%. That measures quoted prices for a sample of contracts. It tells us little about how many people paid those prices, how many contracts were settled or how much money changed hands. A severe loss for a grower could coexist with a functioning Dutch banking system.

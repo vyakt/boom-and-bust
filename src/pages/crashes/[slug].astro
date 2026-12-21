@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Fingerprint from '../../components/Fingerprint.astro';
+import StoryLinks from '../../components/StoryLinks.astro';
 import HumanCost from '../../components/HumanCost.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import Base from '../../layouts/Base.astro';
@@ -48,6 +49,7 @@ const fpSeries = entry.data.dataDir
           aftermath={entry.data.humanCost.aftermath}
         />
       )}
+      {entry.id !== 'asia-1997' && <StoryLinks slug={entry.id} />}
     </div>
     <footer class="reckoning-nav parchment">
       <PhaseStrip />

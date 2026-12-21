@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import StoryLinks from '../../components/StoryLinks.astro';
 import HumanCost from '../../components/HumanCost.astro';
-import LoopDiagram from '../../components/LoopDiagram.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import StatCallout from '../../components/StatCallout.astro';
 import Base from '../../layouts/Base.astro';
@@ -19,7 +19,6 @@ const all = (await getCollection('episodes')).sort((a, b) => a.data.order - b.da
 const idx = all.findIndex((e) => e.id === entry.id);
 const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx < all.length - 1 ? all[idx + 1] : undefined;
-const { loop } = entry.data;
 ---
 <Base title={entry.data.searchTitle} description={entry.data.searchDescription} article years={entry.data.years}>
   <article class="episode">
@@ -30,22 +29,11 @@ const { loop } = entry.data;
     </header>
 
     <div class="prose episode-body">
+      <Content />
       <div class="stats">
         {entry.data.stats.map((s) => <StatCallout value={s.value} label={s.label} />)}
       </div>
 
-      <LoopDiagram
-        source={loop.source}
-        sourceNote={loop.sourceNote}
-        intermediary={loop.intermediary}
-        intermediaryNote={loop.intermediaryNote}
-        asset={loop.asset}
-        assetNote={loop.assetNote}
-        feedback={loop.feedback}
-        caption={loop.caption}
-      />
-
-      <Content />
 
       {entry.data.humanCost && (
         <HumanCost
@@ -57,9 +45,10 @@ const { loop } = entry.data;
       )}
 
       <p class="episode-phases">
-        <span class="label">Phases on show:</span>
+        <span class="label">Phases</span>
         {entry.data.phases.map((p) => <span class={`phase-tag tag-${p}`}>{p}</span>)}
       </p>
+      <StoryLinks slug={entry.id} />
     </div>
 
     <footer class="episode-nav parchment">

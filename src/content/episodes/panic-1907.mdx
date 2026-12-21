@@ -3,23 +3,22 @@ title: 'The Panic of 1907'
 searchTitle: "The Panic of 1907 and J. P. Morgan’s Rescue"
 searchDescription: "Trace the failed United Copper speculation, the run on New York trust companies and the private rescue that preceded the Federal Reserve."
 years: '1906–1908'
-tagline: 'A cornering scheme fails, and a private banker becomes the central bank'
+tagline: 'Why a failed copper speculation sent depositors to the teller’s window'
 order: 5
 place: 'New York'
 stats:
-  - { value: '−44%', label: 'peak-to-trough fall in US share prices' }
-  - { value: '$25m', label: 'Morgan’s pooled rescue for the trusts, in days' }
-  - { value: '1913', label: 'the Federal Reserve Act this panic produced' }
+  - { value: '$8m', label: 'Approximate withdrawals at Knickerbocker before suspension' }
+  - { value: '1908', label: 'National Monetary Commission established' }
+  - { value: '1913', label: 'Federal Reserve Act signed' }
 phases: [boom, distress, panic]
 loop:
-  source: 'Interior bank reserves'
+  source: 'Depositors'
   sourceNote: 'deposited in New York'
   intermediary: 'Trust companies'
   intermediaryNote: 'less regulated, uninsured'
   asset: 'Call loans on stocks'
-  assetNote: 'and copper corner schemes'
-  feedback: 'rising stocks made the loans look safe'
-  caption: 'Trust companies took deposits like banks but kept a fraction of the reserves, and lent the difference into the stock market. Nothing stood behind them but confidence — and in October 1907, confidence was withdrawn in person, in queues.'
+  assetNote: 'shares as security'
+  caption: 'A loan against shares could be worth its full amount at maturity and still leave a teller without cash during a run.'
 humanCost:
   lede: >-
     The rescue held the banks together; it did not spare the country the
@@ -56,9 +55,31 @@ humanCost:
       himself on 14 November 1907. No administration fell over the panic.
     source: 'Moen and Tallman, The Panic of 1907, Federal Reserve History, and its endnotes'
 ---
-
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 import Chart from '../../components/Chart.astro';
 import series from '../../data/1907/series.json';
+
+
+On 22 October 1907, depositors lined up at New York’s Knickerbocker Trust Company. The trust paid out about $8 million in a few hours and then shut its doors.
+
+A customer near the back of the queue had little reason to wait for a careful assessment of the trust’s loans. The people at the front were taking away its cash.
+
+<Scenario kind="run" />
+
+## How did a copper stock enter the story?
+
+An attempt to corner United Copper shares had failed days earlier. The speculators had connections to several financial institutions, and questions about the president of Knickerbocker spread. When a bank stopped clearing payments for the trust, customers had another reason to worry.
+
+Trust companies took deposits and made loans while holding smaller cash reserves than many national banks. They also lacked the same access to the assistance that clearinghouse members could offer one another.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## Who could supply cash fast enough?
+
+The United States had no central bank in 1907. J. P. Morgan and other bankers examined trust companies, organised loans and gathered funds to keep trading on the stock exchange going. The Treasury deposited government money with banks.
+
+The rescue depended on hurried private decisions. Congress created the National Monetary Commission in 1908 to examine alternatives. Its work fed into the debate that produced the Federal Reserve Act in 1913. The monthly stock prices below show the market decline over a much longer period than the run itself.
 
 <Chart
   series={series}
@@ -70,31 +91,3 @@ import series from '../../data/1907/series.json';
   title="Dow Jones Industrial Average (NBER series), monthly, 1903–1912"
   source="NBER via FRED (M1109AUSM293NNBR)"
 />
-
-The San Francisco earthquake of 1906 had drained gold from New York to pay
-insurance claims, leaving the money market tight for a year. Into that
-tightness stepped F. Augustus Heinze, whose attempt to corner the stock of
-United Copper collapsed in mid-October 1907.
-
-The corner’s failure would have been a private embarrassment except that
-Heinze was connected to a chain of banks and, crucially, to the
-Knickerbocker Trust Company — the third largest trust in New York. Trust
-companies took deposits like banks but held far smaller reserves, and lent
-aggressively against stock collateral. When depositors learned of the
-connection, they queued. Knickerbocker paid out $8 million in three hours
-and suspended.
-
-The United States had no central bank. What it had was J. Pierpont Morgan,
-then seventy, who set up in his library and ran the rescue personally:
-auditing trusts overnight to decide which were solvent, extracting pooled
-money from bankers he locked in a room until they agreed, and directing it
-to the institutions that could be saved. The Treasury deposited funds and
-followed his lead.
-
-It worked, and that was the scandal. The country had been rescued by a
-private citizen’s judgment, with no accountability and no successor.
-Congress passed an emergency currency act in 1908 that created the
-National Monetary Commission, and the Commission’s work produced the
-Federal Reserve Act of 1913. The panic that Morgan stopped is the reason
-America built an institution to do it next time — the institution that,
-twenty-two years later, would decline to.

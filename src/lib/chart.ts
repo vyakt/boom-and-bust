@@ -22,6 +22,7 @@ export interface ChartModel {
   inner: { left: number; right: number; top: number; bottom: number };
   linePath: string;
   bands: Band[];
+  observations: { x:number; y:number; date:string; value:number }[];
   markers: Marker[];
   xTicks: Tick[];
   yTicks: Tick[];
@@ -74,8 +75,13 @@ export function buildChart(
   });
 
   const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
-  const xTicks: Tick[] = x.ticks(6).map((d) => ({ pos: x(d), label: String(d.getUTCFullYear()) }));
+  const short = times[times.length - 1] - times[0] < 3 * 365 * 86400000;
+  const xTicks: Tick[] = x.ticks(short ? 4 : 6).map((d) => ({
+    pos: x(d),
+    label: short ? d.toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'}) : String(d.getUTCFullYear()),
+  })).filter(t => t.pos < width-45);
+  const observations = sorted.map(p => ({ ...p, x:x(toTime(p.date)), y:y(p.value) }));
   const yTicks: Tick[] = y.ticks(5).map((v) => ({ pos: y(v), label: compact.format(v) }));
 
-  return { width, height, inner, linePath, bands, markers, xTicks, yTicks };
+  return { width, height, inner, linePath, bands, observations, markers, xTicks, yTicks };
 }

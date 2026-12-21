@@ -3,13 +3,13 @@ title: 'China’s Property Squeeze'
 searchTitle: "China’s Property Crisis and the Three Red Lines"
 searchDescription: "Follow the flow of deposits from homebuyers to developers and see how borrowing limits exposed the risks of selling homes before completion."
 years: '2015–'
-tagline: 'The largest asset class on earth meets three red lines'
+tagline: 'What happens to a mortgage when construction stops?'
 order: 11
 place: 'Shenzhen & Beijing'
 stats:
-  - { value: '~25%', label: 'of Chinese GDP tied to property at the peak' }
-  - { value: '$300bn', label: 'Evergrande liabilities at default, 2021' }
-  - { value: '70%', label: 'of Chinese household wealth held in housing' }
+  - { value: '2020', label: 'Borrowing limits introduced' }
+  - { value: '2021', label: 'Evergrande defaults on offshore debt' }
+  - { value: '2024', label: 'Hong Kong court orders liquidation' }
 phases: [displacement, boom, euphoria, distress]
 loop:
   source: 'Household savings'
@@ -18,8 +18,7 @@ loop:
   intermediaryNote: 'presales fund more land'
   asset: 'Apartments'
   assetNote: 'bought unbuilt, as savings'
-  feedback: 'land sales paid for zoning more land'
-  caption: 'Buyers paid for apartments years before construction, and developers spent the money on more land. The model needed prices to keep rising and buyers to keep trusting — which held for two decades.'
+  caption: 'News of delayed construction gave prospective buyers a reason to wait. Fewer new sales reduced the money available to finish existing homes.'
 humanCost:
   lede: >-
     The bill for this one is still being added up, and its largest number is
@@ -59,32 +58,25 @@ humanCost:
       changed; the count of unbuilt flats is still open.
     source: 'Freedom House, China Dissent Monitor, Issue 1: June–September 2022 and Issue 3: January–March 2023; NPR, Hong Kong court orders China’s Evergrande, which owes $300 billion, to liquidate, 29 January 2024'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-Chinese housing became the largest asset class in the world by doing
-something no other bubble in this collection did: it lasted long enough
-that a generation grew up assuming it could not fall. Households had
-capital controls limiting foreign investment, a shallow domestic stock
-market with a poor reputation, and deposit rates below inflation. Property
-was where savings went — roughly seventy percent of household wealth,
-much of it in apartments bought as stores of value rather than homes.
+A family begins paying a mortgage on an apartment that exists on a floor plan. The developer has collected the money, but the lifts, windows and plumbing still have to be installed.
 
-The supply side ran on presales. Developers collected payment for
-apartments years before completion and used the cash to buy more land from
-local governments, which depended on land sales for a large share of
-their revenue and therefore had every reason to keep the cycle turning.
-Evergrande industrialised the model, growing on debt into the world’s most
-indebted property company.
+If the developer runs short of cash, the family can be paying both rent and a mortgage while waiting for the same set of keys.
 
-Beijing recognised the risk and, in August 2020, tried to deflate it
-deliberately with the “three red lines” — leverage limits that cut
-developers off from new borrowing. The intent was a controlled descent.
-Evergrande defaulted in late 2021, Country Garden followed, presold
-apartments went unbuilt, and in 2022 buyers in more than a hundred cities
-refused to pay mortgages on homes that did not exist.
+<Scenario kind="presale" />
 
-This is the one episode here that is still running, which is why the site
-ends with it. The Chinese state has tools no 1929 official possessed —
-state-owned banks, capital controls, direct instruction — and it is using
-them to stretch the deflation over years rather than months. Whether that
-avoids the reckoning or merely lengthens it is the open question the
-book’s epilogue leaves standing.
+## How did buyers become a source of finance?
+
+Presales gave developers cash before completion. When companies used those receipts to expand, start new projects or service existing debt, finishing earlier homes could depend on finding the next group of buyers. Local governments also depended on revenue from land sales.
+
+In 2020 officials introduced limits on borrowing for highly indebted developers. The rules became known as the three red lines. As financing tightened and sales weakened, developers with large unpaid bills found it harder to replace outgoing cash.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## Why did finishing apartments become a policy priority?
+
+Evergrande defaulted on offshore debt in late 2021. In 2022 some buyers threatened to withhold mortgage payments on stalled projects. In January 2024 a Hong Kong court ordered the liquidation of China Evergrande Group.
+
+An order against a parent company left practical questions at each building site. Who would pay contractors? Which projects had enough money to finish? Completing a home could help its buyer even if shareholders and lenders suffered losses.

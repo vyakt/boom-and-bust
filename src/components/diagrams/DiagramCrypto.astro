@@ -1,26 +1,12 @@
 ---
-// The leverage machine of 2020-21: stablecoins and perpetual futures.
+import LoopDiagram from '../LoopDiagram.astro';
 ---
-<figure class="mech-diagram">
-  <svg viewBox="0 0 720 320" role="img" aria-label="How stablecoins and leverage inflated the 2021 crypto bubble">
-    <defs>
-      <marker id="arrc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1a1712" />
-      </marker>
-    </defs>
-    <g class="box"><rect x="20" y="40" width="170" height="64" /><text x="105" y="66" text-anchor="middle">Dollars</text><text x="105" y="84" text-anchor="middle">(stimulus era, 0% rates)</text></g>
-    <g class="box"><rect x="270" y="40" width="180" height="64" /><text x="360" y="66" text-anchor="middle">Exchanges &amp;</text><text x="360" y="84" text-anchor="middle">stablecoins</text></g>
-    <g class="box"><rect x="530" y="40" width="170" height="64" /><text x="615" y="66" text-anchor="middle">Leverage</text><text x="615" y="84" text-anchor="middle">perps · DeFi loans</text></g>
-    <g class="box hot"><rect x="270" y="210" width="180" height="64" /><text x="360" y="236" text-anchor="middle">Token prices</text><text x="360" y="254" text-anchor="middle">rise</text></g>
-    <path class="flow" d="M190,72 L268,72" marker-end="url(#arrc)" />
-    <text class="flow-label" x="229" y="60" text-anchor="middle">on-ramp</text>
-    <path class="flow" d="M450,72 L528,72" marker-end="url(#arrc)" />
-    <text class="flow-label" x="489" y="60" text-anchor="middle">collateral</text>
-    <path class="flow" d="M615,104 L615,242 L452,242" marker-end="url(#arrc)" />
-    <text class="flow-label" x="565" y="190" text-anchor="middle">levered buying</text>
-    <path class="flow" d="M270,242 L105,242 L105,106" marker-end="url(#arrc)" />
-    <text class="flow-label" x="150" y="230" text-anchor="middle">wealth effect → more dollars in</text>
-    <g class="box"><rect x="20" y="210" width="170" height="80" style="stroke-dasharray:4 3" /><text x="105" y="236" text-anchor="middle">Terra/Luna:</text><text x="105" y="254" text-anchor="middle">an algorithmic peg</text><text x="105" y="272" text-anchor="middle">backed by its own token</text></g>
-  </svg>
-  <figcaption>The same loop as 1929’s call money, rebuilt in software: rising token prices made crypto collateral look safer, unlocking more leverage to buy tokens. Terra ran the loop with no outside asset at all.</figcaption>
-</figure>
+<LoopDiagram
+  source="Token holders"
+  sourceNote="pledge their assets"
+  intermediary="Lending platforms"
+  intermediaryNote="advance funds"
+  asset="Borrowers"
+  assetNote="can buy more tokens"
+  caption="Selling collateral to cover a loan adds pressure to the market that determines its value."
+/>

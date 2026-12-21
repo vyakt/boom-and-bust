@@ -3,10 +3,10 @@ title: 'The Dot-Com Bubble'
 searchTitle: "The Dot-Com Bubble and the Nasdaq Crash of 2000"
 searchDescription: "From Netscape’s debut to the Nasdaq collapse, follow the internet boom and see why so many companies ran out of cash when investors pulled back."
 years: '1995–2002'
-tagline: 'The internet was real; the business models were optional'
+tagline: 'Why a fast-growing website could run out of cash'
 order: 9
 dataDir: 'dot-com'
-stat: { value: '−78%', label: 'NASDAQ Composite, March 2000 to October 2002' }
+stat: { value: '−78%', label: 'Nasdaq Composite daily closes, March 2000 to October 2002' }
 phases:
   - { name: displacement, from: '1995-01-01', to: '1996-11-30', step: 0 }
   - { name: boom, from: '1996-12-01', to: '1998-12-31', step: 1 }
@@ -55,29 +55,26 @@ humanCost:
       Enron’s victims. No government fell.
     source: 'Public Law 107-204, the Sarbanes-Oxley Act of 2002, on govinfo; US Department of Justice, Southern District of New York, United States v. Bernard Ebbers; US Department of Justice, Criminal Division, United States v. Jeffrey K. Skilling'
 ---
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import DiagramDotCom from '../../components/diagrams/DiagramDotCom.astro';
 import series from '../../data/dot-com/series.json';
 
-## The Setup
+A shop sells twice as many orders this month. Its warehouse is busy and new customers keep arriving. Yet it spends more on each order than it collects once delivery and advertising are included. Growth brings the next payroll problem closer.
 
-The displacement was the browser. When Netscape went public in August 1995
-— eighteen months old, profitless, and up 108% by lunch — it demonstrated
-two things at once: the internet would change everything, and you could be
-paid today for a change that would take a decade. Both were true. That is
-what made the next five years so expensive.
+An internet business could live with that arithmetic while investors kept supplying cash. In 2000 the terms changed.
 
-The financing machine was equity, not bank debt — venture funds, an IPO
-window that never seemed to close, and a public happy to day-trade the
-future on new online brokerage accounts.
+<Scenario kind="runway" />
+
+## How long could a company keep going?
+
+Set spending growth equal to the share of the original budget recovered from customers. The company finishes the year with no cash to spare. Even a business that expects profits in two years needs a way to pay next month’s bills.
+
+Venture funds financed expansion in the hope of a later sale or public listing. High stock prices made those exits attractive. A newly listed company could also use its own shares to acquire rivals. A falling share price weakened both routes to growth.
 
 <DiagramDotCom />
 
-By 1999 the metrics had detached from money entirely: eyeballs,
-click-throughs, “mindshare.” Companies IPO’d on a promise to lose money
-faster than their rivals, and the losses — spent on Super Bowl ads and
-leased fiber — became someone else’s revenue growth.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -99,62 +96,28 @@ leased fiber — became someone else’s revenue growth.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, 1995–96</h3>
-      <p>
-        Netscape, Yahoo, Amazon: the pioneers are genuine, the technology
-        is genuine, and the early prices are merely optimistic. Greenspan
-        wonders aloud about “irrational exuberance” in December 1996 —
-        three years and 3,500 NASDAQ points early.
-      </p>
+      <h3>1995–96 · The browser</h3>
+      <p>Netscape’s listing showed investors that a young internet company could raise money in public markets. The size of the eventual online audience was still uncertain.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, 1997–98</h3>
-      <p>
-        Every setback is bought: the Asian crisis, then LTCM in 1998 — and
-        the Fed’s three rescue cuts after LTCM pour fuel straight into the
-        one market that didn’t need help.
-      </p>
+      <h3>1997–98 · The race for customers</h3>
+      <p>Investors looked for evidence of growing demand in visitor counts and registrations. Translating that audience into paying customers was a harder task.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, 1999 – March 2000</h3>
-      <p>
-        The NASDAQ rises 86% in 1999 alone. Pets.com, eToys, Webvan;
-        analysts price “price-to-eyeballs”; Y2K liquidity gives one last
-        shove. On March 10, 2000 the index closes at 5,048 — five times
-        its level four years earlier.
-      </p>
+      <h3>1999–2000 · Expensive expectations</h3>
+      <p>A company worth many years of projected sales needed exceptional growth to justify the price. The Nasdaq Composite reached a daily closing high above 5,000 in March 2000.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, spring–autumn 2000</h3>
-      <p>
-        No single Black Thursday — the IPO window just closes. Barron’s
-        counts the burn rates; companies six months from empty find no
-        buyer of last resort. The dot-coms die quietly, alphabetically.
-      </p>
+      <h3>2000 · Funding dries up</h3>
+      <p>New listings became harder to arrange. Firms that had planned to fund losses with another share sale cut spending, found a buyer or closed.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, 2001–02</h3>
-      <p>
-        The bust climbs the food chain: telecoms that borrowed real money
-        for dark fiber, then the frauds the tide exposes — Enron in 2001,
-        WorldCom in 2002, the largest bankruptcy in US history. The index
-        bottoms at 1,114, −78% from the top.
-      </p>
+      <h3>2001–02 · Beyond websites</h3>
+      <p>Telecom suppliers lost orders as network investment slowed. The bankruptcies of large companies including WorldCom added to the damage. The daily Nasdaq close reached a low in October 2002. The chart samples month-end closes, so it misses both the daily peak and the daily low.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Why did the internet survive the bust?
 
-<div class="stats">
-  <StatCallout value="−78%" label="NASDAQ, peak to trough" />
-  <StatCallout value="~$5tn" label="US market value erased, 2000–02" />
-  <StatCallout value="0" label="major banks failed" />
-</div>
-
-Five trillion dollars vanished and the banking system barely noticed — the
-book’s cleanest demonstration that what turns a crash into a catastrophe
-is not the size of the losses but who was leveraged against them. An
-equity bubble bursts on its investors; a credit bubble bursts on everyone.
-The Fed’s easy money after this crash flowed into housing, where the
-distinction would be demonstrated the expensive way.
+A technology can find a permanent place in daily life even when early investors pay too much for its future profits. Consumers kept using the networks. Shareholders in failed companies lost their claims, and laid-off workers had to find new jobs. The index includes established technology companies as well as internet start-ups.

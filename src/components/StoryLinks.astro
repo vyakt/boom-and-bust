@@ -1,0 +1,73 @@
+---
+import { connections } from '../data/connections';
+import { TIMELINE } from '../data/timeline';
+import { url } from '../lib/url';
+const { slug } = Astro.props;
+const guide = connections[slug];
+const index = (id:string) => TIMELINE.findIndex(t => t.slug === id);
+const current = TIMELINE[index(slug)];
+---
+<section class="story-links" aria-labelledby="compare-title">
+  <div class="world" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" data-city={index(slug)}>Return to {current.place} · {current.years}</button>
+  </div>
+  <div>
+    <div class="eyebrow">{current.place} · {current.years}</div>
+    <h2 id="compare-title">Compare two other crises</h2>
+    {guide.related.map(([id,reason]) => {
+      const i=index(id), story=TIMELINE[i];
+      return <div class="comparison">
+        <a href={url('/'+(story.tier===1?'crashes':'episodes')+'/'+id+'/')}>{story.title} · {story.years} →</a>
+        <div>{reason}</div>
+        <button type="button" hidden data-city={i}>Locate {story.place} · {story.years}</button>
+      </div>;
+    })}
+    <a href={url('/')}>Explore the full atlas →</a>
+  </div>
+</section>
+<details class="readings" open>
+  <summary>Sources and further reading</summary>
+  <ul>{guide.sources.map(([name,href]) => <li><a href={href}>{name}</a></li>)}</ul>
+</details>
+<script>
+  const section=document.querySelector<HTMLElement>('.story-links')!;
+  const observer=new IntersectionObserver(async ([entry])=>{
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const {mountAtlas}=await import('../lib/atlas');
+    const buttons=Array.from(section.querySelectorAll<HTMLButtonElement>('[data-city]'));
+    const indices=buttons.map(b=>Number(b.dataset.city));
+    const canvas=section.querySelector('canvas')!;
+    if (!canvas.getContext('2d')) return;
+    section.querySelectorAll<HTMLElement>('[hidden]').forEach(el=>el.hidden=false);
+    const globe=mountAtlas(canvas,{
+      interrupt(){},
+      preview(i){
+        buttons.forEach((b,k)=>b.classList.toggle('over',indices[k]===i));
+      },
+      select(i){
+        const link=buttons[indices.indexOf(i)].parentElement?.querySelector('a');
+        if (link) link.click();
+        else globe.focus(i);
+      },
+    });
+    globe.filter(indices);
+    globe.focus(indices[0],false);
+    buttons.forEach((b,k)=>b.onclick=()=>globe.focus(indices[k]));
+  },{rootMargin:'400px'});
+  observer.observe(section);
+</script>
+<style>
+  .story-links { margin-block: 3rem 2rem; border-block:1px solid var(--brass); padding-block:1.6rem; }
+  .story-links h2 { margin-top:.3rem; }
+  .world { text-align:center; }
+  canvas { display:block; width:100%; height:clamp(280px,42vw,480px); touch-action:pan-y pinch-zoom; cursor:grab; }
+  button { background:var(--parchment); border:1px solid #aa9978; border-radius:4px; cursor:pointer; color:var(--ink); font: 1rem var(--font-text); min-height:44px; padding:.35rem .8rem; margin-block:.4rem 1rem; }
+  button:hover,button.over { background:var(--oxblood); color:white; }
+  .comparison { margin-block:1rem; line-height:1.45; }
+  .comparison a { font-weight:bold; }
+  @media(min-width:700px){
+    .story-links:has(.world:not([hidden])) { display:grid; grid-template-columns:45% 1fr; gap:4%; align-items:center; }
+  }
+</style>

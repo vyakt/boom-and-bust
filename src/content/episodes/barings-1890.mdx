@@ -3,23 +3,22 @@ title: 'The Barings Crisis'
 searchTitle: "The Barings Crisis of 1890"
 searchDescription: "How did loans to Argentina bring a London bank close to failure? Follow the flow of British capital and the rescue organized by the Bank of England."
 years: '1888–1891'
-tagline: 'Argentine paper nearly sinks Britain’s grandest bank — and the bailout is invented'
+tagline: 'How unsold Buenos Aires bonds nearly brought down a London bank'
 order: 4
 place: 'Buenos Aires & London'
 stats:
-  - { value: '£17m', label: 'rescue guarantee syndicate, November 1890' }
-  - { value: '£4.5m', label: 'unsold Buenos Aires water bonds on Barings’ books' }
-  - { value: '−40%', label: 'Argentine gold peso, 1889–91' }
+  - { value: '1880s', label: 'British capital finances Argentine infrastructure' }
+  - { value: 'November 1890', label: 'London rescue organised' }
+  - { value: '£17.1m', label: 'Size of the Baring guarantee fund' }
 phases: [displacement, boom, distress, panic]
 loop:
   source: 'British savings'
-  sourceNote: 'chasing colonial yields'
+  sourceNote: 'seeking overseas returns'
   intermediary: 'Baring Brothers'
-  intermediaryNote: 'underwriting its own book'
+  intermediaryNote: 'guaranteeing bond sales'
   asset: 'Argentine bonds & land'
   assetNote: 'railways, ports, waterworks'
-  feedback: 'each placement proved the market'
-  caption: 'An underwriter keeps what it cannot sell. Barings kept selling itself the story, and when Buenos Aires stopped paying, the unsold inventory was the bank’s own balance sheet.'
+  caption: 'The underwriting contract put the cost of a failed sale on Barings. The firm still had to meet its own London obligations.'
 humanCost:
   lede: >-
     Argentina paid what the City did not. Deposits at the Banco de la Provincia de
@@ -61,30 +60,25 @@ humanCost:
       brought arrests, exiles and revenge killings.
     source: 'Museo Casa Rosada, Secretaría General de la Presidencia de la Nación, Rendición del Parque; della Paolera and Taylor, Straining at the Anchor, 2001, chapter 3'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-Argentina in the 1880s was the emerging market of its age: railways
-pushing into the pampas, immigrants arriving by the shipload, and British
-capital financing all of it. Baring Brothers — older than the Bank of
-England’s independence, banker to governments — was the principal channel,
-and increasingly the principal risk-taker, underwriting issues it then
-could not place.
+A London bank agrees to buy an entire issue of Argentine bonds. It expects to sell them to investors and collect a fee. Then the buyers stay away. The bank has just become the investor.
 
-The trouble was that Argentine provinces borrowed faster than their
-revenues grew, and the peso was slipping. When the Buenos Aires water
-supply and drainage issue failed to sell in 1890, Barings was left holding
-paper it had guaranteed. By November the firm — not a marginal house, but
-the establishment itself — could not meet its obligations.
+That is the risk in **underwriting**. Baring Brothers discovered how large it could become while financing development in Argentina.
 
-What happened next was new. William Lidderdale at the Bank of England,
-judging that a Barings failure would take the City with it, assembled a
-guarantee fund of £17 million from the other banks: the Bank of England
-first, then Rothschilds, Glyn Mills, the joint-stock banks, everyone.
-Barings was quietly liquidated and reconstituted as a limited company over
-the following years, and no panic occurred at all.
+<Scenario kind="underwriting" />
 
-That is why 1890 matters here. The crisis was contained, so almost nobody
-remembers it — which is precisely the book’s point about the lender of
-last resort. The bill was paid by the survivors rather than the state, and
-the pattern of a rescue syndicate assembled overnight for an institution
-too central to fail was set for the next century. Argentina, for its part,
-defaulted anyway and spent the decade in depression.
+## Why did the bonds stay in London?
+
+Railways, ports and waterworks attracted British money to Argentina in the 1880s. Those projects could earn local currency for decades. Payments to overseas investors often required gold or foreign currency on fixed dates.
+
+As the paper peso weakened and public finances deteriorated, investors questioned the borrowers’ ability to pay. Barings had committed to securities including those of a Buenos Aires water project. Each issue it failed to place tied up more of its own funds.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## What did a £17 million guarantee do?
+
+In November 1890 the Bank of England organised a group of financial institutions to guarantee losses on a winding down of the old firm. The guarantee was a contingent promise. It gave the organisers time to collect debts and sell assets without dumping them all on the market at once.
+
+A new limited company carried on banking business. The arrangement helped contain the panic in London. In Argentina, the contraction in credit and the slide in the currency continued to affect banks, workers and families.

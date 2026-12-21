@@ -474,3 +474,34 @@ a:hover { color: var(--ink); }
 .atlas-story:not([hidden]) { display: block; text-align: center; font-weight: bold; min-height: 2em; }
 #tour-play:disabled { opacity: .5; cursor: default; }
 #tour-slider { min-width: 0; }
+
+
+/* Reading pages share a text measure. Figures can use the wider margins. */
+:is(.flagship,.episode) .hero { padding-block: 2rem 1.2rem; }
+:is(.flagship,.episode) .prose { padding-top: 1.5rem; }
+:is(.flagship,.episode) .phase-strip { max-width: min(100%, 560px); flex-wrap: wrap; }
+:is(.flagship,.episode) summary { cursor:pointer; color:var(--oxblood); text-decoration:underline; }
+.episode-body .stat-callout { flex:1 1 12rem; min-width:0; }
+.episode-body .stat-value { font-size:1.6rem; }
+.episode-body h2 { margin-top:2rem; }
+.episode-body li strong { overflow-wrap:anywhere; }
+.readings li { overflow-wrap:anywhere; }
+@media (min-width:700px) {
+  :is(.flagship-body,.episode-body) {
+    max-width:47.5rem;
+    font-size:1.125rem;
+  }
+  .prose :is(.experiment,#loan,.money-flow,.stats) { --panel-width:60rem; }
+  .prose :is(.region,.story-links) { --panel-width:68.75rem; }
+  .prose :is(.experiment,#loan,.money-flow,.stats,.region,.story-links) {
+    width:min(var(--panel-width), 100vw - 2.5rem);
+    margin-inline:calc(50% - min(var(--panel-width) / 2, 50vw - 1.25rem));
+  }
+}
+.chart .tick { font-size:16px; }
+.scrolly.scrolly-enhanced .step { opacity:.76; min-height:42vh; }
+.scrolly.scrolly-enhanced .step.is-current { opacity:1; }
+@media (max-width:620px) {
+  .chart .tick { font-size:24px; }
+  .scrolly .step p { font-size:1.06rem; }
+}

@@ -3,10 +3,10 @@ title: 'The South Sea Bubble'
 searchTitle: "The South Sea Bubble of 1720 Explained"
 searchDescription: "How did a plan to convert British government debt fuel a speculative boom? Follow the South Sea Company’s share price through the crash of 1720."
 years: '1719–1721'
-tagline: 'A debt conversion becomes a national mania — Sir Isaac Newton included'
+tagline: 'How a small deposit left a large bill when shares fell'
 order: 3
 dataDir: 'south-sea'
-stat: { value: '−84%', label: 'South Sea stock, June to December 1720' }
+stat: { value: '−84%', label: 'Reconstructed South Sea stock price, June to December 1720' }
 phases:
   - { name: displacement, from: '1719-12-01', to: '1720-03-31', step: 0 }
   - { name: boom, from: '1720-04-01', to: '1720-05-31', step: 1 }
@@ -55,30 +55,26 @@ humanCost:
       covering the losses.
     source: 'Encyclopaedia Britannica, 11th edition, 1911, South Sea Bubble; Velde, Britain’s Debt Restructuring, 1717–22, 2025'
 ---
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import DiagramSouthSea from '../../components/diagrams/DiagramSouthSea.astro';
 import series from '../../data/south-sea/series.json';
 
-## The Setup
+A London subscriber has paid £20 towards a £100 share. Another £80 will fall due. If the market price drops to £40, selling the share after settling the subscription would still leave a £40 hole in the subscriber’s pocket.
 
-London watched Paris mint millionnaires through 1719 with a mixture of
-horror and envy — the displacement here was partly Law himself. Britain’s
-version arrived dressed as public finance: the South Sea Company, whose
-trade with South America was mostly notional, offered to take over the
-unwieldy national debt, swapping government annuities for its own shares.
+The deposit was only the first payment. The rest of the obligation mattered when buyers vanished.
 
-The arithmetic gave the scheme its engine. The conversion terms were fixed
-in nominal debt, so the higher the share price, the fewer shares it cost
-the company to retire each pound of annuities — the surplus shares were
-pure profit for insiders. Everyone connected to the scheme therefore
-needed the price to rise, and the company made sure it did.
+<Scenario kind="instalments" />
+
+## Why did the company want a higher share price?
+
+The South Sea Company offered holders of British government debt shares in exchange for their claims. The state would pay the company interest. The higher the price used in a conversion, the fewer shares the company needed to offer for a given amount of debt.
+
+The company also lent against its own stock. That made it easier to buy shares and left the lender exposed to the very price it was helping support. Its trading privileges included the trafficking of enslaved Africans to Spanish America.
 
 <DiagramSouthSea />
 
-Subscriptions ran on 10–20% down. The company’s in-house Sword Blade Bank
-lent cash against South Sea stock so buyers could subscribe again. Bribes
-in free shares seated the scheme comfortably in Parliament.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -100,65 +96,28 @@ in free shares seated the scheme comfortably in Parliament.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, winter 1719–20</h3>
-      <p>
-        The company outbids the Bank of England for the debt conversion,
-        greasing the vote with share options for ministers. The stock, £128
-        in January, is already moving before the Act passes.
-      </p>
+      <h3>Early 1720 · A rival to the Bank</h3>
+      <p>The company competed with the Bank of England for the right to convert government debt. Winning meant promising substantial payments to the state.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, April–May 1720</h3>
-      <p>
-        Four subscription rounds on easy installments, plus company loans
-        against its own stock, manufacture the demand the scheme’s
-        arithmetic requires. Imitators multiply — bubble companies for
-        insuring horses and “an undertaking of great advantage, but nobody
-        to know what it is.”
-      </p>
+      <h3>Spring · Subscriptions open</h3>
+      <p>Successive offerings attracted investors who could buy on instalments. The amount due later varied across offerings.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, June 1720</h3>
-      <p>
-        The stock touches £1,050 midsummer. Newton, who had sold in April at
-        a solid profit, reportedly buys back near the top — the origin of
-        his lament that he could calculate the motions of heavenly bodies,
-        but not the madness of people.
-      </p>
+      <h3>June · Four figures</h3>
+      <p>Some quotations exceeded £1,000. At those prices the income needed to justify the shares was far beyond the interest earned on government debt alone.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, July–August 1720</h3>
-      <p>
-        The Bubble Act — passed in June to protect the South Sea scheme from
-        competitors — is enforced in August, and the writs prick the whole
-        market. Investors selling rival shares to meet calls must sell South
-        Sea too. The tide turns quietly, then all at once.
-      </p>
+      <h3>Summer · Cash comes due</h3>
+      <p>Subscribers had to find money for later instalments. A buyer counting on resale was vulnerable if other subscribers needed cash at the same time.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, autumn 1720</h3>
-      <p>
-        September breaks the price from £775 toward £190; the Sword Blade
-        Bank stops payment on the 24th, taking the credit machine with it.
-        Goldsmiths and country banks fail down the chain. By December
-        Parliament wants blood, and gets it.
-      </p>
+      <h3>Autumn · The collateral falls</h3>
+      <p>By the end of September quotations had fallen sharply. Falling stock prices damaged both the shareholders and the loans secured against their holdings.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Who still had a claim?
 
-<div class="stats">
-  <StatCallout value="8×" label="January to June 1720" />
-  <StatCallout value="−84%" label="June peak to December" />
-  <StatCallout value="105 yrs" label="the Bubble Act constrains joint-stock companies" />
-</div>
-
-Parliament confiscated the directors’ estates, and Robert Walpole built a
-career — and effectively the office of Prime Minister — on screening the
-establishment from the fallout. The deeper legacy was the Bubble Act
-itself: England answered its first stock mania by outlawing the corporate
-form for a century. The pattern the book traces was already complete —
-including the reflex, after every crash, to ban the last bubble’s
-machinery rather than the credit dynamics beneath it.
+A debt conversion changed who received the government’s interest payments. Those payments survived the collapse in the market price. Parliament reorganised the company’s obligations and investigated the conduct of its directors. The company continued to administer debt long after the bubble burst.

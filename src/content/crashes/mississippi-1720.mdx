@@ -3,10 +3,10 @@ title: 'The Mississippi Bubble'
 searchTitle: "John Law and the Mississippi Bubble of 1720"
 searchDescription: "See how John Law linked French government debt, paper money and Mississippi Company shares, and why the system broke down in 1720."
 years: '1716–1721'
-tagline: "John Law prints the money that buys his own company’s shares"
+tagline: 'How a bank financed demand for shares in its sister company'
 order: 2
 dataDir: 'mississippi'
-stat: { value: '−90%', label: 'Compagnie des Indes, December 1719 to December 1720' }
+stat: { value: '−90%', label: 'Reconstructed share price, December 1719 to December 1720' }
 phases:
   - { name: displacement, from: '1719-01-01', to: '1719-06-30', step: 0 }
   - { name: boom, from: '1719-07-01', to: '1719-10-31', step: 1 }
@@ -50,32 +50,26 @@ humanCost:
       of it came to 27%.
     source: 'Velde, What We Learn from a Sovereign Debt Restructuring in France in 1721, Federal Reserve Bank of Chicago, 2016; Britannica on John Law'
 ---
+import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import DiagramMississippi from '../../components/diagrams/DiagramMississippi.astro';
 import series from '../../data/mississippi/series.json';
 
-## The Setup
+Imagine walking into a Paris bank with a bundle of notes. The clerk can count them in seconds. Paying you in silver is harder, especially when the people behind you want silver too.
 
-France came out of Louis XIV’s wars effectively bankrupt, and into that
-opening walked John Law — Scottish gambler, duelist, and the most original
-monetary mind of his age. His theory was genuinely ahead of its time: money
-is a means of exchange, not a store of silver, so a paper currency managed
-by a bank could revive trade where coin shortage strangled it.
+In 1720 the value of John Law’s banknotes and the price of Mississippi Company shares depended on the same public confidence.
 
-The Regent let him try. Law’s Banque Générale (1716) became the Banque
-Royale; his Compagnie d’Occident took the Mississippi colonial concession,
-then swallowed the rival trading companies, the tobacco monopoly, the mint,
-and the entire national tax farm. By late 1719 one enterprise — bank and
-conglomerate under one man — issued France’s money and collected France’s
-taxes.
+<Scenario kind="notes" />
+
+## How could a share sale create money?
+
+France owed creditors years of payments after the wars of Louis XIV. Law offered a way to exchange claims on the state for shares in a company with trading privileges and rights to collect taxes. Its prospects depended partly on revenues in France, despite the excitement about Louisiana.
+
+Law’s bank supplied notes that could buy shares. When holders wanted to sell, support for the share price put more notes into circulation. A seller could leave the market with paper while the banking system still faced a claim on its coin.
 
 <DiagramMississippi />
 
-Shares could be paid for in depreciated government paper, in installments,
-with each new issue priced above the last. The crowd in the Rue
-Quincampoix invented a new word for what the shares made them:
-millionnaire.
+## Follow the turning points
 
 <div class="scrolly">
   <div class="scrolly-figure">
@@ -97,64 +91,28 @@ millionnaire.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>Displacement, 1716–mid-1719</h3>
-      <p>
-        Paper money works: trade revives, rates fall, and the state’s debts
-        become manageable. The System is, for a moment, exactly the reform
-        France needed — which is what makes what follows so seductive.
-      </p>
+      <h3>1719 · Trading rights</h3>
+      <p>Law combined trading privileges and government business. Investors had to judge how much income the expanded company could earn.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>Boom, summer–autumn 1719</h3>
-      <p>
-        Each acquisition justifies a new share issue; each issue is payable
-        in installments that let buyers control ten shares with the cash for
-        one. From 500 livres in May, the price passes 6,000 by October.
-      </p>
+      <h3>Summer · Debt becomes equity</h3>
+      <p>New shares helped finance loans to the Crown. Holders of government debt could trade a stream of interest payments for an uncertain dividend.</p>
     </div>
     <div class="step" data-step="2">
-      <h3>Euphoria, winter 1719–20</h3>
-      <p>
-        Near 10,000 livres, the company is notionally worth more than all
-        the coin in Europe. Dukes and chambermaids alike are millionnaires;
-        the Rue Quincampoix charges rent by the hour for a table to trade on.
-      </p>
+      <h3>Late 1719 · Instalments</h3>
+      <p>Buyers could subscribe with only part of the price due immediately. A small initial payment gave them exposure to a much larger position.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>Distress, spring 1720</h3>
-      <p>
-        Winners start converting paper into land, jewels, and foreign coin.
-        Law’s answer is the fatal one: the bank guarantees the share price
-        near 9,000 livres — printing money to buy stock. The bubble stops
-        being in shares and starts being in the currency itself; prices in
-        Paris shops nearly double.
-      </p>
+      <h3>Early 1720 · Support purchases</h3>
+      <p>The bank stood ready to exchange notes for shares at a supported price. The more investors sold, the more notes the system had to absorb.</p>
     </div>
     <div class="step" data-step="4">
-      <h3>Panic, May–December 1720</h3>
-      <p>
-        The May 21 decree, meant to deflate gently by halving notes and
-        shares in steps, instead announces that the money is elastic — in
-        the wrong direction. Runs on the bank follow, price controls fail,
-        and by December the shares have lost ninety percent. Law leaves
-        France with a coach and his life.
-      </p>
+      <h3>May onwards · A reversal</h3>
+      <p>An announced reduction in the value of both shares and notes provoked opposition. The authorities reversed course, but restoring confidence proved much harder.</p>
     </div>
   </div>
 </div>
 
-## The Reckoning
+## Why did the two promises fail together?
 
-<div class="stats">
-  <StatCallout value="20×" label="share price rise, May to December 1719" />
-  <StatCallout value="≈2×" label="Paris prices during the peg, 1720" />
-  <StatCallout value="~80 yrs" label="before France trusts a bank again" />
-</div>
-
-The System’s collapse discredited banks, paper money, and even the word
-banque in France for generations — a caution that arguably cost the
-monarchy the financial flexibility England enjoyed, all the way to 1789.
-For the book’s purposes, Mississippi is the purest specimen ever recorded:
-mania, credit expansion, and monetary authority fused in a single pair of
-hands, so the feedback loop between new money and asset prices ran without
-any brake at all.
+The bank could issue notes to support a share price. It could not create silver or future tax receipts by doing so. Once people wanted to exchange both kinds of paper for other assets, a policy that helped departing shareholders added to the pressure on the bank.

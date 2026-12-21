@@ -74,7 +74,6 @@ const episodes = defineCollection({
       intermediaryNote: z.string(),
       asset: z.string(),
       assetNote: z.string(),
-      feedback: z.string(),
       caption: z.string(),
     }),
     humanCost,

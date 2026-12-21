@@ -3,13 +3,13 @@ title: 'Overend, Gurney & Co.'
 searchTitle: "Overend Gurney and the Panic of 1866"
 searchDescription: "Follow the collapse of London’s leading discount house and see how the panic shaped the debate over the Bank of England as lender of last resort."
 years: '1857–1866'
-tagline: 'The Corner House falls on Black Friday, and Bagehot writes the rule'
+tagline: 'Why London’s largest discount house could not pay on demand'
 order: 3
 place: 'London'
 stats:
-  - { value: '£11m', label: 'liabilities at failure — the largest yet seen' }
-  - { value: '10%', label: 'Bank Rate, held for three months afterwards' }
-  - { value: '200+', label: 'firms that failed in the following weeks' }
+  - { value: '1865', label: 'Conversion to a limited company' }
+  - { value: '10 May 1866', label: 'Overend suspends payments' }
+  - { value: '1873', label: 'Bagehot publishes Lombard Street' }
 phases: [boom, distress, panic]
 loop:
   source: 'Deposits at call'
@@ -18,8 +18,7 @@ loop:
   intermediaryNote: 'the biggest discount house'
   asset: 'Long, illiquid ventures'
   assetNote: 'railways, ships, plantations'
-  feedback: 'the name alone attracted more deposits'
-  caption: 'Money borrowed for a day, lent for a decade. The mismatch was invisible while the reputation held, and fatal the moment it did not.'
+  caption: 'Depositors could ask for money today. A half-built railway could take years to produce enough revenue to repay a loan.'
 humanCost:
   lede: >-
     The panic reached the East End through Overend Gurney’s loan book. The
@@ -64,29 +63,25 @@ humanCost:
       being forgotten.
     source: 'Bank of England, The demise of Overend Gurney, Quarterly Bulletin 2016 Q2, quoting Bagehot, Lombard Street, 1873; Survey of London, volumes 43 and 44, The Isle of Dogs: Introduction'
 ---
+import Scenario from '../../components/Scenario.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
 
-Overend, Gurney had been the most respected discount house in London — the
-Corner House, banker’s banker, second only to the Bank of England in the
-City’s estimation. That reputation was the problem. It let the firm fund
-itself with deposits withdrawable on demand while its partners, after the
-prudent founders passed on, moved the money into ventures that could not
-be liquidated at any speed: shipping lines, railways, an Irish plantation,
-a Welsh iron works.
+A manufacturer holds a bill payable in three months but needs money for wages on Friday. A discount house buys the bill for a little less than its face value. When the bill matures, the difference becomes the house’s gross income.
 
-By 1865 the firm was effectively insolvent, which it solved by
-incorporating and selling shares to a public that still trusted the name.
-The buyers acquired the losses along with the letterhead.
+London’s Overend Gurney built a reputation doing this work. That reputation also let it borrow money that customers could demand back at a moment’s notice.
 
-On Thursday 10 May 1866, Overend, Gurney suspended payments. The next day
-— Black Friday — the panic ran through the City, and the Bank of England
-lent £4 million in a single day against whatever collateral was offered,
-raising Bank Rate to 10% and holding it there for three months while it
-did so. Over two hundred firms failed anyway.
+<Scenario kind="discount" />
 
-The episode’s importance is what it taught. Walter Bagehot, watching from
-the editor’s chair at The Economist, drew from it the doctrine that still
-governs central banking in a panic: lend freely, at a penalty rate,
-against good collateral. Note the shape of the failure — not a price
-crash but a funding run, money borrowed short against assets that could
-not be sold. It is the same failure that killed the shadow banks in 2008,
-rehearsed 142 years earlier.
+## What changed inside the firm?
+
+A short commercial bill has a date when cash should return. An investment in a railway or a shipping venture can take years to pay. Overend increasingly committed money to long projects and troubled borrowers while continuing to rely on funds repayable on demand.
+
+The firm converted into a limited company in 1865. New shareholders supplied capital, but changing the ownership structure did little to improve the quality of the old loans.
+
+<LoopDiagram {...frontmatter.loop} />
+
+## Why let Overend fail and lend to its rivals?
+
+The Bank of England declined to rescue Overend after examining its position. On 10 May 1866 the firm suspended payments. The next day, remembered as Black Friday, creditors pressed other London houses for cash.
+
+Emergency lending to other firms helped them meet withdrawals. The distinction mattered to Walter Bagehot, who later argued that a central bank should make ample credit available against good security during a panic. A loan can bridge a delay in payment. It cannot make a bad asset worth its original price.
