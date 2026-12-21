@@ -1,4 +1,5 @@
 ---
+import Explore from '../components/Explore.astro';
 import MapTour from '../components/MapTour.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
 import Base from '../layouts/Base.astro';
@@ -11,15 +12,14 @@ import { url } from '../lib/url';
     <p class="lede">The Atlas of Financial Crises</p>
   </section>
 
+  <Explore />
   <MapTour />
   <section class="prose atlas-pattern">
     <h2>What connects these crises?</h2>
-    <p>For four hundred years, markets have repeated the same story. Something new
-      changes the world, credit makes everyone brave, prices detach from reality
-      and then someone asks for their money back.</p>
+    <p>Follow the five stages of a bubble through the stories of Dutch bulb traders, Wall Street brokers and American homeowners.</p>
     <div class="hub-strip">
       <PhaseStrip />
-      <a class="pattern-link" href={url("/pattern/")}>How every bubble works →</a>
+      <a class="pattern-link" href={url("/pattern/")}>Explore the pattern →</a>
     </div>
   </section>
 </Base>

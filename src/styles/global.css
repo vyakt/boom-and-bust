@@ -102,7 +102,7 @@ a:hover { color: var(--ink); }
 .chart figcaption { font: italic 0.8rem var(--font-text); color: var(--ink-soft); margin-top: 0.4rem; }
 
 /* ============ Phase strip ============ */
-.phase-strip { display: flex; max-width: 560px; border-radius: 4px; overflow: hidden; }
+.phase-strip { display: flex; flex-wrap:wrap; max-width: min(100%, 560px); border-radius: 4px; overflow: hidden; }
 .phase-strip .phase {
   flex: 1;
   padding: 0.5rem 0.25rem;
@@ -479,7 +479,6 @@ a:hover { color: var(--ink); }
 /* Reading pages share a text measure. Figures can use the wider margins. */
 :is(.flagship,.episode) .hero { padding-block: 2rem 1.2rem; }
 :is(.flagship,.episode) .prose { padding-top: 1.5rem; }
-:is(.flagship,.episode) .phase-strip { max-width: min(100%, 560px); flex-wrap: wrap; }
 :is(.flagship,.episode) summary { cursor:pointer; color:var(--oxblood); text-decoration:underline; }
 .episode-body .stat-callout { flex:1 1 12rem; min-width:0; }
 .episode-body .stat-value { font-size:1.6rem; }

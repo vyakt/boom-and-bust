@@ -17,7 +17,7 @@ const PHASES = [
 ] as const;
 ---
 <figure class="cycle-diagram">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="An idealized bubble: prices rise slowly through displacement, faster through the credit boom, vertically in euphoria, stall in distress, then collapse in panic — and the cycle begins again a generation later.">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="An idealized bubble: prices rise slowly through displacement, faster through the credit boom, vertically in euphoria, stall in distress, then collapse in panic — and conditions may build again.">
     <defs>
       <marker id="arrCycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#8a2e2e" />
@@ -45,14 +45,14 @@ const PHASES = [
     </g>
     <g class="cycle-marker">
       <circle cx="560" cy="100" r="4" />
-      <text x="586" y="94" text-anchor="start">insiders sell</text>
+      <text x="586" y="94" text-anchor="start">credit tightens</text>
     </g>
 
     <path class="cycle-return" d="M820,318 C820,352 700,362 430,362 C160,362 40,352 40,318" marker-end="url(#arrCycle)" />
-    <text class="cycle-return-label" x={430} y={356} text-anchor="middle">a generation passes, and it begins again</text>
+    <text class="cycle-return-label" x={430} y={356} text-anchor="middle">conditions can build again</text>
   </svg>
   <figcaption>
-    An idealized bubble — a schematic of the shape, not a price series. The band
+    This illustrative curve shows the five stages. The band
     colours are the same ones marking the phases on every real chart on this site.
   </figcaption>
 </figure>

@@ -67,6 +67,7 @@ const schema = { '@context': 'https://schema.org', '@graph': home ? [entity] : [
       <a class="wordmark" href={url("/")}>Boom &amp; Bust</a>
       <nav aria-label="Main">
         <a href={root.origin + '/'}>Pratyaksha ↗</a>
+        {article && <a href={url("/compare/?left=" + canonical.pathname.split("/").filter(Boolean).at(-1))}>Compare</a>}
         <a href={url("/pattern/")}>The Pattern</a>
         <a href={url("/about/")}>About</a>
       </nav>

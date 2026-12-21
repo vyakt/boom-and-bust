@@ -1,75 +1,119 @@
 ---
 import CycleDiagram from '../components/CycleDiagram.astro';
-import PhaseStrip from '../components/PhaseStrip.astro';
-import Base from '../layouts/Base.astro';
-
-const PHASES = [
+import ExplorePage from '../layouts/ExplorePage.astro';
+import { url } from '../lib/url';
+const cases = [
+  ['tulip-mania','Dutch tulips · 1637'],
+  ['1929-wall-street','Wall Street · 1929'],
+  ['gfc-2008','US housing · 2008'],
+];
+const phases = [
   {
-    id: 'displacement',
-    name: '1 · Displacement',
-    text: 'Every mania starts with something real: a new technology, a war ending, a deregulation, a discovery. The displacement changes what the future looks like, and it genuinely justifies higher prices for something — railways, land, dot-coms, digital money. The error never lies in the story itself. It lies in what credit does with the story next.',
+    id:'displacement', title:'Displacement', question:'What changed?',
+    text:'A new opportunity gives people a reason to rethink what an asset might earn. At this point, an increase in value may be entirely reasonable.',
+    stories:[
+      'Unusual patterns on petals made rare bulbs desirable. Growers needed time to multiply a variety, so a rise in demand could quickly lift prices.',
+      'Cars, radio and household appliances opened large markets. A share in a growing manufacturer offered a claim on future sales.',
+      'Lower rates made mortgage payments more affordable for many buyers. Existing owners could refinance and free up cash.',
+    ],
   },
   {
-    id: 'boom',
-    name: '2 · Boom',
-    text: 'Money starts flowing toward the opportunity, and the financial system amplifies it. Banks lend against the rising asset; new credit instruments appear as if on schedule — call loans in 1928, securitized subprime in 2005, perpetual futures in 2020. Rising prices make the loans look safe, which justifies more loans, which raise prices. The feedback loop is the engine of every bubble.',
+    id:'boom', title:'Boom', question:'Who can buy now?',
+    text:'Easier financing brings in more buyers. Each higher sale gives the next buyer or lender a new comparison price.',
+    stories:[
+      'Winter contracts let a trader agree to buy a bulb while it was still underground. The full payment could wait until delivery.',
+      'A broker could lend against shares. An investor with $200 could control $1,000 of stock by borrowing the balance.',
+      'Pooling mortgages allowed a lender to sell existing loans and make new ones. Investors around the world supplied funding.',
+    ],
   },
   {
-    id: 'euphoria',
-    name: '3 · Euphoria',
-    text: 'Speculation detaches from the original story. Assets are bought purely to be resold to someone else at a higher price — the "greater fool" stage. Kindleberger’s summary of the psychology: there is nothing so disturbing to one’s well-being and judgment as to see a friend get rich. Outsiders flood in, leverage climbs, frauds flourish unseen, and the smart money quietly begins to leave.',
+    id:'euphoria', title:'Euphoria', question:'What must go right?',
+    text:'Buyers start relying on a higher resale price to make the purchase work. A useful test is to ask whether they can afford to hold the asset if its price stays flat.',
+    stories:[
+      'A trader could agree to pay more than they had on hand if they expected to sell the contract to someone else before spring.',
+      'A rise in a share’s price increased the security a broker could lend against. Investors could use the extra borrowing to buy still more shares.',
+      'A low introductory payment made some mortgages look affordable. A borrower expecting to refinance before the payment rose depended on another lender accepting the home’s value.',
+    ],
   },
   {
-    id: 'distress',
-    name: '4 · Distress',
-    text: 'Somewhere near the top, the flow of new money slows. Insiders are selling; the marginal buyer is fully invested and fully borrowed. Prices stall, and the arithmetic that only worked while prices rose starts to fail: interest exceeds rental income, margin calls arrive, refinancing gets harder. A firm fails somewhere — often a fraud exposed by the tide going out — and everyone starts watching everyone else.',
+    id:'distress', title:'Distress', question:'Who needs cash first?',
+    text:'A payment comes due, a buyer drops out or a lender revises a valuation. The people who depended on refinancing have the least time to wait.',
+    stories:[
+      'In February 1637, a buyer with a high contract price faced a market in which a second buyer was increasingly difficult to find.',
+      'When prices slipped in 1929, brokers could demand additional cash. Borrowers who had already invested their savings had little room to manoeuvre.',
+      'Falling house prices cut off refinancing options. Investors struggled to value mortgage securities and lenders demanded more collateral.',
+    ],
   },
   {
-    id: 'panic',
-    name: '5 · Panic',
-    text: 'The rush for the exit. Everyone tries to swap assets for money at once, and the credit that inflated prices on the way up vanishes on the way down. Prices collapse until buyers of last resort appear — or until a lender of last resort steps in to stop the spiral, the remedy the book spends its second half debating: rescue too readily and you breed the next mania; refuse and you get 1931.',
+    id:'panic', title:'Panic', question:'Where do the losses land?',
+    text:'Selling to obtain cash pushes prices down again. The extent of the damage depends on who borrowed, who guaranteed payment and whether creditors can wait.',
+    stories:[
+      'Growers and buyers disputed their obligations. A steep decline in contract prices left a very different footprint from a nationwide bank run.',
+      'Forced sales added to the October decline. Subsequent banking panics interrupted access to deposits and loans well beyond the stock exchange.',
+      'After Lehman failed, investors withdrew from money market funds. Companies that needed short-term funding felt the consequences of a housing downturn.',
+    ],
   },
 ];
 ---
-<Base title="The Five Stages of a Financial Bubble" description="Explore Minsky’s five phases of a financial crisis, from displacement and boom through euphoria, distress and panic, with examples from four centuries.">
-  <section class="hero parchment" style="padding: 4.5rem 1.25rem 3rem; text-align: center;">
-    <p class="eyebrow">The Pattern</p>
-    <h1>The Anatomy of a Crash</h1>
-    <p class="tagline">Hyman Minsky’s five phases, applied to four centuries by Charles Kindleberger</p>
-    <div style="display: flex; justify-content: center; margin-top: 1rem;"><PhaseStrip /></div>
-  </section>
-
-  <div class="wrap">
-    <CycleDiagram />
+<ExplorePage title="The Five Stages of a Financial Bubble" heading="Anatomy of a bubble"
+  description="Explore displacement, boom, euphoria, distress and panic through Dutch tulips, Wall Street in 1929 and the US housing crisis of 2008."
+  intro="Follow one story through five stages, then switch centuries to see where the pattern changes.">
+  <div class="choices" hidden>
+    {cases.map(([,label])=><button>{label}</button>)}
   </div>
-
-  <div class="prose" style="padding-top: 1.5rem;">
-    <p>
-      The crashes on this site happened in different centuries, in different countries,
-      to different assets — tulip bulbs, colonial shares, railway stock, houses, tokens.
-      The book’s central claim is that they are the same event, wearing different costumes.
-      The sequence below is the template; every deep dive on this site maps its story onto it.
-    </p>
-
-    {PHASES.map((p) => (
-      <section id={p.id} class="phase-section">
-        <h2><span class={`phase-dot dot-${p.id}`}></span>{p.name}</h2>
-        <p>{p.text}</p>
-      </section>
-    ))}
-
-    <section class="phase-section">
-      <h2>And then it happens again</h2>
-      <p>
-        The aftermath brings regulation, sobriety, and vows of never again — which last
-        roughly a generation, the time it takes for the people who remember to retire.
-        Credit is a hardy perennial; so, therefore, is the crash. The only variables are
-        which asset, whose money, and how far the contagion spreads.
-      </p>
-    </section>
+  <div class="anatomy">
+    <aside>
+      <CycleDiagram />
+      <nav aria-label="Jump to stage">
+        {phases.map((p,i)=><a href={'#'+p.id}>{i+1} · {p.title}</a>)}
+      </nav>
+      <p class="note">This guide draws on Minsky and Kindleberger. Real events can overlap, skip a stage or end without a wider panic.</p>
+    </aside>
+    <div>
+      {phases.map((phase,i)=>(
+        <section id={phase.id} class="phase-section">
+          <div class="eyebrow">0{i+1} · {phase.title}</div>
+          <h2>{phase.question}</h2>
+          <p>{phase.text}</p>
+          {cases.map(([slug,title],k)=><div class="case paper" data-case={k}>
+            <strong>{title}</strong><p>{phase.stories[k]}</p>
+            <a href={url('/crashes/'+slug+'/')}>Read the story →</a>
+          </div>)}
+        </section>
+      ))}
+      <a href={url('/simulator/')}>Try changing the conditions in the simulator →</a>
+    </div>
   </div>
   <script>
-    import { initCycle } from '../scripts/cycle';
+    import {initCycle} from '../scripts/cycle';
+    const choices=document.querySelector<HTMLElement>('.choices')!;
+    const buttons=Array.from(choices.querySelectorAll('button'));
+    function choose(i:number){
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+      document.querySelectorAll<HTMLElement>('[data-case]').forEach(el=>el.hidden=Number(el.dataset.case)!==i);
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+    choose(0);
+    choices.hidden=false;
     initCycle();
   </script>
-</Base>
+</ExplorePage>
+<style>
+  .phase-section { margin:0 0 2.5rem; scroll-margin-top:4rem; }
+  .case strong { color:var(--oxblood); }
+  nav { display:flex; flex-wrap:wrap; gap:.6rem 1rem; }
+  nav a { min-height:36px; display:flex; align-items:center; }
+  .choices:not([hidden]) { position:sticky; top:0; z-index:2; background:var(--paper); padding-block:.5rem; }
+  .anatomy :global(.cycle-diagram) { margin-top:0; }
+  @media(min-width:901px) {
+    .anatomy { display:grid; grid-template-columns:minmax(0,1.22fr) 1fr; gap:3rem; }
+    aside { position:sticky; top:6rem; align-self:start; }
+    .phase-section { scroll-margin-top:6rem; }
+  }
+  @media(max-width:600px) {
+    .choices:not([hidden]) { position:static; }
+    .phase-section { scroll-margin-top:1rem; }
+    .anatomy :global(.band-label), .anatomy :global(.cycle-return-label) { display:none; }
+    .anatomy :global(.cycle-marker text) { font-size:24px; }
+  }
+</style>

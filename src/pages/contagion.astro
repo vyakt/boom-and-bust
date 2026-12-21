@@ -1,0 +1,119 @@
+---
+import ExplorePage from '../layouts/ExplorePage.astro';
+import { url } from '../lib/url';
+const tours = [
+  { name:'Asia · 1997', stops:[
+    {place:'Bangkok', coords:[100.5,13.75], date:'2 July 1997', title:'Thailand lets the baht float',
+     text:'The central bank had spent reserves and promised more dollars to defend the baht. Once it floated, a business earning baht needed more rent or sales to repay the same dollar loan.',
+     link:'/crashes/asia-1997/', source:'https://www.elibrary.imf.org/display/book/9781557757838/ch01.xml', credit:'IMF · Thailand'},
+    {place:'Jakarta', coords:[106.8,-6.2], date:'14 August 1997', title:'Pressure reaches the rupiah',
+     text:'Lenders reassessed other firms with short dollar debts. Indonesia let its currency float. Companies buying dollars to cover repayments added to pressure on the rupiah.',
+     link:'/crashes/asia-1997/', source:'https://www.elibrary.imf.org/display/book/9781557757838/ch01.xml', credit:'IMF · Indonesia'},
+    {place:'Seoul', coords:[127,37.56], date:'4 December 1997', title:'The next loan falls due',
+     text:'Korean banks relied on foreign lenders renewing loans as they matured. When lenders withdrew, the banks needed dollars immediately. The IMF approved a financing programme on 4 December.',
+     link:'/crashes/asia-1997/', source:'https://www.elibrary.imf.org/display/book/9781557757838/ch01.xml', credit:'IMF · South Korea'},
+  ]},
+  { name:'North Atlantic · 2008', stops:[
+    {place:'New York',coords:[-74,40.71],date:'15 September 2008',title:'Lehman files for bankruptcy',
+     text:'Investors worried about who held Lehman debt. A money market fund suffered losses and investors pulled cash from similar funds. That made it harder for companies to borrow short term.',
+     link:'/crashes/gfc-2008/',source:'https://www.federalreservehistory.org/essays/fed-credit-programs',credit:'Federal Reserve History'},
+    {place:'Dublin',coords:[-6.26,53.35],date:'30 September 2008',title:'Ireland guarantees bank debts',
+     text:'Irish banks had borrowed abroad to fund a domestic property boom. As international credit tightened, Ireland guaranteed deposits and a range of debts at six institutions. That put public finances at risk.',
+     link:'/episodes/iceland-ireland-2008/',source:'https://www.centralbank.ie/docs/default-source/publications/economic-letters/economic-letter---vol-2013-no-4.pdf',credit:'Central Bank of Ireland'},
+    {place:'Reykjavík',coords:[-21.94,64.15],date:'October 2008',title:'Iceland splits its banks',
+     text:'Icelandic banks also lost access to overseas funding. Many debts were in currencies the central bank could not issue. New banks took domestic deposits and selected assets while many foreign claims stayed with the old banks.',
+     link:'/episodes/iceland-ireland-2008/',source:'https://www.elibrary.imf.org/view/journals/002/2008/362/article-A001-en.xml',credit:'IMF · Iceland'},
+  ]},
+];
+---
+<ExplorePage title="Financial Contagion in 1997 and 2008" heading="How a crisis crosses borders"
+  description="Follow the Asian financial crisis and the 2008 funding run on an interactive globe. Trace currency pressure, expiring loans and national bank rescues."
+  intro="Follow two episodes of financial contagion. The dotted line follows events in time. Shared lenders and funding pressures connect the stops.">
+  <div class="choices" hidden>{tours.map(t=><button>{t.name}</button>)}</div>
+  <div class="journey">
+    <div id="viewer" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <div class="controls"><button id="prev">← Back</button><button id="play" class="primary">Play tour</button><button id="next">Next →</button></div>
+      <p class="note">Drag to rotate · Select a pin to revisit a stop</p>
+    </div>
+    <div class="routes" aria-live="polite">
+      {tours.map(t=><section class="route">
+        <h2>{t.name}</h2>
+        {t.stops.map((s,i)=><div class="stop" data-place={s.place} data-coords={JSON.stringify(s.coords)}>
+          <button><b>0{i+1} · {s.place}</b> <span>{s.date}</span></button>
+          <div class="report">
+            <h3>{s.title}</h3><p>{s.text}</p>
+            <a href={url(s.link)}>Read the story →</a> · <a href={s.source}>{s.credit}</a>
+          </div>
+        </div>)}
+      </section>)}
+    </div>
+  </div>
+  <p class="note">These are selected turning points. A later stop can share the same underlying shock as an earlier one without the first country directly causing the second country’s crisis.</p>
+</ExplorePage>
+<script>
+  import {mountAtlas} from '../lib/atlas';
+  const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('.choices button'));
+  const routes=Array.from(document.querySelectorAll<HTMLElement>('.route'));
+  const stops=Array.from(document.querySelectorAll<HTMLElement>('.stop'));
+  const viewer=document.querySelector<HTMLElement>('#viewer')!;
+  const prev=document.querySelector<HTMLButtonElement>('#prev')!;
+  const next=document.querySelector<HTMLButtonElement>('#next')!;
+  const play=document.querySelector<HTMLButtonElement>('#play')!;
+  const canvas=viewer.querySelector('canvas')!;
+  if(canvas.getContext('2d')){
+    let tour=0, at=0, timer:number|undefined;
+    viewer.hidden=buttons[0].parentElement!.hidden=false;
+    const route = stops.map(el=>({place:el.dataset.place!,coords:JSON.parse(el.dataset.coords!)}));
+    const globe=mountAtlas(canvas,{route,select:i=>go(i),interrupt:pause,preview:i=>{
+      stops.forEach((el,k)=>el.classList.toggle('hover',i===k));
+    }});
+    const indices=()=>stops.map((_,i)=>i).filter(i=>routes[tour].contains(stops[i]));
+    function pause(){
+      clearInterval(timer);timer=undefined;
+      play.textContent='Play tour';
+    }
+    function go(i:number,auto=false){
+      const group=indices();
+      if(!auto||i===group.at(-1)) pause();
+      at=i;
+      prev.disabled=at===group[0];
+      next.disabled=at===group.at(-1);
+      routes.forEach((el,k)=>el.hidden=k!==tour);
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===tour)));
+      stops.forEach((el,k)=>{
+        el.querySelector<HTMLElement>('.report')!.hidden=k!==i;
+        el.querySelector('button')!.setAttribute('aria-expanded',String(k===i));
+      });
+      globe.filter(group.filter(k=>k<=at));
+      globe.focus(i);
+    }
+    buttons.forEach((b,k)=>b.onclick=()=>{tour=k;go(indices()[0])});
+    stops.forEach((el,i)=>el.querySelector('button')!.onclick=()=>go(i));
+    prev.onclick=()=>go(at-1);
+    next.onclick=()=>go(at+1);
+    play.onclick=()=>{
+      if(timer!==undefined){pause();return}
+      if(next.disabled)go(indices()[0]);
+      play.textContent='Pause';
+      timer=window.setInterval(()=>go(at+1,true),7000);
+    };
+    new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting) pause();
+    }).observe(viewer);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+    go(0);
+  }
+</script>
+<style>
+  .journey:has(#viewer:not([hidden])) { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:2rem; }
+  #viewer { text-align:center; }
+  canvas { display:block; width:100%; height:clamp(280px,43vw,520px); touch-action:pan-y pinch-zoom; cursor:grab; }
+  .controls { display:flex; justify-content:center; gap:.4rem; }
+  .controls button { padding:.5rem .65rem; font-size:1rem; }
+  .stop button { width:100%; display:flex; justify-content:space-between; flex-wrap:wrap; border:0; border-top:1px solid var(--brass); border-radius:0; gap:.3rem; }
+  .stop button[aria-expanded=true],.stop.hover button { background:var(--oxblood); color:white; }
+  .report { padding:1.1rem; background:#fffaf0; line-height:1.45; }
+  .report a { font-size:.95rem; }
+  @media(max-width:800px){ .journey:has(#viewer:not([hidden])) { grid-template-columns:minmax(0,1fr); gap:.4rem; } }
+</style>

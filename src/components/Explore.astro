@@ -1,0 +1,28 @@
+---
+import { url } from '../lib/url';
+const tools = [
+  ['compare', 'Compare crises'],
+  ['contagion', 'Follow contagion'],
+  ['pattern', 'Anatomy of a bubble'],
+  ['simulator', 'Build a bubble'],
+];
+---
+<nav class="explore" aria-label="Explore financial crises">
+  {tools.map(([path,title],i) => {
+    const href = url('/'+path+'/');
+    return <a href={href} aria-current={Astro.url.pathname.replace(/\/$/,'')===href.slice(0,-1)?'page':undefined}>
+      <span aria-hidden="true">0{i+1}</span> {title}
+    </a>;
+  })}
+</nav>
+<style>
+  .explore { display:flex; justify-content:center; flex-wrap:wrap; border-bottom:1px solid var(--ink-faint); background:#fffaf06b; }
+  a { display:flex; gap:.5rem; align-items:center; padding:.6rem clamp(.6rem,2vw,2rem); text-decoration:none; font-size:1rem; min-height:44px; color:var(--ink); }
+  span { color:var(--oxblood); font-size:.78rem; letter-spacing:.08em; }
+  a[aria-current],a:hover { background:var(--parchment); box-shadow:inset 0 -2px var(--oxblood); }
+  @media(max-width:740px) {
+    .explore { display:grid; grid-template-columns:1fr 1fr; }
+    a { padding:.45rem; font-size:clamp(.84rem,3.5vw,1rem); gap:.35rem; justify-content:center; }
+    span { display:none; }
+  }
+</style>

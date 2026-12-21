@@ -1,0 +1,112 @@
+---
+import { mechanisms } from "../data/mechanisms";
+import { getCollection } from 'astro:content';
+import ExplorePage from '../layouts/ExplorePage.astro';
+import Decline from '../components/Decline.astro';
+import { TIMELINE } from '../data/timeline';
+import { url } from '../lib/url';
+import type { Point } from '../lib/chart';
+const stories = [...await getCollection('crashes'), ...await getCollection('episodes')];
+const series = import.meta.glob<Point[]>('../data/*/series.json',{eager:true,import:'default'});
+const pairs=[
+  ['1929-wall-street','gfc-2008','1929 & 2008'],
+  ['tulip-mania','crypto-2022','Tulips & crypto'],
+  ['dot-com-2000','crypto-2022','Dot-com & crypto'],
+  ['mexico-1994','asia-1997','Peso & baht'],
+  ['panic-1907','overend-gurney-1866','Two bank runs'],
+];
+---
+<ExplorePage title="Compare Financial Crises Side by Side" heading="Compare two crises"
+  description="Compare any two of 22 crises by borrowing, price declines and human costs, from Dutch tulip contracts to the 2008 financial crisis and crypto."
+  intro="Choose two stories. Follow the money, measure the fall and see who bore the losses.">
+  <div class="choices" hidden>
+    {pairs.map(([a,b,label])=><button data-pair={a+','+b}>{label}</button>)}
+  </div>
+  <div class="pickers" hidden>
+    {['First crisis','Second crisis'].map((label,i)=><label>{label}
+      <select>{TIMELINE.map(t=><option selected={pairs[0][i]===t.slug} value={t.slug}>{t.years} · {t.title}</option>)}</select>
+    </label>)}
+  </div>
+  <p class="note key">Charts show the percentage fall from each market’s previous high. A deeper line means a larger fall. Each chart has its own dates.</p>
+  <div class="spread" aria-live="polite">
+    {TIMELINE.map(t=>{
+      const entry=stories.find(e=>e.id===t.slug)!;
+      const data=entry.data;
+      const side=pairs[0].indexOf(entry.id);
+      const points=series['../data/'+data.dataDir+'/series.json'];
+      const toll=data.humanCost.tolls[0];
+      return <article class="paper" data-slug={entry.id} data-side={side} hidden={side<0}>
+        <header>
+          <div class="eyebrow">{t.place} · {t.years}</div>
+          <h2>{t.title}</h2>
+          <p>{data.tagline}</p>
+        </header>
+        <section><h3>{points?'Peak to trough':'What happened'}</h3>
+          {points?<Decline series={points} code={data.dataDir!} />:
+          <><p>{t.blurb}</p><small>No price series available for this episode.</small></>}
+        </section>
+        <section><h3>How losses spread</h3><p>{mechanisms[entry.id]}</p></section>
+        <section><h3>What it cost</h3><strong>{toll.value}</strong>
+          <p>{toll.label}</p>
+          <details><summary>Source</summary>{toll.source}</details>
+        </section>
+        <a href={url('/'+entry.collection+'/'+entry.id+'/')}>Read the full story →</a>
+      </article>;
+    })}
+  </div>
+  <p class="note">The dot marks the largest fall in the displayed sample. Monthly and weekly figures can miss daily extremes. The two human measures describe different populations and periods.</p>
+  <noscript><p>Enable JavaScript to change the pair.</p></noscript>
+</ExplorePage>
+<script>
+  const panels=Array.from(document.querySelectorAll<HTMLElement>('[data-slug]'));
+  const selects=Array.from(document.querySelectorAll('select'));
+  const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pair]'));
+  const [a,b]=selects.map(s=>s.value);
+  const valid=(s:string|null):s is string=>!!s&&panels.some(p=>p.dataset.slug===s);
+  function show(first:string|null,second:string|null,save=true){
+    const left=valid(first)?first:a;
+    const right=valid(second)&&second!==left?second:left===b?a:b;
+    const pair=[left,right];
+    panels.forEach(p=>{
+      const side=pair.indexOf(p.dataset.slug!);
+      p.hidden=side===-1;
+      p.dataset.side=String(side);
+    });
+    selects.forEach((s,i)=>{
+      s.value=pair[i];
+      for(const option of s.options) option.disabled=option.value===pair[1-i];
+    });
+    buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pair===pair.join(','))));
+    if(save) history.replaceState(null,'','?'+new URLSearchParams({left,right}));
+  }
+  const query=new URLSearchParams(location.search);
+  show(query.get('left'),query.get('right'),false);
+  for(const b of buttons) b.onclick=()=>{
+    const [left,right]=b.dataset.pair!.split(',');
+    show(left,right);
+  };
+  selects.forEach(s=>s.onchange=()=>show(selects[0].value,selects[1].value));
+  document.querySelectorAll<HTMLElement>('.choices,.pickers').forEach(el=>el.hidden=false);
+</script>
+<style>
+  .spread,.pickers:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(.55rem,2vw,1.6rem); }
+  .pickers { margin-bottom:1rem; }
+  .key { text-align:center; }
+  label { font-size:.95rem; }
+  select { width:100%; display:block; margin-top:.3rem; }
+  article:not([hidden]) { display:grid; grid-template-rows:subgrid; grid-row:1/span 5; line-height:1.45; overflow-wrap:anywhere; }
+  [data-side="0"] { --series:var(--oxblood); grid-column:1; }
+  [data-side="1"] { --series:var(--forest); grid-column:2; }
+  article.paper { border-color:var(--series); }
+  article :is(h2,strong,.eyebrow,a) { color:var(--series); }
+  article p { margin:.35rem 0; }
+  section,article>a { border-top:1px solid var(--ink-faint); margin-top:1.15rem; padding-top:1.15rem; }
+  strong { font: bold 1.65rem var(--font-display); }
+  details { font-size:.88rem; }
+  @media(max-width:700px){
+    .spread { grid-template-columns:minmax(0,1fr); row-gap:1.3rem; }
+    article:not([hidden]) { grid-area:auto; grid-template-rows:none; }
+    [data-side="1"] { order:2; }
+    .pickers:not([hidden]) { grid-template-columns:1fr; gap:.55rem; }
+  }
+</style>

@@ -11,9 +11,11 @@ type Options = {
   preview: (i: number | null) => void;
   interrupt: () => void;
   openAtlas?: () => void;
+  route?: { place: string; coords: [number, number] }[];
 };
 
 export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
+  const locations = options.route ?? TIMELINE;
   const ctx = canvas.getContext('2d')!;
   const projection = geoOrthographic().precision(0.9);
   const path = geoPath(projection, ctx);
@@ -27,7 +29,7 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
   let pins: Pin[] = [],
     selected = -1,
     hover: number | null = null;
-  let visible = TIMELINE.map((_, i) => i);
+  let visible = locations.map((_, i) => i);
   let rotating = !!options.openAtlas && !motion.matches,
     onscreen = false;
   let raf = 0,
@@ -88,6 +90,15 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
     ctx.strokeStyle = 'rgba(78,55,20,.32)';
     ctx.lineWidth = 0.65;
     ctx.stroke();
+    if (options.route && visible.length > 1) {
+      ctx.beginPath();
+      path({ type: 'LineString', coordinates: visible.map(i => locations[i].coords) });
+      ctx.strokeStyle = '#8a2e2e';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.restore();
     ctx.strokeStyle = '#997038';
     ctx.lineWidth = 1;
@@ -106,7 +117,7 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
     pins = [];
     const spacing = w < 480 ? 23 : 26;
     for (const index of visible) {
-      const { coords } = TIMELINE[index];
+      const { coords } = locations[index];
       if (geoDistance([lon, lat], coords) > Math.PI / 2 - 0.015) continue;
       const [ox, oy] = projection(coords)!;
       for (let i = 0; i < 140; i++) {
@@ -152,7 +163,7 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
     );
     const cities = new Set<string>();
     for (const p of ordered) {
-      const { place } = TIMELINE[p.index];
+      const { place } = locations[p.index];
       if (cities.has(place)) continue;
       const width = ctx.measureText(place).width + 9;
       for (const dx of [1, -1]) {
@@ -202,7 +213,7 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
     selected = i;
     hover = null;
     options.preview(null);
-    const [a, b] = TIMELINE[i].coords;
+    const [a, b] = locations[i].coords;
     if (!animate || motion.matches || !onscreen) {
       lon = a;
       lat = b;
