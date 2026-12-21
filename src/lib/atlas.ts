@@ -10,7 +10,7 @@ type Options = {
   select: (i: number) => void;
   preview: (i: number | null) => void;
   interrupt: () => void;
-  embedded?: boolean;
+  openAtlas?: () => void;
 };
 
 export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
@@ -23,18 +23,26 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
     w = 0,
     h = 0,
     r = 0;
+  const labels: { index: number; x: number; y: number; width: number }[] = [];
   let pins: Pin[] = [],
     selected = -1,
     hover: number | null = null;
   let visible = TIMELINE.map((_, i) => i);
-  let rotating = !!options.embedded && !motion.matches,
+  let rotating = !!options.openAtlas && !motion.matches,
     onscreen = false;
   let raf = 0,
     last = 0,
     idle = 0;
   let fly: { from: number; to: number; start: number; end: number; time: number } | null = null;
-  let drag: { id: number; x: number; y: number; lon: number; lat: number; moved: boolean } | null =
-    null;
+  let drag: {
+    target: ReturnType<typeof hit>;
+    id: number;
+    x: number;
+    y: number;
+    lon: number;
+    lat: number;
+    moved: boolean;
+  } | null = null;
 
   function circle(x: number, y: number, radius: number) {
     ctx.beginPath();
@@ -133,12 +141,15 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
       ctx.lineWidth = 1.7;
       ctx.stroke();
     }
-    const labels: { x: number; y: number; width: number }[] = [];
+    labels.length = 0;
     ctx.font = 'bold ' + (w < 460 ? 11 : 13) + 'px Georgia, serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     const key = hover ?? selected;
-    const ordered = [...pins].sort((a, b) => Number(b.index === key) - Number(a.index === key));
+    // Hover must not move a label away from the pointer.
+    const ordered = [...pins].sort(
+      (a, b) => Number(b.index === selected) - Number(a.index === selected),
+    );
     const cities = new Set<string>();
     for (const p of ordered) {
       const { place } = TIMELINE[p.index];
@@ -160,7 +171,7 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
         ctx.fillRect(tx - width / 2, ty - 9, width, 18);
         ctx.fillStyle = p.index === key ? '#fff7e5' : '#422e1b';
         ctx.fillText(place, tx, ty + 0.5);
-        labels.push({ x: tx, y: ty, width });
+        labels.push({ index: p.index, x: tx, y: ty, width });
         cities.add(place);
         break;
       }
@@ -227,7 +238,13 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
   ).observe(canvas);
   document.addEventListener('visibilitychange', resume);
   function hit(e: PointerEvent) {
-    return pins.find((p) => Math.hypot(p.x - e.offsetX, p.y - e.offsetY) < 12)?.index ?? null;
+    const { offsetX: x, offsetY: y } = e;
+    const label = labels.find((l) => Math.abs(l.x - x) <= l.width / 2 && Math.abs(l.y - y) <= 9);
+    if (label) return label.index;
+    const pin = pins.find((p) => Math.hypot(p.x - x, p.y - y) < 12);
+    if (pin) return pin.index;
+    if (options.openAtlas && Math.hypot(x - w / 2, y - h / 2) <= r + 12) return 'atlas';
+    return null;
   }
   function preview(index: number | null) {
     if (hover === index) return;
@@ -238,15 +255,19 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
     resume();
   }
   canvas.onpointerdown = (e) => {
-    if (!e.isPrimary) return;
+    if (!e.isPrimary || e.button !== 0) return;
     options.interrupt();
     fly = null;
     canvas.setPointerCapture(e.pointerId);
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lon, lat, moved: false };
+    drag = { target: hit(e), id: e.pointerId, x: e.clientX, y: e.clientY, lon, lat, moved: false };
   };
   canvas.onpointermove = (e) => {
     if (!drag) {
-      if (!fly && e.pointerType === 'mouse') preview(hit(e));
+      if (!fly && e.pointerType === 'mouse') {
+        const target = hit(e);
+        preview(target === 'atlas' ? null : target);
+        canvas.style.cursor = target === null ? 'grab' : 'pointer';
+      }
       return;
     }
     if (e.pointerId !== drag.id) return;
@@ -261,10 +282,12 @@ export function mountAtlas(canvas: HTMLCanvasElement, options: Options) {
   };
   canvas.onpointerup = (e) => {
     if (!drag || drag.id !== e.pointerId) return;
-    const i = drag.moved ? null : hit(e);
+    const moved = drag.moved || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) >= 5;
+    const i = moved ? null : drag.target;
     drag = null;
     idle = performance.now() + 2400;
-    if (i !== null) options.select(i);
+    if (i === 'atlas') options.openAtlas?.();
+    else if (i !== null) options.select(i);
     resume();
   };
   canvas.onpointercancel = () => {

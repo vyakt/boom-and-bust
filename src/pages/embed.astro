@@ -27,7 +27,7 @@ import { url } from '../lib/url';
       </a>
     </div>
     <div class="hint">
-      <span id="preview">Drag to rotate · Select a pin or choose a crisis ▾</span>
+      <span id="preview">Drag to rotate · Tap globe for atlas · Pick a crisis ▾</span>
       <select aria-label="Choose a financial crisis">
         <option value="">Choose a financial crisis</option>
         {TIMELINE.map(t => <option value={url('/' + (t.tier === 1 ? 'crashes' : 'episodes') + '/' + t.slug + '/')}>{t.years} · {t.title}</option>)}
@@ -46,7 +46,8 @@ import { url } from '../lib/url';
         if(href && window.top)window.top.location.href=href;
       }
       const atlas=mountAtlas(canvas,{
-        embedded:true, interrupt(){},
+        openAtlas(){document.querySelector<HTMLAnchorElement>('.controls a')!.click()},
+        interrupt(){},
         select(i){openStory(menu.options[i+1].value)},
         preview(i){
           preview.textContent=i===null?hint:TIMELINE[i].years+' · '+TIMELINE[i].title+' · '+TIMELINE[i].place;
