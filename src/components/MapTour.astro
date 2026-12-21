@@ -47,6 +47,12 @@ const firstYear = TIMELINE[0].years;
   </aside>
 
   <div class="map-pane">
+    <div class="atlas-switch" hidden>
+      <button type="button" aria-pressed="true">Globe</button>
+      <button type="button" aria-pressed="false">Flat map</button>
+    </div>
+    <canvas hidden aria-hidden="true"></canvas>
+    <div class="flat-map">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="World map of 22 financial crises, 1636 to 2022">
       <path class="land" d={landPath} />
       {points.map((p, i) => (
@@ -62,6 +68,8 @@ const firstYear = TIMELINE[0].years;
         </g>
       ))}
     </svg>
+    </div>
+    <a class="atlas-story" hidden></a>
     <div class="tour-controls">
       <button id="tour-play" type="button" aria-label="Play the tour">▶</button>
       <input
@@ -111,6 +119,8 @@ const firstYear = TIMELINE[0].years;
 </section>
 
 <script>
+  import { mountAtlas } from '../lib/atlas';
+  import { TIMELINE } from '../data/timeline';
   const tour = document.querySelector('.map-tour');
   const slider = document.getElementById('tour-slider') as HTMLInputElement | null;
   const playBtn = document.getElementById('tour-play') as HTMLButtonElement | null;
@@ -122,6 +132,17 @@ const firstYear = TIMELINE[0].years;
     const countryBtns = Array.from(tour.querySelectorAll<HTMLButtonElement>('.country-btn'));
     let visible = items.map((_, i) => i);
     let timer: ReturnType<typeof setInterval> | null = null;
+
+    const list = tour.querySelector<HTMLElement>('.tour-items')!;
+    const canvas = tour.querySelector('canvas')!;
+    const flat = tour.querySelector<HTMLElement>('.flat-map')!;
+    const modes = tour.querySelector<HTMLElement>('.atlas-switch')!;
+    const story = tour.querySelector<HTMLAnchorElement>('.atlas-story')!;
+    const caption = (i: number) => {
+      const t = TIMELINE[i];
+      story.textContent = t.years + ' · ' + t.title + ' · ' + t.place + ' →';
+      story.href = items[i].querySelector<HTMLAnchorElement>('a.entry-cta')!.href;
+    };
 
     const setSel = (g: number) => {
       const pos = visible.indexOf(g);
@@ -135,11 +156,17 @@ const firstYear = TIMELINE[0].years;
       items.forEach((it, k) => {
         const detail = it.querySelector<HTMLElement>('.tour-detail');
         it.classList.toggle('is-active', k === g);
+        it.querySelector('.tour-row')?.setAttribute('aria-expanded', String(k === g));
         if (detail) detail.hidden = k !== g;
       });
-      items[g]?.scrollIntoView({ block: 'nearest' });
+      const row = items[g].getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (row.top < box.top) list.scrollTop += row.top - box.top;
+      else if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom;
+      slider.setAttribute('aria-valuetext', TIMELINE[g].years + ' ' + TIMELINE[g].title);
       slider.value = String(pos);
-      yearEl.textContent = items[g]?.querySelector('.row-years')?.textContent ?? '';
+      yearEl.textContent = TIMELINE[g].years;
+      atlas.focus(g);
     };
 
     const stop = () => {
@@ -157,6 +184,9 @@ const firstYear = TIMELINE[0].years;
       items.forEach((it) => { it.hidden = !!country && it.dataset.country !== country; });
       markers.forEach((m) => m.classList.toggle('is-filtered', !!country && m.dataset.country !== country));
       countryBtns.forEach((b) => b.classList.toggle('is-active', (b.dataset.country ?? '') === country));
+      countryBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.country === country)));
+      atlas.filter(visible);
+      slider.disabled = playBtn.disabled = visible.length < 2;
       slider.max = String(Math.max(0, visible.length - 1));
       setSel(visible[0]);
     };
@@ -189,6 +219,20 @@ const firstYear = TIMELINE[0].years;
     });
 
     tour.classList.add('tour-enhanced');
-    setSel(0);
+    const atlas = mountAtlas(canvas, {
+      interrupt: stop,
+      select: setSel,
+      preview: i => caption(i ?? visible[Number(slider.value)]),
+    });
+    modes.hidden = story.hidden = canvas.hidden = false;
+    flat.hidden = true;
+    const buttons = modes.querySelectorAll('button');
+    buttons.forEach((button, i) => button.onclick = () => {
+      canvas.hidden = i === 1;
+      flat.hidden = i === 0;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    applyFilter('');
   }
 </script>

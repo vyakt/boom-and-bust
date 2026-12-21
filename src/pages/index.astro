@@ -4,21 +4,22 @@ import PhaseStrip from '../components/PhaseStrip.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 ---
-<Base title="Boom & Bust — A Visual History of Financial Crashes" description="Explore 22 financial crises on an interactive map, from Dutch tulip contracts to the crypto crash. Follow the money and see who bore the losses.">
+<Base title="Boom & Bust — A Visual History of Financial Crashes" description="Explore 22 financial crises on a globe and timeline, from Dutch tulip contracts to the crypto crash. Follow the money and see who bore the losses.">
   <section class="hub-hero parchment">
     <p class="eyebrow">1636 – 2022 · After Kindleberger</p>
     <h1>Boom &amp; Bust</h1>
-    <p class="lede">
-      For four hundred years, markets have repeated the same story: something new
-      changes the world, credit makes everyone brave, prices detach from reality —
-      and then someone asks for their money back. This site retells the great
-      financial crashes, one by one, as variations on that single pattern.
-    </p>
+    <p class="lede">The Atlas of Financial Crises</p>
+  </section>
+
+  <MapTour />
+  <section class="prose atlas-pattern">
+    <h2>What connects these crises?</h2>
+    <p>For four hundred years, markets have repeated the same story. Something new
+      changes the world, credit makes everyone brave, prices detach from reality
+      and then someone asks for their money back.</p>
     <div class="hub-strip">
       <PhaseStrip />
       <a class="pattern-link" href={url("/pattern/")}>How every bubble works →</a>
     </div>
   </section>
-
-  <MapTour />
 </Base>

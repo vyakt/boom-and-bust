@@ -159,8 +159,8 @@ a:hover { color: var(--ink); }
 .next-crash { font-family: var(--font-display); font-size: 1.15rem; }
 
 /* ============ Hub ============ */
-.hub-hero { padding: 3rem 1.25rem 2.5rem; text-align: center; }
-.hub-hero .lede { max-width: 58ch; margin: 0 auto 1.4rem; font-size: 1.1rem; }
+.hub-hero { padding: 1.5rem 1.25rem 1rem; text-align: center; }
+.hub-hero .lede { max-width: 58ch; margin: 0 auto; font-size: 1.1rem; }
 .hub-strip { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
 .pattern-link { font-size: 0.95rem; }
 
@@ -460,3 +460,17 @@ a:hover { color: var(--ink); }
   .site-header { flex-direction: column; gap: .4rem; }
   .site-header nav { flex-wrap: wrap; gap: .35rem 1rem; }
 }
+
+.atlas-pattern { padding-bottom: 3rem; }
+.map-pane { min-width: 0; }
+.map-pane canvas { width: 100%; height: clamp(290px, 40vw, 460px); cursor: grab; touch-action: pan-y pinch-zoom; }
+.map-pane canvas:not([hidden]) { display: block; }
+.atlas-switch:not([hidden]) { display: flex; justify-content: center; }
+.atlas-switch button {
+  background: transparent; border: 1px solid var(--oxblood); color: var(--oxblood);
+  font: 1rem var(--font-text); padding: .35rem 1rem; cursor: pointer;
+}
+.atlas-switch [aria-pressed=true] { background: var(--oxblood); color: white; }
+.atlas-story:not([hidden]) { display: block; text-align: center; font-weight: bold; min-height: 2em; }
+#tour-play:disabled { opacity: .5; cursor: default; }
+#tour-slider { min-width: 0; }

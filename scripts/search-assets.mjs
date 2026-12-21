@@ -19,6 +19,12 @@ for (const file of readdirSync('dist', { recursive: true }).sort()) {
   const tags = Object.fromEntries(head.filter(n => n.tagName === 'meta')
     .map(n => [attr(n, 'property') ?? attr(n, 'name'), attr(n, 'content')]));
   const canonical = attr(head.find(n => attr(n, 'rel') === 'canonical'), 'href');
+  // The small homepage iframe is an alternate view of the atlas.
+  if (file.replaceAll('\\', '/') === 'embed/index.html') {
+    assert.equal(tags.robots, 'noindex');
+    assert.equal(canonical, root.href);
+    continue;
+  }
   const expected = new URL(file.replaceAll('\\', '/').slice(0, -'index.html'.length), root).href;
   assert.equal(canonical, expected, file);
   locations.push(canonical);
