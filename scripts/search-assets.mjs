@@ -7,6 +7,21 @@ import { socialCard } from './social-card.mjs';
 import config from '../astro.config.mjs';
 
 const root = new URL(config.base + '/', config.site);
+// Discover the shared atlas chunks at build time so the browser can fetch
+// them alongside the entry module instead of waiting for its imports.
+const chunks = readdirSync('dist/_astro');
+for (const page of ['index.html', 'embed/index.html', 'contagion/index.html']) {
+  const path = join('dist', page);
+  const html = readFileSync(path, 'utf8');
+  const entries = chunks.filter(name => name.endsWith('.js') && html.includes('/_astro/' + name));
+  const modules = entries.map(name => readFileSync(join('dist/_astro', name), 'utf8'));
+  const hints = chunks
+    .filter(name => /^(atlas|analytics)\.[\w-]+\.js$/.test(name))
+    .filter(name => modules.some(code => code.includes('./' + name)) && !html.includes('/_astro/' + name))
+    .map(name => `<link rel="modulepreload" href="${root.pathname}_astro/${name}">`)
+    .join('');
+  if (hints) writeFileSync(path, html.replace('</head>', hints + '</head>'));
+}
 const locations = [];
 const storyImages = new Set();
 const unique = { title: new Set(), description: new Set(), image: new Set() };
