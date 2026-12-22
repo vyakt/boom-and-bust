@@ -42,3 +42,6 @@
   weekly candles open Monday 00:00 UTC and close the following Sunday; the
   value recorded for each date is that week's closing price, not an
   intraday high or an average.
+- Cross-check against [daily spot archives](https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1d/).
+  Each Monday label identifies the week ending the following Sunday UTC.
+  All 274 Sunday closes match.

@@ -20,7 +20,7 @@
   was used to convert the FRED CSV (pre-trimmed to 1921–1935 with a date
   filter) into `series.json`; the checked-in script is unchanged and still
   targets Stooq's column layout for future re-fetches.
-- Notes: monthly values from the NBER series; famous intraday levels (peak
+- Notes: monthly values from the NBER series; daily closing levels (peak
   381.17 on 1929-09-03, trough 41.22 on 1932-07-08) are cited in text from the
   daily record and differ from this monthly curve, whose 1929 peak is 362.35
   (September 1929) and whose 1932 low is 46.85 (June 1932).

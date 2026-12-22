@@ -9,3 +9,6 @@
   than equities; the S&P 500’s −57% (Oct 2007 – Mar 2009) is cited in
   text from the daily record. Case-Shiller publishes with a two-month lag;
   dates are index months.
+- A later [FRED table](https://fred.stlouisfed.org/data/CSUSHPINSA) differs
+  in 107 of 180 months by at most 0.002 index points. We retain the original
+  vintage. The peak and trough months and rounded decline are unchanged.

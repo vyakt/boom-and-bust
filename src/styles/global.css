@@ -117,7 +117,7 @@ a:hover { color: var(--ink); }
 .phase-strip .phase.phase-boom,
 .phase-strip .phase.phase-euphoria,
 .phase-strip .phase.phase-distress { color: var(--ink); }
-.phase-displacement { background: var(--ph-displacement); }
+.phase-displacement { background: #36628e; }
 .phase-boom { background: var(--ph-boom); }
 .phase-euphoria { background: var(--ph-euphoria); flex-grow: 1.2; }
 .phase-distress { background: var(--ph-distress); }
@@ -211,7 +211,7 @@ a:hover { color: var(--ink); }
 }
 .country-btn:hover { border-color: rgba(120, 90, 40, 0.45); }
 .country-btn.is-active { background: var(--oxblood); color: #fff; }
-.country-btn .count { opacity: 0.55; font-size: 0.78rem; }
+.country-btn .count { opacity: 0.86; font-size: 0.78rem; }
 .tour-item { border-left: 3px solid transparent; }
 .tour-row {
   display: block;
@@ -347,7 +347,7 @@ a:hover { color: var(--ink); }
   border-radius: 999px;
   color: #fff;
 }
-.tag-displacement { background: var(--ph-displacement); }
+.tag-displacement { background: #36628e; }
 .tag-boom { background: var(--ph-boom); color: var(--ink); }
 .tag-euphoria { background: var(--ph-euphoria); color: var(--ink); }
 .tag-distress { background: var(--ph-distress); color: var(--ink); }
