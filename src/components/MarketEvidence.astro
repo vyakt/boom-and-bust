@@ -1,0 +1,71 @@
+---
+const us = [
+  { date:'March 2020', title:'The dash for cash', month:'Mar', days:[9,10,11,12,13,16,17,18,19,20,23], rates:[0.54,0.76,0.82,0.88,0.94,0.73,1.02,1.18,1.12,0.92,0.76],
+    from:0,to:7,why:'Investors needed cash. Even the market for US government debt became harder to trade in. The Fed committed to buying securities as needed on 23 March.',
+    source:'https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323b.htm',credit:'Federal Reserve decision',experiment:'Set dealer capacity to $2bn. Raise it to $20bn and watch the next round of selling.',tab:2},
+  { date:'April 2025', title:'Treasury market turmoil',month:'Apr',days:[2,3,4,7,8,9,10,11,14,15,16],rates:[4.20,4.06,4.01,4.15,4.26,4.34,4.40,4.48,4.38,4.35,4.29],
+    from:2,to:7,why:'After the tariff announcement, the gap between buying and selling quotes widened. Closing leveraged positions may have added pressure. Market depth recovered by late summer.',
+    source:'https://libertystreeteconomics.newyorkfed.org/2025/11/how-has-treasury-market-liquidity-fared-in-2025/',credit:'New York Fed analysis',experiment:'Change leverage from 10× to 25×. Check how much equity survives the same price move.',tab:0},
+];
+---
+<div class="records">
+  {us.map(({date,title,month,days,rates,from,to,why,source,credit,experiment,tab},idx)=>{
+    const lo=Math.min(...rates),hi=Math.max(...rates);
+    const positions=rates.map((v,i)=>[17+i*25,91-77*(v-lo)/(hi-lo)]);
+    return <section class:list={{april:idx===1}}>
+      <div class="eyebrow">{date}</div>
+      <h3>{title}</h3>
+      <strong>+{Math.round(100*(rates[to]-rates[from]))} basis points</strong>
+      <small>US 10-year Treasury yield · {days[from]}–{days[to]} {month}</small>
+      <svg viewBox="0 0 284 124" role="img" aria-label={'Daily yield rises from '+rates[from]+'% to '+rates[to]+'% over the highlighted period'}>
+        <rect x={positions[from][0]} width={positions[to][0]-positions[from][0]} height="100" fill="var(--parchment)"/>
+        <polyline points={positions.map(a=>a.join(',')).join(' ')} stroke="var(--forest)" stroke-width="2" fill="none"/>
+        {positions.map(([x,y],i)=><g>
+          <circle cx={x} cy={y} r={i===from||i===to?4.5:2.6} fill={i===from||i===to?'var(--oxblood)':'var(--forest)'}><title>{days[i]} {month} · {rates[i].toFixed(2)}%</title></circle>
+          <text x={x} y="116" text-anchor="middle">{days[i]}</text>
+        </g>)}
+      </svg>
+      <details><summary>Daily yields · {month}</summary>
+        <dl>{rates.map((v,i)=><div><dt>{days[i]} {month}</dt><dd>{v.toFixed(2)}%</dd></div>)}</dl>
+        <a href="https://fred.stlouisfed.org/series/DGS10">Federal Reserve series DGS10</a>
+      </details>
+      <p>{why} <a href={source}>{credit}</a></p>
+      <button data-case={tab}>{experiment} →</button>
+    </section>
+  })}
+  <section class="uk">
+    <div class="eyebrow">September 2022</div>
+    <h3>The UK gilt crisis</h3>
+    <strong>+140 basis points</strong>
+    <small>UK 30-year gilt yield · Four days from 21 Sep</small>
+    <div class="purchases">
+      <span>Bank of England purchases</span>
+      <div class="band"><b>£12.1bn</b><b>£7.2bn</b></div>
+      <small>Long-dated conventional / index-linked</small>
+    </div>
+    <details><summary>Purchase window</summary>
+      <p>The Bank bought £19.3bn of gilts between 28 September and 14 October. It <a href="https://www.bankofengland.co.uk/news/2023/january/boe-completes-unwind-of-recent-financial-stability-gilt-purchases">completed the unwind</a> in January 2023.</p>
+      <a href="https://www.bankofengland.co.uk/news/2022/november/boe-demand-led-approach-to-unwind-recent-financial-stability-gilt-purchases">Bank of England purchase totals</a>
+    </details>
+    <p>Rising yields left pension hedges facing cash calls. Selling gilts to raise cash risked pushing prices down further. <a href="https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022">Bank of England review</a></p>
+    <button data-case="5">Compare a temporary purchase limit of $30bn with no support. Keep rates unchanged. →</button>
+  </section>
+</div>
+<p class="note">The US graphs use separate vertical scales and show trading days only. Shading marks the measured change. The UK bars show purchases. Each exercise opens a fictional dollar market with its own assumptions.</p>
+<style>
+  .records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:1.5rem}
+  section{display:flex;flex-direction:column;align-items:stretch;border-top:1px solid var(--brass);padding:1.1rem 0;line-height:1.4;font-size:1rem}
+  .april{order:3}
+  h3{font-size:1.3rem}
+  strong{color:var(--oxblood)}
+  small{color:var(--ink-soft);font-size:.93rem}
+  .purchases,svg{width:100%;height:9rem;margin:.8rem 0}
+  .purchases{display:grid;align-content:center;gap:.55rem}
+  .band{display:grid;grid-template-columns:121fr 72fr;background:var(--forest);color:white;text-align:center}
+  b{padding:.5rem 0}
+  b+b{background:var(--oxblood)}
+  text{font:12px var(--font-text);fill:var(--ink)}
+  dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink-faint)}
+  .records button{margin-top:auto;font-size:.95rem;text-align:left}
+  @media(max-width:850px){.records{grid-template-columns:1fr}.band{max-width:24rem}}
+</style>

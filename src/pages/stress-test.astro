@@ -1,0 +1,248 @@
+---
+import ExplorePage from '../layouts/ExplorePage.astro';
+import MarketEvidence from '../components/MarketEvidence.astro';
+import AuthorByline from '../components/AuthorByline.astro';
+import {url} from '../lib/url';
+import {initial,settings,desks,experiments,stress,figures,show,shocks,lines,bn,comparison} from '../lib/stress';
+const start=stress(initial);
+const plot=lines(start,start);
+const cards=figures(initial,false);
+const rounds=['Start','Shock','1','2','3','4','5','6'];
+---
+<ExplorePage heading="The bond market laboratory" title="Bond Market Stress Simulator"
+  description="Trigger a cash shortage in a fictional bond market. Test leverage, repo haircuts, refinancing and stablecoin withdrawals, then act as the central bank."
+  intro="A fund owns $100 billion in government bonds. Its loan expires today. Who will buy the bonds if the fund has to sell?">
+  <div class="studio">
+    <div class="caption"><span class="eyebrow">Hypothetical market · Six rounds</span><button id="reset">Reset all</button></div>
+    <div class="shocks" aria-label="Starting conditions">{shocks.map((s,i)=><button data-shock={i}>{s.name}</button>)}</div>
+    <div class="workspace" id="experiment">
+      <section class="settings">
+        <div class="switches">{desks.map(([title],i)=><button data-tab={i} aria-pressed={i===0}><span>0{i+1}</span>{title}</button>)}</div>
+        {desks.map(([, ...keys],i)=><div class="pane" hidden={i!==0}>
+          <h2>{experiments[i][0]}</h2>
+          <p>{experiments[i][1]}</p>
+          {keys.map(k=>{
+            const [title,min,max,step,,hint]=settings[k];
+            return <label><span>{title}<strong>{show(k,initial[k])}</strong></span>
+              <input type="range" name={k} min={min} max={max} step={step} value={initial[k]} aria-label={title}/>
+              <small>{hint}</small></label>;
+          })}
+        </div>)}
+      </section>
+      <div class="display">
+        <div class="quote" aria-live="polite" aria-atomic="true">
+          <div><span id="measure">{cards[0][0]}</span><strong id="headline">{cards[0][1]}</strong></div>
+          <div id="definition">{cards[0][2]}</div>
+        </div>
+        <div class="pair">
+          {comparison(initial,start,0,false).map(r=><div>
+            <span>{r.label}</span><strong>{r.text}</strong>
+            <div class="track"><i style={{width:r.width+'%'}} /></div>
+          </div>)}
+        </div>
+        <figure>
+          <figcaption>Government bond price <small>Start = 100</small></figcaption>
+          <div class="key"><span>Without intervention</span><span id="bank-key" hidden>With intervention</span></div>
+          <svg viewBox="0 0 582 239" role="img" aria-label="Government bond price over six rounds, with values in the ledger below">
+            {plot.ticks.map((tick,i)=><g>
+              <text class="tick" text-anchor="end" x="40" y={24+i*90}>{tick}</text>
+              <line x1="48" x2="559" y1={18+i*90} y2={18+i*90} stroke="#baa987" stroke-dasharray="4 3"/>
+            </g>)}
+            {rounds.map((r,i)=><text x={48+i*73} y="226" text-anchor="middle">{r}</text>)}
+            {['base','policy'].map(id=><g id={id} style={id==='policy'?'display:none':''}>
+              <polyline points={plot.a.map(pair=>pair.join(',')).join(' ')} fill="none" stroke="currentColor" stroke-width="3.5"/>
+              {plot.a.map(([cx,cy])=><circle cx={cx} cy={cy} r="4.5" fill="currentColor"/>)}
+            </g>)}
+          </svg>
+        </figure>
+        <dl>
+          <div><dt>Closing price</dt><dd id="price">{start.last.close.toFixed(2)}</dd></div>
+          <div><dt>Fund equity</dt><dd id="equity">{bn(start.last.equity)}</dd></div>
+          <div><dt>Closing yield</dt><dd id="yield">{(4+start.last.bp/100).toFixed(2)}%</dd></div>
+        </dl>
+        <div id="report" aria-live="polite"></div>
+        <button class="primary" id="role">Switch to central banker →</button>
+        <button id="clear" hidden>Remove intervention</button>
+      </div>
+    </div>
+    <noscript><p>The chart shows the starting example. Enable JavaScript to change the assumptions and compare policy choices.</p></noscript>
+    <section class="flow">
+      <h2>Follow the cash</h2>
+      <div class="ribbon">{cards.slice(1,6).map(([name,v],i)=><button data-jump={i+1}><span>{name}</span><strong>{v}</strong></button>)}</div>
+      <p id="cause"></p>
+    </section>
+    <details class="ledger" open>
+      <summary>Round by round · $ billions except price</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Market ledger">
+        <table><thead><tr><th>Round</th><th>Call</th><th>Fund sales</th><th>Bill sales</th><th>Bank buys</th><th>Price</th><th>Equity</th></tr></thead>
+          <tbody>{start.rounds.map(row=><tr><th>{row.step}</th>{[row.gap,row.sale,row.orders-row.sale,row.bought,row.close,row.equity].map(v=><td>{v.toFixed(2)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+    <details class="method">
+      <summary>Assumptions and arithmetic</summary>
+      <p>All settings are invented for teaching. Each round is a sequence of trades, with no fixed calendar length. The curves are conditional examples, not forecasts. One basis point is 0.01 percentage points.</p>
+      <ul>
+        <li><strong>Fund.</strong> Initial equity is $100bn divided by leverage. Repo borrowing covers the rest. Annual carry uses the original 4% yield less interest on borrowing. It excludes price changes and does not accumulate during the six rounds.</li>
+        <li><strong>Collateral.</strong> A five-year zero-coupon bond starts at 100. Its new price is 100 × (1.04 ÷ (1 + yield))⁵, with yield expressed as a decimal. The fund has no spare cash. A margin call equals debt above the lender’s limit, which is market value times one minus the haircut.</li>
+        <li><strong>Sales.</strong> Selling $1 and repaying $1 removes some collateral too. With a 10% haircut the gap shrinks by just 10 cents. Sales equal the call divided by the haircut, capped at the whole position. With a zero haircut and a shortfall the fund liquidates. Negative equity is unpaid debt.</li>
+        <li><strong>Dealers.</strong> Orders execute at each round’s opening price. Excess sales raise the next yield by the chosen sensitivity. Prices do not automatically recover. Bills sell at par and compete for the same capacity as longer bonds. This deliberately simplifies two distinct markets.</li>
+        <li><strong>Policy.</strong> The central bank starts at 4%. A rate change precedes the shock. Purchases absorb excess orders up to the total budget. A purchase cannot reverse a sale already made. The rate less fixed inflation is a simple comparison. The exercise does not estimate inflation, public losses or the probability of a crisis.</li>
+        <li><strong>Treasury.</strong> Extra annual interest equals debt renewed times the change in yield. The refinancing bill does not feed back into borrowing within these rounds.</li>
+      </ul>
+    </details>
+    <section class="history" id="evidence">
+      <div class="eyebrow">Historical evidence</div>
+      <h2>When safe assets came under pressure</h2>
+      <p>The <a href="https://www.bis.org/publications/aer-2026_1.pdf#page=61">BIS Annual Economic Report 2026, pp. 51–54</a> describes how short-term borrowing can amplify a sell-off. Its <a href="https://www.bis.org/publications/aer-2026_1.pdf#page=106">stablecoin analysis on p. 96</a> considers a possible run. The run above is hypothetical.</p>
+      <a href={url('/episodes/repo-2019/')}>Start with the September 2019 repo squeeze →</a>
+      <MarketEvidence />
+    </section>
+    <AuthorByline />
+  </div>
+</ExplorePage>
+<script>
+  import {initial,stress,figures,show,shocks,lines,bn,comparison, type Key} from '../lib/stress';
+  const root=document.querySelector<HTMLElement>('.studio')!;
+  const get=(id:string)=>document.getElementById(id)!;
+  const controls=root.querySelectorAll<HTMLInputElement>('input');
+  const tabs=root.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const jumps=root.querySelectorAll<HTMLButtonElement>('[data-jump]');
+  let x={...initial}, tab=0, policy=false;
+  function update(){
+    const plain=stress(x), live=stress(x,policy), plot=lines(plain,live);
+    const cards=figures(x,policy);
+    const {last}=live;
+    comparison(x,live,tab,policy).forEach((r,i)=>{
+      const row=root.querySelectorAll('.pair>div')[i];
+      row.querySelector('span')!.textContent=r.label;
+      row.querySelector('strong')!.textContent=r.text;
+      row.querySelector('i')!.style.width=r.width+'%';
+    });
+    controls.forEach(input=>{
+      const k=input.name as Key;
+      input.value=String(x[k]);
+      input.setAttribute('aria-valuetext',show(k,x[k]));
+      input.closest('label')!.querySelector('strong')!.textContent=show(k,x[k]);
+    });
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+    root.querySelectorAll<HTMLElement>('.pane').forEach((p,i)=>p.hidden=i!==tab);
+    jumps.forEach((b,i)=>b.querySelector('strong')!.textContent=cards[i+1][1]);
+    ['measure','headline','definition'].forEach((k,i)=>get(k).textContent=cards[tab][i]);
+    get('price').textContent=last.close.toFixed(2);
+    get('equity').textContent=bn(last.equity);
+    get('yield').textContent=(4+last.bp/100).toFixed(2)+'%';
+    get('policy').style.display=policy?'':'none';
+    get('bank-key').hidden=!policy;
+    get('clear').hidden=!policy;
+    get('role').textContent=tab===5?'Return to the fund →':'Switch to central banker →';
+    root.querySelectorAll('.tick').forEach((el,i)=>el.textContent=String(plot.ticks[i]));
+    [plot.a,plot.b].forEach((points,i)=>{
+      const group=get(i?'policy':'base');
+      group.querySelector('polyline')!.setAttribute('points',points.map(p=>p.join(',')).join(' '));
+      group.querySelectorAll('circle').forEach((dot,j)=>{
+        dot.setAttribute('cx',String(points[j][0]));
+        dot.setAttribute('cy',String(points[j][1]));
+      });
+    });
+    root.querySelector('.pane p')!.textContent='At '+x.leverage+'× leverage the fund owns $100bn of bonds with '+bn(100/x.leverage)+' of its own money. Change the repo rate and compare interest with bond income.';
+    const status=last.equity < -1e-7 ? 'Debt remains after liquidation.' : last.face<1e-7 ? 'The fund has sold its entire position.' : last.unmet>1e-6 ? 'A further call remains after round six.' : 'The remaining loan meets the lender’s limit.';
+    get('report').textContent=status+(policy?' Without intervention, equity ends at '+bn(plain.last.equity)+'. Policy rate minus inflation is '+live.real.toFixed(2)+' percentage points.':'');
+    get('cause').textContent='In round one, dealers face '+bn(live.rounds[0].orders)+' in sales and can absorb '+bn(x.depth)+'. After central bank purchases of '+bn(live.rounds[0].bought)+', the next yield moves up by '+(live.rounds[0].bp-x.shock-(policy?x.rate:0)).toFixed(1)+' basis points.';
+    root.querySelectorAll('tbody tr').forEach((tr,i)=>{
+      const r=live.rounds[i];
+      const values=[r.gap,r.sale,r.orders-r.sale,r.bought,r.close,r.equity];
+      tr.querySelectorAll('td').forEach((cell,j)=>cell.textContent=values[j].toFixed(2));
+    });
+  }
+  function select(i:number,focus=false){
+    tab=i;
+    if(tab===5&&!policy){policy=true;x.purchases=30;}
+    update();
+    if(focus){tabs[i].focus({preventScroll:true});root.querySelector('.switches')!.scrollIntoView({block:'start'});}
+  }
+  controls.forEach(input=>input.oninput=()=>{x[input.name as Key]=input.valueAsNumber;update()});
+  tabs.forEach((b,i)=>b.onclick=()=>select(i));
+  jumps.forEach((b,i)=>b.onclick=()=>select(i+1,true));
+  root.querySelectorAll<HTMLButtonElement>('[data-shock]').forEach((b,i)=>b.onclick=()=>{
+    x={...initial,...shocks[i].values};policy=false;select(shocks[i].tab);
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-case]').forEach(b=>b.onclick=()=>{
+    const i=Number(b.dataset.case);
+    x={...initial,withdrawals:0,shock:55};
+    if(i===2) x.depth=2;
+    if(i===0) x.leverage=10;
+    policy=false;
+    select(i,true);
+  });
+  get('reset').onclick=()=>{x={...initial};policy=false;select(0)};
+  get('role').onclick=()=>select(tab===5?0:5,true);
+  get('clear').onclick=()=>{x.purchases=0;x.rate=0;policy=false;select(0,true)};
+  update();
+</script>
+<style>
+  .studio{font-variant-numeric:tabular-nums;padding-bottom:2rem}
+  .caption,.caption span,.pane label span,.quote,figcaption,.key{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .caption .eyebrow{margin:0}
+  .caption button{font-size:.95rem;background:transparent;border:0;text-decoration:underline}
+  .shocks{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 1.4rem}
+  .shocks button {flex:auto;font-size:1rem}
+  .workspace{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);border-block:3px double var(--brass);background:#fffaf0}
+  .settings,.display{padding:clamp(.85rem,2vw,1.6rem)}
+  .settings{background:#f1e7d2}
+  .switches{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;scroll-margin-top:4rem}
+  .switches button{font-size:.96rem;text-align:left;padding:.4rem .55rem}
+  .switches button span{font-size:.76rem;letter-spacing:.06em;margin-right:.35rem}
+  .switches [aria-pressed=true]{background:var(--forest);border-color:var(--forest)}
+  .pane h2{font-size:1.55rem;margin-top:1.5rem}
+  .pane p,.display,.flow p,.method,.history p{line-height:1.45}
+  .pane label{display:block;margin:1.1rem 0}
+  .pane strong{color:var(--oxblood)}
+  small,.pane small{font-size:.91rem;line-height:1.35;color:var(--ink-soft);display:block}
+  .quote{border-bottom:1px solid var(--brass);padding-bottom:1rem}
+  .quote strong{display:block;font:700 clamp(1.65rem,3vw,2.4rem) var(--font-display);color:var(--oxblood)}
+  #definition{max-width:29ch;font-size:1rem}
+  .pair{margin:1rem 0 1.4rem;display:grid;gap:.55rem;font-size:.95rem}
+  .pair>div{display:grid;grid-template-columns:1fr auto;column-gap:.4rem;align-items:center}
+  .track{grid-column:1/-1;background:var(--ink-faint);margin-top:.2rem}
+  .track i{display:block;height:.55rem;background:var(--forest)}
+  .pair>div+div i{background:var(--brass)}
+  figure {margin:1rem 0}
+  figcaption{font:700 1.2rem var(--font-display)}
+  .key{font-size:.9rem;justify-content:start;flex-wrap:wrap;margin:.6rem 0 0;gap:.25rem .85rem}
+  .key span::before{content:'';display:inline-block;width:1.3rem;border-top:3px solid var(--oxblood);margin:0 .4rem .25rem 0}
+  #bank-key::before{border-top:3px dashed var(--forest)}
+  svg{width:100%;display:block}
+  text{font:16px var(--font-text);fill:var(--ink)}
+  #base{color:var(--oxblood)}#policy{color:var(--forest)}
+  #policy polyline{stroke-dasharray:7 4}
+  dl{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--brass);padding:.7rem 0;gap:.4rem}
+  dd{margin:0;font-weight:bold;font-size:1.25rem}dt{font-size:.93rem}
+  #report{margin-bottom:.9rem}
+  #clear{margin-top:.4rem}
+  .flow{margin:2rem 0}
+  .flow h2,.history h2{font-size:1.65rem}
+  .ribbon{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+  .ribbon button {text-align:left;font-size:.95rem;border:0;border-left:2px solid var(--brass);border-radius:0}
+  .ribbon strong{display:block;font-size:1.24rem;margin-top:.3rem}
+  details{padding:.75rem 0;border-top:1px solid var(--brass)}
+  summary{font-size:1.12rem}
+  .scroll{overflow:auto}
+  table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;margin-top:1rem}
+  th,td{border-bottom:1px solid var(--ink-faint);padding:.35rem .55rem}
+  .method li{margin-bottom:.7rem}
+  .history{border-top:3px double var(--brass);margin:1rem 0 2rem;padding-top:1.6rem}
+  @media(max-width:900px){.workspace{grid-template-columns:1fr}.ribbon{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){
+    .switches button{font-size:.9rem}.switches button span{display:none}
+    .shocks,.ribbon{display:grid;grid-template-columns:1fr 1fr}
+    .shocks button,.ribbon button{font-size:.9rem;padding:.45rem}
+    .quote{display:block}#definition{max-width:none;margin-top:.45rem}
+    dt{font-size:.84rem}dd{font-size:1rem}
+    .display{min-width:0}.settings{min-width:0}
+    text{font-size:21px}.key{font-size:.83rem}
+    .pane h2{margin-top:1rem}.pane p{font-size:1rem}
+    .caption .eyebrow{font-size:.69rem}
+    .ribbon button:last-child{grid-column:1/-1}
+  }
+</style>

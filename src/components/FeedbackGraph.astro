@@ -1,0 +1,180 @@
+---
+import AuthorByline from './AuthorByline.astro';
+import {url} from '../lib/url';
+import {loops,links,nodes,ids,title} from '../lib/feedback';
+const { home = false } = Astro.props;
+const Heading = home ? 'h2' : 'h1';
+const initial = home ? loops.findIndex(loop => loop.name === 'Circular financing') : 0;
+const entry = loops[initial];
+---
+  <div class="network" id="feedback" data-initial={initial}>
+    <div class="wrap">
+      <div class="mast">
+        <div><div class="kicker">BIS Annual Economic Report · 2026</div><Heading>The Next Crisis?</Heading></div>
+        <div class="intro" id="graph-intro">{home ? entry.hook : 'Send a shock through the financial system. Watch where it comes back. Cut an arrow and try again.'}</div>
+      </div>
+      <div class="paths" aria-label="Choose a feedback loop">
+        {loops.map((l,i)=><button data-loop={i} aria-pressed={i===initial}><span>0{i+1}</span> {l.name}</button>)}
+      </div>
+      <div class="instrument" id="map">
+        <div class="toolbar">
+          <button id="play" class="hot">▶ Send shock</button>
+          <button id="step">Step →</button>
+          <button id="restart">↺ Replay</button>
+          <label>Feedback <select id="gain"><option value=".72">Weak</option><option value="1.1" selected>Strong</option><option value="1.35">Very strong</option></select></label>
+          <button id="zoom" aria-pressed="false">Focus loop</button>
+        </div>
+        <div class="map">
+          <div class="topline">
+            <span id="origin"></span>
+            <span>Step <strong id="turn">0</strong></span>
+            <span id="return" aria-label="Returns to the starting node">0 returns</span>
+          </div>
+          <div id="signal">Choose a starting node or select an arrow to examine its effect.</div>
+          <svg id="graph" viewBox="0 0 1250 900" role="group" aria-label="Interactive directed graph. Select a node to move the starting shock or select an arrow to inspect it.">
+            <defs>
+              {['quiet','route','lit','broken'].map(c=><marker id={c} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" class={c}/></marker>)}
+            </defs>
+            {links.map((l,i)=><g class="edge" data-edge={i} role="button" tabindex="0" aria-label={title(l.from)+' → '+title(l.to)+'. '+l.verb}>
+              <title>{l.verb} · {l.reason}</title>
+              <path class="wire" /><path class="touch"/>
+              <circle class="packet" r="6" opacity="0"/>
+              <g class="eye"><circle r="13"/><text y="5" text-anchor="middle">+</text></g>
+            </g>)}
+            {ids.map((id)=><g class="node" data-node={id} tabindex="0" role="button" aria-label={'Start at '+title(id)}>
+              <title>{nodes[id][4]}</title>
+              <rect class="echo" x="-88" y="-46" width="176" height="92" rx="16"/>
+              <rect class="box" x="-80" y="-38" width="160" height="76" rx="10"/>
+              <text text-anchor="middle" y="-5">{nodes[id][2]}</text>
+              <text text-anchor="middle" y="16">{nodes[id][3]}</text>
+              <rect class="gauge" x="-68" y="28" width="0" height="4" rx="2"/>
+            </g>)}
+          </svg>
+          <div class="legend"><span>Selected loop</span><span>Shock</span><span>Other links</span><span class="inferred">Dashed = inferred</span><span>× Cut</span></div>
+        </div>
+        <div class="readout">
+          <section>
+            <div class="kicker" id="stage">Starting point</div>
+            <h2 id="headline">{title(entry.path[0])}</h2>
+            <p id="explanation">{entry.hook}</p>
+            <a id="source" href="https://www.bis.org/publications/aer-2026_1.pdf" target="_blank" rel="noopener">Read the source ↗</a>
+          </section>
+          <section>
+            <div class="kicker">Pressure at the starting node</div>
+            <div class="meters">
+              <div><span>All links</span><i><b id="base-meter"></b></i><strong id="base-value"></strong></div>
+              <div><span>Your map</span><i><b id="live-meter"></b></i><strong id="live-value"></strong></div>
+            </div>
+            <small>Illustrative index · 0–100</small>
+            <p id="proposal"></p>
+            <button id="cut" class="hot"></button>
+            <button id="restore" hidden>Restore all</button>
+          </section>
+        </div>
+      </div>
+      <noscript>This interactive map needs JavaScript. Read the links and their sources below.</noscript>
+      <details id="sources">
+        <summary>Explore all {links.length} links and their evidence</summary>
+        <p>Each arrow means that more stress in one place can increase stress in the next. A dashed link is an inference. Select a row to inspect or cut its arrow. Page references point to the report’s discussion of the mechanism or the background for an inference.</p>
+        {links.map((l,i)=><div class="reference">
+          <button data-ref={i}>{title(l.from)} → {title(l.to)}</button>
+          <a href={'https://www.bis.org/publications/aer-2026_1.pdf#page='+(l.page+10)} target="_blank" rel="noopener">{l.inferred?'Inference · ':''}p. {l.page} ↗</a>
+          <span>{l.reason}</span>
+        </div>)}
+      </details>
+      <details>
+        <summary>What the graph measures</summary>
+        <p>This is an independent interpretation of selected feedback mechanisms in chapters I–III of the <a href="https://www.bis.org/publications/aer-2026_1.pdf">BIS Annual Economic Report 2026</a>. The BIS did not estimate these link strengths. The index is illustrative. A reading of 80 does not imply an 80% crisis probability.</p>
+        <p>A single pulse starts at 32. At each step every arrow carries the previous pulse multiplied by its assumed weight and the selected feedback factor. Incoming pulses add up, capped at 100. Each node keeps 68% of its previous pressure and adds those arrivals, again capped at 100. Only new arrivals travel onward. The bars inside nodes show pressure.</p>
+        <p>Weak, strong and very strong use factors of 0.72, 1.10 and 1.35. The return counter counts steps when a pulse of at least 0.1 reaches the origin. The counter includes returns from outside the selected loop. Playback stops at 60 steps. One step represents one link, not a fixed period. Cash calls can take hours while refinancing can take years. Cutting a link removes that channel completely and replays the shock from the beginning. The other channels stay open, even in focus mode.</p>
+        <p>The model follows reinforcing stress. It omits many stabilising responses, including new buyers, policy reactions and capital raising. A loop can fade when the feedback is weak.</p>
+      </details>
+      <div class="more"><a href={url('/stress-test/')}>Try the six financial experiments and central banker role →</a><a href={url('/stress-test/#evidence')}>Compare March 2020, UK gilts and April 2025 →</a></div>
+      <AuthorByline />
+    </div>
+  </div>
+<script>
+  import { mountFeedback } from '../scripts/feedback';
+  mountFeedback();
+</script>
+<style>
+  .network{background:#f4efe6;padding:2rem 0}
+  .mast,.paths,.toolbar,.topline,.legend,.more{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+  .mast,.more{justify-content:space-between;margin-bottom:1.5rem}
+  .mast :is(h1,h2){font-size:clamp(2.3rem,5.2vw,4.1rem);margin:.3rem 0 0}
+  .intro{max-width:37ch;font-size:1.15rem;line-height:1.4}
+  .kicker{font:bold .76rem var(--font-text);text-transform:uppercase;letter-spacing:.14em;color:var(--oxblood)}
+  button,select{font:600 1rem var(--font-text);background:transparent;color:inherit;border:1px solid #9d9280;min-height:44px;padding:.4rem .8rem;cursor:pointer;border-radius:4px}
+  button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  .paths{gap:.4rem;margin-bottom:.65rem}
+  .paths button{flex:auto;padding-inline:.45rem;font-size:.94rem} .paths span{font-size:.78em;opacity:.8;margin-right:.35em}
+  .paths [aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
+  .instrument{border:1px solid #c2ad85;background:#fffaf0}
+  .toolbar{background:#102b2b;color:#fff9e8;padding:.85rem 1.15rem;border-bottom:1px solid #53706a}
+  .toolbar button,select{border-color:#65817a}
+  .toolbar label{margin-left:auto;font-size:.94rem}
+  select{background:#102b2b;margin-left:.3rem}
+  .hot{background:#f2c46d;color:#162b2a;border-color:#f2c46d}
+  .map{background:radial-gradient(#70958a2b .8px,transparent .9px) 0 0/17px 17px,#102b2b;color:#fff9e8;padding:.75rem .8rem}
+  .topline,.legend{font-size:.91rem;padding:0 .5rem;gap:.45rem 1.3rem;color:#d2e1da}
+  #signal{font-size:1rem;padding:.3rem .5rem;color:#ffe2a3;text-align:center;min-height:1.6em}
+  #origin{margin-right:auto;color:#ffe2a3}
+  #return{color:#ffb697}
+  #graph{display:block;width:100%;margin:.55rem auto;overflow:visible}
+  .wire,.touch{fill:none}.wire{stroke:#77998e;stroke-width:2}
+  .touch{stroke:transparent;stroke-width:28}
+  .edge,.node{cursor:pointer;outline:none}
+  .quiet{fill:#77998e}.route{fill:#f2c46d}.lit{fill:#ff946a}.broken{fill:#d19894}
+  .edge.infer .wire{stroke-dasharray:5 5}
+  .edge.selected .wire{stroke:#f2c46d;stroke-width:3}
+  .edge.active .wire{stroke:#ff946a;stroke-width:4}
+  .edge.cut .wire{stroke:#d19894;stroke-dasharray:3 7;stroke-width:2}
+  .eye circle{stroke:#8dade0;stroke-width:1;fill:#102b2b}
+  .eye text{fill:#c9dcd4;font:bold 17px sans-serif}
+  .selected .eye circle{stroke:#f2c46d}
+  .cut .eye circle{fill:#9b3631}
+  .edge:is(:focus,:hover,.inspected) .eye circle{stroke:#fff;stroke-width:3}
+  .packet{fill:#ff966b;pointer-events:none;filter:drop-shadow(0 0 6px #f38f63)}
+  .node text{font:600 18px var(--font-text);fill:#e4efe9}
+  .box{fill:#173737;stroke:#6a8a81;stroke-width:1.5}
+  .node.selected .box{stroke:#efc573;fill:#264440;stroke-width:2}
+  .node.start .box{fill:#f7d28c;stroke:#f7d28c}
+  .node.start text{fill:#102b2b}
+  .node:is(:focus,:hover) .box{stroke:#fff;stroke-width:3}
+  .gauge{fill:#ff966b}.start .gauge{fill:#a43924}
+  .echo{fill:none;pointer-events:none;stroke:#ff966b;stroke-width:3;transition:opacity .25s}
+  .legend{justify-content:center;font-size:.85rem}
+  .legend span::before{content:'';display:inline-block;width:.68rem;height:.68rem;border-radius:100%;background:#f2c46d;margin-right:.4rem}
+  .legend span:nth-child(2)::before{background:#ff966b}
+  .legend span:nth-child(3)::before{background:#77998e}
+  .legend .inferred::before,.legend span:last-child::before{display:none}
+  .readout{display:grid;grid-template-columns:1.2fr 1fr;line-height:1.4}
+  section{padding:1.4rem}
+  section+section{border-left:1px solid #cebd99}
+  .readout h2{font-size:1.45rem;margin:.6rem 0}
+  .readout p{margin:.55rem 0}
+  .meters>div{display:grid;grid-template-columns:5.4rem 1fr 2.7rem;align-items:center;gap:.5rem;font-size:.94rem}
+  .meters{margin-top:.6rem}
+  .meters i{background:#e8dcc6}.meters b{display:block;background:var(--oxblood);height:.6rem}
+  #live-meter{background:var(--forest)}
+  small{color:var(--ink-soft)}
+  details{border-bottom:1px solid #c2ad85;padding:.9rem 0}
+  summary{font-weight:bold;cursor:pointer;color:var(--oxblood)}
+  .reference{display:grid;grid-template-columns:1fr auto;align-items:center;margin-bottom:1rem;gap:.35rem}
+  .reference button{text-align:left;background:#fffaf0}
+  .reference span{grid-column:1/-1}
+  .more{margin-top:1.2rem}
+  @media(max-width:1250px){.paths span{display:none}}
+  @media(max-width:800px){
+    .network{padding:1rem 0}.mast{gap:.3rem}.mast .intro{font-size:.96rem}.wrap{padding-inline:.65rem}
+    .intro{font-size:1rem}.mast{margin-bottom:1rem}
+    .paths button,.toolbar button,select{font-size:.9rem;padding:.25rem .45rem}
+    .paths span{display:none}.paths{gap:.3rem}
+    .toolbar{padding:.65rem;gap:.4rem}.toolbar label{margin-left:0}
+    .map{padding:.6rem .3rem}.topline,.legend{font-size:.79rem;gap:.3rem .75rem}
+    #signal{font-size:1rem;padding:.3rem .5rem;color:#ffe2a3;text-align:center;min-height:1.6em}
+  #origin{width:100%}.readout{grid-template-columns:1fr}
+    section{padding:1rem}section+section{border:0;border-top:1px solid #cebd99}
+    .map.full{overflow:auto}.map.full #graph{min-width:960px}
+  }
+</style>

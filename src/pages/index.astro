@@ -1,6 +1,7 @@
 ---
 import { TIMELINE } from '../data/timeline';
 import Explore from '../components/Explore.astro';
+import FeedbackGraph from '../components/FeedbackGraph.astro';
 import MapTour from '../components/MapTour.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
 import Base from '../layouts/Base.astro';
@@ -10,11 +11,15 @@ import { url } from '../lib/url';
   <section class="hub-hero parchment">
     <p class="eyebrow">1636 – 2022 · After Kindleberger</p>
     <h1>Boom &amp; Bust</h1>
-    <p class="lede">The Atlas of Financial Crises</p>
+    <p class="lede"><a href="#atlas">Explore the atlas of {TIMELINE.length} crises ↓</a></p>
   </section>
 
+  <FeedbackGraph home />
   <Explore />
-  <MapTour />
+  <div id="atlas">
+    <h2>The Atlas of Financial Crises</h2>
+    <MapTour />
+  </div>
   <section class="prose atlas-pattern">
     <h2>What connects these crises?</h2>
     <p>Follow the five stages of a bubble through the stories of Dutch bulb traders, Wall Street brokers and American homeowners.</p>
@@ -24,3 +29,6 @@ import { url } from '../lib/url';
     </div>
   </section>
 </Base>
+<style>
+  #atlas h2 { text-align:center; padding:1.5rem 1rem .5rem; }
+</style>
