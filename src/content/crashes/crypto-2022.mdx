@@ -56,6 +56,8 @@ humanCost:
     source: 'US Department of Justice, US Attorney for the Southern District of New York, Samuel Bankman-Fried Sentenced To 25 Years In Prison, 28 March 2024; CFTC Release Number 8938-24, CFTC Obtains $12.7 Billion Judgment Against FTX and Alameda, 8 August 2024; Financial Stability Board, FSB finalises global regulatory framework for crypto-asset activities, 17 July 2023; In re Celsius Network LLC, Memorandum Opinion of 4 January 2023'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramCrypto from '../../components/diagrams/DiagramCrypto.astro';
@@ -76,6 +78,10 @@ Custody is a separate question. A customer who simply deposits assets with an ex
 <DiagramCrypto />
 
 A trader buying shares on credit in <a href={storyUrl('/crashes/1929-wall-street/')}>New York in 1929</a> faced the same arithmetic. A small fall in the shares could wipe out the trader’s own stake.
+
+Set the loan aside. Imagine buying tokens with your own savings. Whoever controls the digital keys can authorise a transfer. When an exchange holds the keys, your ability to sell depends on its willingness and ability to deliver.
+
+<Decision kind="tokens" />
 
 ## Follow the turning points
 
@@ -120,6 +126,22 @@ A trader buying shares on credit in <a href={storyUrl('/crashes/1929-wall-street
   </div>
 </div>
 
+<PriceComparison
+  series={series}
+  dates={['2021-11-08', '2022-11-14', '2023-12-25']}
+  title="Bitcoin in USDT · Week starting"
+  note="The final quote is more than twice the November 2022 reading. A frozen account could show that change without letting its owner sell."
+/>
+
 ## What did a bitcoin chart miss?
 
 Bitcoin’s decline shows the loss a holder faced. It cannot show which firms had lent out customer assets or hidden obligations. In its December 2022 complaint, the US Securities and Exchange Commission described how FTX customer funds had been diverted to Alameda Research. A recovering token price could not by itself restore access to those funds.
+
+## The unit of a claim
+
+Suppose a customer asks for ten tokens back. A settlement could specify a number of tokens or a fixed cash amount. The difference becomes visible the moment the price changes. These are hypothetical terms for comparison.
+
+<details class="transfer">
+  <summary>If the price doubles, would $1,000 still replace ten tokens?</summary>
+  <p>At $100 it buys ten. At $200 it buys five. A statement saying the customer received the full dollar amount needs a valuation date before you can judge what the money replaces.</p>
+</details>

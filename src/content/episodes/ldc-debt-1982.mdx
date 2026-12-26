@@ -59,6 +59,7 @@ humanCost:
     source: 'UPI, State of siege declared in Argentina, 29 May 1989, and Menem inaugurated as Argentine president, 8 July 1989'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -78,8 +79,21 @@ As US monetary policy tightened, interest bills rose. A global slowdown weakened
 
 In <a href={storyUrl('/crashes/asia-1997/')}>Thailand in 1997</a>, a borrower could face a higher bill even at an unchanged interest rate. Each dollar of debt suddenly cost more baht to repay.
 
+Choose which part of the loan to renegotiate. The **principal** is the balance still owed. The **interest rate** determines the charge on that balance. The **maturity** tells you when the balance must be repaid.
+
+<Decision kind="sovereign" />
+
 ## Why did negotiations last so long?
 
 A rapid write-down threatened banks that had lent a large share of their capital to the region. Governments, banks and the IMF negotiated extensions and new financing. Those arrangements could postpone a payment while leaving the principal intact.
 
 The Brady Plan announced in 1989 opened a route to reducing debt or interest in exchange for new bonds. By then many countries had spent years cutting imports and investment to make payments abroad.
+
+## Imports put on hold
+
+Imagine a factory awaiting a $15 million shipment of spare parts. The country also needs $10 million of grain. Both bills must come from the export money left after paying interest. A delay can keep machines idle even if the factory has plenty of local currency.
+
+<details class="transfer">
+  <summary>Which deals can cover both orders this year?</summary>
+  <p>The two orders cost $25 million. Extending the loan leaves $20 million, cutting the rate leaves $60 million and reducing principal leaves $50 million. Only the last deal also lowers the balance owed.</p>
+</details>

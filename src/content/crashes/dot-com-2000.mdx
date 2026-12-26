@@ -56,6 +56,8 @@ humanCost:
     source: 'Public Law 107-204, the Sarbanes-Oxley Act of 2002, on govinfo; US Department of Justice, Southern District of New York, United States v. Bernard Ebbers; US Department of Justice, Criminal Division, United States v. Jeffrey K. Skilling'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramDotCom from '../../components/diagrams/DiagramDotCom.astro';
@@ -76,6 +78,10 @@ Venture funds financed expansion in the hope of a later sale or public listing. 
 <DiagramDotCom />
 
 The <a href={storyUrl('/crashes/south-sea-1720/')}>South Sea Company</a> had also found a use for a high share price. It could offer fewer shares to persuade a creditor to exchange government debt for stock.
+
+Replace the annual budget with a calendar. Wages go out on the last day of each month. Investors decide when to send the next cheque. The time until the cash runs out is the company’s **runway**.
+
+<Decision kind="runway" />
 
 ## Follow the turning points
 
@@ -121,6 +127,22 @@ The <a href={storyUrl('/crashes/south-sea-1720/')}>South Sea Company</a> had als
   </div>
 </div>
 
+<PriceComparison
+  series={series}
+  dates={['2000-02-29', '2002-09-30', '2003-12-31']}
+  title="Nasdaq Composite · Month-end closes"
+  note="The index rose after September 2002. A business that missed payroll before the rebound still needed a way to stay open. Daily peaks can fall between these observations."
+/>
+
 ## Why did the internet survive the bust?
 
 A technology can find a permanent place in daily life even when early investors pay too much for its future profits. Consumers kept using the networks. Shareholders in failed companies lost their claims, and laid-off workers had to find new jobs. The index includes established technology companies as well as internet start-ups.
+
+## A busy warehouse
+
+Suppose a shop collects $30 per parcel. The goods cost $22 and delivery costs $10. Before rent or salaries, every parcel uses $2 of the shop’s cash. A larger warehouse helps only if someone can change that calculation.
+
+<details class="transfer">
+  <summary>Would doubling sales from 5,000 to 10,000 parcels help?</summary>
+  <p>The monthly gap grows from $10,000 to $20,000. Cutting delivery to $7 would instead leave $1 on each order to pay the fixed bills. More orders then start to help.</p>
+</details>

@@ -7,9 +7,9 @@ tagline: 'Why a lender could lose money even when homeowners paid on time'
 order: 9
 place: 'Texas & the Sun Belt'
 stats:
-  - { value: '1980s', label: 'High funding costs hurt fixed-rate lenders' }
-  - { value: '1989', label: 'Resolution Trust Corporation established' }
-  - { value: '1,043', label: 'Thrift failures from 1986 through 1995' }
+  - { value: 'Early 1980s', label: 'High funding costs hurt fixed-rate lenders' }
+  - { value: '1989', label: 'Congress sets up the Resolution Trust Corporation' }
+  - { value: 'By 1995', label: 'The tally since 1986 reaches 1,043 failed thrifts' }
 phases: [displacement, boom, distress, panic]
 loop:
   source: 'Insured deposits'
@@ -61,6 +61,7 @@ humanCost:
     source: 'Curry and Shibut, FDIC Banking Review, 2000, for FIRREA; United States v. Keating, 147 F.3d 895 (9th Cir. 1998); Keating v. Hood, 191 F.3d 1053 (9th Cir. 1999)'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -80,8 +81,21 @@ Regulators gave weak institutions more time to recover and expanded the kinds of
 
 When <a href={storyUrl('/episodes/iceland-ireland-2008/')}>Irish banks ran into trouble in 2008</a>, the government went further. Its guarantee reached beyond depositors to cover many of the banks’ other creditors.
 
+The first calculation covers a single year. A thrift can absorb a bad year by using money its owners put in. Keep the mortgage rate fixed and watch what happens if the cost of deposits stays high.
+
+<Decision kind="thrift" />
+
 ## Who paid for the cleanup?
 
 Falling property values exposed losses on commercial developments, particularly in the Southwest. Fraud made some failures more expensive. Depositors, investors in uninsured securities and taxpayers faced very different outcomes.
 
 In 1989 Congress created the Resolution Trust Corporation to deal with failed thrifts and sell their assets. The cost depended partly on how much the buyers of those loans and properties would pay.
+
+## The price of waiting
+
+Imagine a thrift whose safe loans will bring in $90 for every $100 owed to savers. The owners have already lost their stake. A riskier project might return $120 or just $40. The owners can keep the upside while an insurer may have to cover the downside.
+
+<details class="transfer">
+  <summary>Who gains if the risky project succeeds?</summary>
+  <p>After paying savers $100, the owners keep $20. If it fails, the gap becomes $60 instead of $10. This incentive to take risks because someone else bears part of the cost is called **moral hazard**.</p>
+</details>

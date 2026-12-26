@@ -7,9 +7,9 @@ tagline: 'Why a bond sold in London could leave a new republic short of cash'
 order: 2
 place: 'London'
 stats:
-  - { value: '1822', label: 'Poyais bonds sold in London' }
-  - { value: '1825', label: 'Panic reaches British country banks' }
-  - { value: 'December', label: 'Bank of England expands lending' }
+  - { value: '1822', label: 'Poyais bonds go on sale in London' }
+  - { value: '1825', label: 'The panic reaches British country banks' }
+  - { value: 'December 1825', label: 'The Bank of England expands emergency lending' }
 phases: [displacement, boom, euphoria, panic]
 loop:
   source: 'London investors'
@@ -65,6 +65,7 @@ humanCost:
       label: 'when Buenos Aires borrowed again'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -84,8 +85,21 @@ Distance made the gap in information acute. Gregor MacGregor even sold bonds and
 
 Investors in the <a href={storyUrl('/crashes/dot-com-2000/')}>dot-com boom</a> could visit the businesses they backed with a click. The harder question was how long those businesses could survive without another share sale.
 
+Keep the promise printed on the bond unchanged. The annual payment on a bond is called its **coupon**. The government receives whatever investors pay today and owes the full coupon each year.
+
+<Decision kind="bond" />
+
 ## Why did British banks fail?
 
 In 1825 the Bank of England was losing reserves and credit tightened. Speculative shares fell. Country banks facing demands for cash had difficulty collecting their own loans quickly. The failure of a London correspondent could leave a local bank without access to its funds.
 
 In December the Bank of England widened its emergency lending. It could supply liquidity to the British banking system. Overseas governments still had to find export earnings and tax receipts to keep servicing their debts.
+
+## What the prospectus leaves out
+
+A contractor can print a map and a projected tax bill. A lender still needs evidence that a government can collect those taxes and turn them into pounds. A settlement advertised in a brochure may have no functioning tax system at all.
+
+<details class="transfer">
+  <summary>Would a higher coupon solve a missing source of revenue?</summary>
+  <p>It increases the amount promised each year. It supplies no tax revenue. Ask first who can collect payment, then how it will reach the bondholder. Poyais makes the first question especially important.</p>
+</details>

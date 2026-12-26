@@ -142,7 +142,7 @@ export const connections: Record<string, Guide> = {
     ],
   },
   'black-monday-1987': {
-    sources: [fed('stock-market-crash-of-1987')],
+    sources: [fed('stock-market-crash-of-1987'), ['Mark Carlson · Market functioning and the Federal Reserve response', 'https://www.federalreserve.gov/pubs/feds/2007/200713/']],
     related: [
       ['1929-wall-street', 'Compare selling triggered by margin calls.'],
       ['crypto-2022', 'How collateral rules can force sales in a falling market.'],

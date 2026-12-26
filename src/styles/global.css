@@ -504,3 +504,12 @@ a:hover { color: var(--ink); }
   .chart .tick { font-size:24px; }
   .scrolly .step p { font-size:1.06rem; }
 }
+
+.transfer {
+  margin: 1.4rem 0 2.4rem;
+  border-left: 3px solid var(--brass);
+  padding: .75rem 1rem;
+  background: var(--parchment);
+}
+.transfer summary { font-weight: 600; text-underline-offset: .18em; }
+.transfer p:last-child { margin: .8rem 0 0; }

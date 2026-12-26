@@ -1,0 +1,97 @@
+---
+import { decisions } from '../lib/decisions';
+import type { Scenario } from '../lib/scenario';
+interface Props { kind: Scenario }
+const { kind } = Astro.props;
+const { title, question, chart, unit, labels, choices } = decisions[kind];
+const all = choices.flatMap(c=>c.values);
+const peak = Math.max(...all);
+const low = Math.min(0,...all);
+const total = Math.max(...choices.map(c=>c.values.reduce((a,b)=>a+b,0)));
+const height = (n:number) => 100*n/(peak-low)+'%';
+---
+<section class="decision" id="decision" aria-labelledby="decision-title">
+  <div class="eyebrow">Try it · Illustrative figures</div>
+  <h2 id="decision-title">{title}</h2>
+  <p>{question}</p>
+  <fieldset>
+    <legend>Compare outcomes</legend>
+    <div class="switch">
+      {choices.map(({label},i)=><label><input type="radio" name={kind} checked={i===0} /><span>{label}</span></label>)}
+    </div>
+    {choices.map(({values,result,why})=>(
+      <div class="outcome">
+        <div class="unit">{unit}</div>
+        {chart==='time' ? (
+          <div class="timeline">
+            {values.map((v,j)=><div>
+              <div class="column" aria-hidden="true">
+                <i style={{bottom:height(Math.min(0,v)-low),height:height(Math.abs(v))}} class:list={{negative:v<0}} />
+                <b style={{bottom:height(-low)}} />
+              </div>
+              <strong>{v}</strong><small>{labels[j]}</small>
+            </div>)}
+          </div>
+        ) : (
+          <>
+            {chart==='split' && <div class="stack" aria-hidden="true">
+              {values.map(v=><i style={{width:100*v/total+'%'}} />)}
+            </div>}
+            <dl class={chart}>
+              {values.map((v,j)=><div>
+                <dt>{labels[j]}</dt>
+                {chart!=='split' && <div class="track" aria-hidden="true">
+                  <i style={{width:100*v/(chart==='sites'?100:peak)+'%'}} />
+                  {chart==='sites' && <b style={{left:j===0?'60%':'40%'}} />}
+                </div>}
+                <dd>{v.toLocaleString('en-US')}</dd>
+              </div>)}
+            </dl>
+          </>
+        )}
+        <strong class="answer">{result}</strong>
+        <div>{why}</div>
+      </div>
+    ))}
+  </fieldset>
+</section>
+<style>
+  .decision { margin-block:2rem; border-block:1px solid var(--brass); padding:1.4rem 0; scroll-margin-top:5rem; font-variant-numeric:tabular-nums; }
+  .decision h2 { margin:.35rem 0 .75rem; }
+  fieldset { border:0; padding:0; margin:0; min-width:0; }
+  legend { font-size:.92rem; color:var(--ink-soft); margin-bottom:.45rem; }
+  .switch { display:flex; flex-wrap:wrap; gap:.4rem; }
+  label { position:relative; flex:auto; cursor:pointer; }
+  input { position:absolute; opacity:0; width:1px; height:1px; }
+  label span { display:grid; place-items:center; min-height:44px; border:1px solid var(--forest); color:var(--forest); padding:.35rem .6rem; font-size:.98rem; font-weight:600; }
+  input:checked + span { background:var(--forest);color:white; }
+  input:focus-visible + span { outline:3px solid var(--oxblood);outline-offset:2px; }
+  .outcome { line-height:1.45; }
+  fieldset:has(input:checked) .outcome { display:none; }
+  fieldset:has(label:first-child input:checked) .outcome:nth-child(3),
+  fieldset:has(label:nth-child(2) input:checked) .outcome:nth-child(4),
+  fieldset:has(label:nth-child(3) input:checked) .outcome:nth-child(5) { display:block; }
+  .unit { font-style:italic; color:var(--ink-soft); margin:1.2rem 0 .6rem; }
+  dl { margin:0; font-size:1rem; }
+  dl>div { display:flex; align-items:center; gap:.65rem; padding:.4rem 0; border-bottom:1px solid var(--ink-faint); }
+  dt { width:40%; line-height:1.2; }
+  dd { margin:0; font-weight:700; min-width:3ch; text-align:right; }
+  .track,.stack { background:var(--ink-faint); height:.8rem; position:relative; flex:1; }
+  i { display:block; height:100%; background:var(--forest); }
+  .stack { display:flex; height:1.8rem; }
+  .split dt { width:auto; flex:1; }
+  .split>div::before { content:''; width:.8rem; height:.8rem; background:var(--forest); }
+  .stack i:nth-child(2),.split>div:nth-child(2)::before { background:var(--brass); }
+  .stack i:nth-child(3),.split>div:nth-child(3)::before,.negative { background:var(--oxblood); }
+  .sites b { position:absolute; top:-4px; bottom:-4px; border-left:2px solid var(--ink); }
+  .sites .track::after,.queue .track::after { content:''; position:absolute; inset:0; background:linear-gradient(to left,#fff9 1px,transparent 1px) 0 0 / 10% 100%; }
+  .queue .track::after { background-size:calc(100% / 13) 100%; }
+  .queue dt { width:4ch; }
+  .timeline { display:flex; text-align:center; }
+  .timeline>div { flex:1; }
+  .column { height:7rem; position:relative; background:linear-gradient(var(--ink-faint) 1px,transparent 1px) 0 0/100% 25%; }
+  .column i { position:absolute; width:50%; left:25%; }
+  .column b { position:absolute; left:0; right:0; border-bottom:1px solid var(--ink); }
+  .timeline strong,.timeline small { display:block; }
+  .answer { display:block; margin:1rem 0 .3rem; font:700 1.32rem var(--font-display); color:var(--oxblood); }
+</style>

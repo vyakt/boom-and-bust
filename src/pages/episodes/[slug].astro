@@ -5,7 +5,6 @@ import ShareStory from '../../components/ShareStory.astro';
 import StoryLinks from '../../components/StoryLinks.astro';
 import HumanCost from '../../components/HumanCost.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
-import StatCallout from '../../components/StatCallout.astro';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 
@@ -34,10 +33,12 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
 
     <div class="prose episode-body">
       <Content />
-      <div class="stats">
-        {entry.data.stats.map((s) => <StatCallout value={s.value} label={s.label} />)}
-      </div>
-
+      <section class="milestones" aria-labelledby="dates">
+        <h2 id="dates">Key dates</h2>
+        <ol>
+          {entry.data.stats.map(({value,label}) => <li><strong>{value}</strong>{label}</li>)}
+        </ol>
+      </section>
 
       {entry.data.humanCost && (
         <HumanCost
@@ -65,3 +66,16 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
     </footer>
   </article>
 </Base>
+
+<style>
+  .milestones { margin-block:2rem; }
+  .milestones ol { list-style:none; padding:0; margin:1.5rem 0 0; }
+  .milestones li { position:relative; border-left:1px solid var(--brass); padding:0 0 1rem 1.15rem; line-height:1.4; }
+  .milestones li::before { content:''; position:absolute; left:-.35rem; top:.38rem; width:.65rem; height:.65rem; border-radius:50%; background:var(--forest); }
+  .milestones strong { display:block; color:var(--oxblood); margin-bottom:.25rem; }
+  @media(min-width:700px) {
+    .milestones ol { display:grid; grid-template-columns:repeat(3,1fr); }
+    .milestones li { border-left:0; border-top:1px solid var(--brass); padding:1rem 1rem 0 0; }
+    .milestones li::before { top:-.35rem; left:0; }
+  }
+</style>

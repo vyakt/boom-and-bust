@@ -7,9 +7,9 @@ tagline: 'How one merchant’s signature put another merchant’s cash at risk'
 order: 1
 place: 'Amsterdam'
 stats:
-  - { value: 'February', label: 'Peace ends the Seven Years’ War in Europe' }
-  - { value: 'Summer', label: 'De Neufville suspends payments' }
-  - { value: '3 cities', label: 'Amsterdam, Hamburg and Berlin shared credit links' }
+  - { value: 'February 1763', label: 'Peace ends the Seven Years’ War in Europe' }
+  - { value: 'Summer 1763', label: 'De Neufville suspends payments in Amsterdam' }
+  - { value: 'After the failure', label: 'Credit tightens in Hamburg and Berlin. The Amsterdam bank accepts silver bullion.' }
 phases: [displacement, boom, distress, panic]
 loop:
   source: 'Merchant bankers'
@@ -63,6 +63,7 @@ humanCost:
     source: 'Schnabel and Shin, The Crisis of 1763, pp.18–20; Narron and Skeie, Crisis Chronicles: The Commercial Credit Crisis of 1763, Federal Reserve Bank of New York, 2014'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -82,8 +83,21 @@ After peace in 1763, prices for goods including grain fell. A trader who had bor
 
 <a href={storyUrl('/episodes/german-credit-1931/')}>German banks in 1931</a> faced the same mismatch on a longer clock. They needed foreign lenders to renew short credits while factories took years to earn back the investment.
 
+An extra signature can reassure the holder. It also puts another merchant’s cash at risk. Follow a single bill through the hands that promised to pay it. Actual claims could depend on the terms of each signature.
+
+<Decision kind="bills" />
+
 ## How did the trouble reach other cities?
 
 The Amsterdam banking house of De Neufville suspended payments in the summer of 1763. Holders looked to other signatories for payment. Merchants in Hamburg and Berlin found that even sound bills were harder to sell.
 
 The Bank of Amsterdam expanded the collateral it would accept to include silver bullion. That gave merchants with silver a way to obtain spendable balances quickly. A trader with only depreciating grain faced a much harder problem.
+
+## The warehouse and the till
+
+Suppose the guarantor has no cash but owns 500 guilders of silver. A bank willing to advance four fifths of its value can supply the missing 400. A merchant with the same value in grain needs a bank that will accept grain.
+
+<details class="transfer">
+  <summary>Why might two equally wealthy merchants face different outcomes?</summary>
+  <p>The bank can choose what it accepts as security. An asset that qualifies can support a loan today. The other merchant may have to wait for a sale or accept a lower price.</p>
+</details>

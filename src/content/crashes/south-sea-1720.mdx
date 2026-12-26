@@ -56,12 +56,14 @@ humanCost:
     source: 'Encyclopaedia Britannica, 11th edition, 1911, South Sea Bubble; Velde, Britain’s Debt Restructuring, 1717–22, 2025'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramSouthSea from '../../components/diagrams/DiagramSouthSea.astro';
 import series from '../../data/south-sea/series.json';
 
-A London subscriber has paid £20 towards a £100 share. Another £80 will fall due. If the market price drops to £40, selling the share after settling the subscription would still leave a £40 hole in the subscriber’s pocket.
+A London subscriber has paid £20 towards a £100 share. Another £80 will fall due. If the market price drops to £40, the subscriber needs another £40 beyond the sale proceeds to cover that last bill. The £20 deposit is already gone.
 
 The deposit was only the first payment. The rest of the obligation mattered when buyers vanished.
 
@@ -76,6 +78,10 @@ The company also lent against its own stock. That made it easier to buy shares a
 <DiagramSouthSea />
 
 Nearly three centuries later, <a href={storyUrl('/crashes/dot-com-2000/')}>internet companies</a> used their own shares to buy rivals. A falling price meant issuing more shares to pay the same purchase price.
+
+Separate two questions. Can you cover the next instalment? Will you recover everything you paid? Use the same £20 deposit and compare three sale prices after completing the purchase.
+
+<Decision kind="instalments" />
 
 ## Follow the turning points
 
@@ -121,6 +127,22 @@ Nearly three centuries later, <a href={storyUrl('/crashes/dot-com-2000/')}>inter
   </div>
 </div>
 
+<PriceComparison
+  series={series}
+  dates={['1720-06-24', '1720-12-01', '1721-03-01']}
+  title="South Sea shares · Reconstructed prices"
+  note="The December observation marks the end of the headline comparison. The next observation is lower still. An unpaid instalment could exceed the entire resale price."
+/>
+
 ## Who still had a claim?
 
 A debt conversion changed who received the government’s interest payments. Those payments survived the collapse in the market price. Parliament reorganised the company’s obligations and investigated the conduct of its directors. The company continued to administer debt long after the bubble burst.
+
+## Two claims on the same company
+
+A subscriber looks at the resale price. A former government creditor who took shares also cares about the income the company receives from the state. The market can mark down the shares while payments on the underlying debt continue.
+
+<details class="transfer">
+  <summary>Where is the range in which you receive cash today but lose overall?</summary>
+  <p>Between £80 and £100. The sale covers the final £80, but the surplus falls short of your original £20. At exactly £100 you recover both payments before fees.</p>
+</details>

@@ -58,12 +58,14 @@ humanCost:
     source: 'McQuerry, The Banking Sector Rescue in Mexico, Federal Reserve Bank of Atlanta Economic Review, Q3 1999; Domínguez, The 2000 National Elections in Mexico, Harvard ReVista, DRCLAS'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramMexico from '../../components/diagrams/DiagramMexico.astro';
 import series from '../../data/mexico/series.json';
 
-Two Mexican government bills mature on the same day. One promises a fixed sum in pesos. The other promises enough pesos to match a fixed number of dollars. When the peso weakens, only the second bill gets more expensive for the issuer.
+Imagine two Mexican government bills maturing on the same day. One promises a fixed sum in pesos. The other promises enough pesos to match a fixed number of dollars. When the peso weakens, only the second bill gets more expensive for the issuer.
 
 Mexico issued short-term bills called **tesobonos** with that dollar link. Try changing the exchange rate while keeping the dollar promise fixed.
 
@@ -78,6 +80,10 @@ That made it easier to attract buyers in a difficult year. It also put currency 
 <DiagramMexico />
 
 <a href={storyUrl('/episodes/german-credit-1931/')}>German banks in 1931</a> had also counted on foreign creditors renewing short loans. A factory could take years to earn the cash a creditor wanted that week.
+
+Even if the treasury can pay every peso it promised, investors may immediately want dollars. Imagine those dollars come from the central bank. For this example, hold the exchange rate steady and change only the share of investors who renew.
+
+<Decision kind="peso" />
 
 ## Follow the turning points
 
@@ -121,6 +127,23 @@ That made it easier to attract buyers in a difficult year. It also put currency 
   </div>
 </div>
 
+<PriceComparison
+  series={series}
+  dates={['1994-11-30', '1995-12-29', '1996-12-31']}
+  title="Dollar value of a peso · Month-end quotes"
+  note="Here we divide the starting exchange rate by each later rate. A falling bar means the peso buys fewer dollars. The headline starts in December rather than November."
+  inverse
+/>
+
 ## What did the rescue buy?
 
 External financing gave the government time to replace maturing bills. Households and businesses faced high interest rates and higher prices for imports. The 55% figure compares the peso’s dollar value on 19 December 1994 with its weakest 1995 month-end observation. The first of those dates falls between the monthly points on the chart.
+
+## The family budget
+
+A grocer pays $100 for imported supplies. At 3.50 pesos per dollar the invoice costs 350 pesos. At 7 it costs 700. If customers can spend only 350 pesos, the grocer must find cheaper supplies, cut the quantity or take a loss.
+
+<details class="transfer">
+  <summary>Would a longer deadline on government bills fix the grocer’s problem?</summary>
+  <p>It gives the treasury more time to find dollars. The grocer still needs 700 pesos at the new rate. A household recovery depends on what wages can buy after prices change.</p>
+</details>

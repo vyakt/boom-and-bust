@@ -7,9 +7,9 @@ tagline: 'How a strategy to limit losses added to the rush to sell'
 order: 8
 place: 'New York'
 stats:
-  - { value: '19 Oct', label: 'Black Monday in 1987' }
-  - { value: '−22.6%', label: 'One-day change in the Dow' }
-  - { value: '20 Oct', label: 'Federal Reserve signals liquidity support' }
+  - { value: '19 October 1987', label: 'The Dow falls 22.6% in one session' }
+  - { value: '20 October', label: 'The Federal Reserve signals support for lenders' }
+  - { value: 'January 1988', label: 'The presidential task force recommends coordinated trading pauses' }
 phases: [euphoria, distress, panic]
 loop:
   source: 'Institutional funds'
@@ -22,11 +22,9 @@ loop:
 humanCost:
   lede: >-
     The Brady task force measured the loss: almost $1.0 trillion off the value
-    of all outstanding US stocks in the four trading days to 19 October. Almost
-    none of it travelled. US unemployment averaged 6.2% in 1987, 5.5% in 1988
+    of all outstanding US stocks in the four trading days to 19 October. US unemployment averaged 6.2% in 1987, 5.5% in 1988
     and 5.3% in 1989, and the NBER dates the next recession from July 1990,
-    thirty-three months later. The toll that did land, landed on the securities
-    industry.
+    thirty-three months later. Employment in the securities industry fell even as national unemployment declined.
   tolls:
     - value: '−$1.0 trillion'
       label: 'off the value of all outstanding US stocks between the close on 13 October and the close on 19 October 1987; households held about $3.2 trillion of stock before the fall, directly and through mutual and pension funds'
@@ -54,12 +52,11 @@ humanCost:
       and recommended one coordinating regulator, unified clearing, margins made
       consistent across marketplaces, and circuit breaker mechanisms — price
       limits and coordinated trading halts — to protect the market system. The
-      circuit breakers are what stuck: the New York Stock Exchange now halts
-      trading when the S&P 500 falls 7%, 13% and 20%. No administration fell
-      over Black Monday.
+      circuit breakers are what stuck: exchanges adopted coordinated pauses to give buyers and sellers time to regroup.
     source: 'Report of the Presidential Task Force on Market Mechanisms, January 1988, conclusion; Bernhardt and Eckblad, Stock Market Crash of 1987, Federal Reserve History'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -69,9 +66,13 @@ The rule tells you how much to sell. It cannot tell you who will buy.
 
 <Scenario kind="orders" />
 
+At the starting settings, funds want to sell $35 million. Buyers offer to take $10 million at the last price. The remaining $25 million has no buyer **at that price**. To see what a lower bid changes, zoom in on a single stock.
+
+<Decision kind="orders" />
+
 ## How could insurance add to a decline?
 
-Portfolio insurance attempted to limit losses by reducing exposure as shares fell. Managers could sell stock index futures instead of selling each share individually. A large wave of futures sales could push futures prices below the value implied by the shares themselves.
+Portfolio insurance attempted to limit losses by reducing exposure as shares fell. A stock index tracks a basket of shares. A futures contract lets a manager agree on a price today for a settlement later. Selling these contracts can offset losses on the shares the fund holds. A large wave of futures sales could push futures prices below the value implied by the shares themselves.
 
 Traders trying to profit from the gap could buy futures and sell shares. That transmitted pressure from one market to the other. Delayed prices and overloaded trading systems made it difficult to know what a portfolio was worth.
 
@@ -79,8 +80,17 @@ Traders trying to profit from the gap could buy futures and sell shares. That tr
 
 In the <a href={storyUrl('/crashes/gfc-2008/')}>mortgage markets of 2008</a>, a lender could force a sale by asking for more collateral. Here the instruction to sell came from the investor’s own insurance strategy.
 
+## Payment deadlines
+
+Imagine the broker has bought shares for one client and sold others for a second client. The broker must send $1 million at noon. The matching payment arrives at four. Even a perfectly matched day leaves the broker short for four hours. Completing the exchange of cash and securities is called **settlement**.
+
 ## What kept the market functioning?
 
 The next morning the Federal Reserve said it was ready to provide liquidity. Banks extended credit to securities firms facing unusually large payments. Meeting those obligations allowed trades to settle even while prices remained uncertain.
 
 Exchanges later introduced coordinated trading pauses known as circuit breakers. A pause gives orders time to accumulate and participants a chance to check prices. It offers no guarantee about the price when trading resumes.
+
+<details class="transfer">
+  <summary>Would a trading pause alone raise the last price?</summary>
+  <p>Replay the same bids after a pause. The last 25 shares still sell at $96. The price improves only in the version where a new buyer arrives. A settlement loan addresses a separate problem. It helps the broker pay on time.</p>
+</details>

@@ -51,6 +51,8 @@ humanCost:
     source: 'Velde, What We Learn from a Sovereign Debt Restructuring in France in 1721, Federal Reserve Bank of Chicago, 2016; Britannica on John Law'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramMississippi from '../../components/diagrams/DiagramMississippi.astro';
@@ -71,6 +73,10 @@ Law’s bank supplied notes that could buy shares. When holders wanted to sell, 
 <DiagramMississippi />
 
 The promise to hand over an asset on demand resurfaced at <a href={storyUrl('/crashes/crypto-2022/')}>crypto exchanges in 2022</a>. Customers who saw a balance on a screen wanted to know whether the exchange still held their tokens.
+
+Stand on the other side of the counter. A shareholder wants to sell. The bank takes the shares and prints notes to pay the seller. Now watch what happens when the seller joins the queue for silver.
+
+<Decision kind="notes" />
 
 ## Follow the turning points
 
@@ -116,6 +122,23 @@ The promise to hand over an asset on demand resurfaced at <a href={storyUrl('/cr
   </div>
 </div>
 
+<PriceComparison
+  monthly
+  series={series}
+  dates={['1719-12-01', '1720-06-01', '1720-12-01']}
+  title="Mississippi shares · Reconstructed prices"
+  note="The shares lost about nine tenths of their quoted value in a year. The silver a note holder could collect depended on a separate promise."
+/>
+
 ## Why did the two promises fail together?
 
 The bank could issue notes to support a share price. It could not create silver or future tax receipts by doing so. Once people wanted to exchange both kinds of paper for other assets, a policy that helped departing shareholders added to the pressure on the bank.
+
+## The last person paid
+
+A baker accepts a note for bread on Monday. On Tuesday the flour merchant asks for silver. The baker now depends on the bank’s ability to pay, even without owning a single company share.
+
+<details class="transfer">
+  <summary>If the bank doubles the notes, must requests for silver double?</summary>
+  <p>Only if the same fraction comes back. With 2,000 livres outstanding, a quarter presented means 500 livres requested. Half presented means 1,000. Confidence matters alongside the quantity issued.</p>
+</details>

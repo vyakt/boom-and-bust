@@ -7,9 +7,9 @@ tagline: 'Two banking systems, two decisions about which debts to protect'
 order: 10
 place: 'Reykjavík & Dublin'
 stats:
-  - { value: 'September', label: 'Ireland announces a guarantee in 2008' }
-  - { value: 'October', label: 'Iceland intervenes in its largest banks' }
-  - { value: '3 banks', label: 'Major Icelandic banks split into old and new operations' }
+  - { value: 'September 2008', label: 'Ireland guarantees a wide range of bank debts' }
+  - { value: 'October 2008', label: 'Iceland intervenes in three major banks and separates domestic deposits from many foreign claims' }
+  - { value: '2010–11', label: 'Unemployment remains above pre-crisis levels in both countries' }
 phases: [displacement, boom, euphoria, panic]
 loop:
   source: 'International funding'
@@ -63,6 +63,7 @@ humanCost:
     source: 'The Reykjavík Grapevine, Ten Years Later: The Protests That Brought Down The Government, 30 January 2019; European Court of Human Rights, press release ECHR 357 (2017) on Haarde v. Iceland, 23 November 2017; Sigurður Einarsson and Others v. Iceland, application no. 39757/15, judgment of 4 June 2019, paragraphs 12–13; Houses of the Oireachtas members API, memberships live at the first sitting of the thirtieth Dáil on 14 June 2007 and of the thirty-first on 9 March 2011'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -82,8 +83,21 @@ Irish banks borrowed heavily in international markets and financed a domestic pr
 
 The <a href={storyUrl('/episodes/savings-and-loan/')}>US savings and loan cleanup</a> shows how a promise to protect depositors can leave taxpayers paying for losses on property loans.
 
+Start after the bank has sold its assets. The money still missing is much smaller than all the debts it originally promised to pay. The example below isolates who covers that gap. The figures are hypothetical.
+
+<Decision kind="guarantee" />
+
 ## Where did the losses go?
 
 In September 2008 Ireland guaranteed a wide range of liabilities at six domestic institutions. The government later supplied capital to banks as property losses grew. The cost of supporting the banks put pressure on Ireland’s own borrowing.
 
 In October Iceland placed its three largest banks under public control. New banks took over domestic deposits and selected assets. Many foreign claims remained with the old banks. The restructuring kept domestic payments working while creditors waited for recoveries. Households still faced a sharp currency depreciation and rising debt burdens.
+
+## Two tests of recovery
+
+For a family, the first test comes at the cash machine. For the treasury it comes when the government next needs to borrow. The same decision can restore access to deposits while leaving taxpayers with years of payments.
+
+<details class="transfer">
+  <summary>Can two countries protect deposits and still have different public bills?</summary>
+  <p>Yes. Compare the second and third choices. Both protect depositors. Covering bondholders as well adds another six percentage points of national output in this example. Recoveries from assets would also change the final cost.</p>
+</details>

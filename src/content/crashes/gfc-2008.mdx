@@ -58,6 +58,8 @@ humanCost:
       label: 'Iceland and Ireland, 2008'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramGfc from '../../components/diagrams/DiagramGfc.astro';
@@ -80,6 +82,10 @@ The danger was shared exposure. When prices fell across many cities, borrowers w
 <DiagramGfc />
 
 In <a href={storyUrl('/episodes/amsterdam-1763/')}>Amsterdam in 1763</a>, merchants faced a similar deadline. A merchant who wanted to wait for grain prices to recover still needed credit to pay the bills coming due.
+
+Return to the family that owes $180,000. The bank may never need to sell the home if the family keeps paying. Follow one monthly payment into a group of mortgages and see what a lost shift at work changes.
+
+<Decision kind="mortgage" />
 
 ## Follow the turning points
 
@@ -123,8 +129,25 @@ In <a href={storyUrl('/episodes/amsterdam-1763/')}>Amsterdam in 1763</a>, mercha
   </div>
 </div>
 
+<PriceComparison
+  monthly
+  series={series}
+  dates={['2006-07-01', '2012-02-01', '2012-12-01']}
+  title="US home prices · Monthly index"
+  note="Prices turned up during 2012. A family that bought near the peak could still owe more than it would receive in a sale."
+/>
+
 ## Why did the damage last for years?
 
 Emergency lending could give a bank time to sell assets. It could do little for a household that owed more than its home would fetch. A borrower who kept a job might continue making every payment. Losing that job could turn negative equity into foreclosure.
 
 The gap between the financial panic and the housing recovery is visible in the chart. The national home price index kept falling well after the events of September 2008 and reached its low in 2012.
+
+## The first loss
+
+Suppose the pool eventually loses $8,000 after selling a home and collecting what it can. One group of investors agreed to absorb the first $5,000 in exchange for a higher promised return. Another group has priority over them. These layers are called **tranches**.
+
+<details class="transfer">
+  <summary>How much reaches the priority investors as a loss?</summary>
+  <p>The first group loses $5,000 and the priority group loses $3,000. If several families lose jobs together, the same $5,000 cushion must absorb losses across the pool. It does not reset for each mortgage.</p>
+</details>

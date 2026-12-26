@@ -58,6 +58,8 @@ humanCost:
     source: 'Encyclopaedia Britannica, Japan — Political developments'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramJapan from '../../components/diagrams/DiagramJapan.astro';
@@ -78,6 +80,10 @@ Japanese banks also held shares in other companies. When share prices fell, gain
 <DiagramJapan />
 
 In the <a href={storyUrl('/crashes/gfc-2008/')}>US mortgage crisis</a>, lenders also counted on the resale value of property. By then a single home loan could help secure borrowing at several different firms.
+
+Now sit at the lending desk. You can wait for a customer’s fortunes to improve or collect what you can today. Meanwhile another customer wants to hire staff and needs a loan. Separate the cash you recover from the loss you have to record.
+
+<Decision kind="land" />
 
 ## Follow the turning points
 
@@ -122,6 +128,22 @@ In the <a href={storyUrl('/crashes/gfc-2008/')}>US mortgage crisis</a>, lenders 
   </div>
 </div>
 
+<PriceComparison
+  series={series}
+  dates={['1989-12-29', '2003-04-30', '2003-12-30']}
+  title="Nikkei 225 · Month-end closes"
+  note="After the rebound in 2003, shares were still worth less than a third of the starting level. This index tracks stocks. A lender would need a separate valuation for land."
+/>
+
 ## What was the cost of waiting?
 
 An extension could help a viable company through a difficult year. Repeated extensions could also keep money tied up in firms unable to repay. Banks with little capital left had less room to finance a new business, even one with good prospects.
+
+## The shop that never opens
+
+Imagine the bank has ¥50 million of capital before recognising a ¥40 million loss. The shop needs a ¥30 million loan. Even with cash in the till, the bank must decide how much more risk it can carry with only ¥10 million of capital left.
+
+<details class="transfer">
+  <summary>Would postponing the appraisal create another ¥40 million?</summary>
+  <p>The land would still fetch the same amount today. Waiting can help if the business earns enough to repay. Repeating the old appraisal by itself provides no money for the next borrower.</p>
+</details>

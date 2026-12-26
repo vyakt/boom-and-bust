@@ -8,8 +8,8 @@ order: 11
 place: 'Shenzhen & Beijing'
 stats:
   - { value: '2020', label: 'Borrowing limits introduced' }
-  - { value: '2021', label: 'Evergrande defaults on offshore debt' }
-  - { value: '2024', label: 'Hong Kong court orders liquidation' }
+  - { value: 'Late 2021', label: 'Evergrande defaults on offshore debt' }
+  - { value: 'January 2024', label: 'A Hong Kong court orders the parent company into liquidation' }
 phases: [displacement, boom, euphoria, distress]
 loop:
   source: 'Household savings'
@@ -59,6 +59,7 @@ humanCost:
     source: 'Freedom House, China Dissent Monitor, Issue 1: June–September 2022 and Issue 3: January–March 2023; NPR, Hong Kong court orders China’s Evergrande, which owes $300 billion, to liquidate, 29 January 2024'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -78,8 +79,21 @@ In 2020 officials introduced limits on borrowing for highly indebted developers.
 
 <a href={storyUrl('/crashes/tulip-mania/')}>Dutch tulip traders</a> also signed contracts for delivery months ahead. The buyers faced a different worry. What if the goods were worth less than the agreed price when they arrived?
 
+The developer runs several sites. A payment from your building can buy concrete for a different one. Compare the same budget under three allocations. The black marks show what each contractor needs.
+
+<Decision kind="presale" />
+
 ## Why did finishing apartments become a policy priority?
 
 Evergrande defaulted on offshore debt in late 2021. In 2022 some buyers threatened to withhold mortgage payments on stalled projects. In January 2024 a Hong Kong court ordered the liquidation of China Evergrande Group.
 
 An order against a parent company left practical questions at each building site. Who would pay contractors? Which projects had enough money to finish? Completing a home could help its buyer even if shareholders and lenders suffered losses.
+
+## The handover date
+
+Return to the family paying both rent and a mortgage. Suppose rent costs ¥3,000 a month. A six-month delay costs another ¥18,000 in rent even if the eventual selling price of the apartment never changes.
+
+<details class="transfer">
+  <summary>Which milestone removes that extra rent?</summary>
+  <p>The family can stop renting when it has a usable home and can move in. A court order or a repayment to a bondholder alone supplies no keys. Treat the dates above as milestones in an ongoing case.</p>
+</details>

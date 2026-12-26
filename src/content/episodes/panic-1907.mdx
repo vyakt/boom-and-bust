@@ -8,9 +8,9 @@ order: 5
 dataDir: "1907"
 place: 'New York'
 stats:
-  - { value: '$8m', label: 'Approximate withdrawals at Knickerbocker before suspension' }
-  - { value: '1908', label: 'National Monetary Commission established' }
-  - { value: '1913', label: 'Federal Reserve Act signed' }
+  - { value: '22 October 1907', label: 'Knickerbocker suspends payments after about $8 million in withdrawals' }
+  - { value: '1908', label: 'Knickerbocker reopens in March. Congress establishes the National Monetary Commission.' }
+  - { value: '1913', label: 'The Federal Reserve Act becomes law' }
 phases: [boom, distress, panic]
 loop:
   source: 'Depositors'
@@ -57,6 +57,7 @@ humanCost:
     source: 'Moen and Tallman, The Panic of 1907, Federal Reserve History, and its endnotes'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 import Chart from '../../components/Chart.astro';
@@ -79,6 +80,10 @@ Trust companies took deposits and made loans while holding smaller cash reserves
 
 Customers of <a href={storyUrl('/crashes/crypto-2022/')}>crypto exchanges in 2022</a> also rushed to withdraw funds. Their first question was whether the assets shown in their accounts were still there.
 
+Imagine you are the manager. A row of customers needs money before closing time. You have loans that will pay tomorrow. One banker offers to lend against them. Another offers to buy them outright at a discount.
+
+<Decision kind="run" />
+
 ## Who could supply cash fast enough?
 
 The United States had no central bank in 1907. J. P. Morgan and other bankers examined trust companies, organised loans and gathered funds to keep trading on the stock exchange going. The Treasury deposited government money with banks.
@@ -95,3 +100,12 @@ The rescue depended on hurried private decisions. Congress created the National 
   title="Dow Jones Industrial Average (NBER series), monthly, 1903–1912"
   source="NBER via FRED (M1109AUSM293NNBR)"
 />
+
+## At the back of the queue
+
+The first depositor gets a dollar for each dollar in the account. Each hurried sale of a good loan at a discount leaves fewer assets for the people still waiting. The fear of being last can give an otherwise patient saver a reason to run.
+
+<details class="transfer">
+  <summary>What if the loans eventually pay only $90,000?</summary>
+  <p>Borrowing $100,000 now leaves a $10,000 gap tomorrow. Selling outright for $100,000 passes that risk to the buyer. The rescue lender needs to know what the loans are worth as well as when they pay.</p>
+</details>

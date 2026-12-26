@@ -7,9 +7,9 @@ tagline: 'How unsold Buenos Aires bonds nearly brought down a London bank'
 order: 4
 place: 'Buenos Aires & London'
 stats:
-  - { value: '1880s', label: 'British capital finances Argentine infrastructure' }
-  - { value: 'November 1890', label: 'London rescue organised' }
-  - { value: '£17.1m', label: 'Size of the Baring guarantee fund' }
+  - { value: '1880s', label: 'British investors finance Argentine infrastructure' }
+  - { value: 'November 1890', label: 'London institutions organise a £17.1 million guarantee fund' }
+  - { value: '1891', label: 'More people leave Argentina than arrive' }
 phases: [displacement, boom, distress, panic]
 loop:
   source: 'British savings'
@@ -61,6 +61,7 @@ humanCost:
     source: 'Museo Casa Rosada, Secretaría General de la Presidencia de la Nación, Rendición del Parque; della Paolera and Taylor, Straining at the Anchor, 2001, chapter 3'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -80,8 +81,21 @@ As the paper peso weakened and public finances deteriorated, investors questione
 
 During the <a href={storyUrl('/crashes/gfc-2008/')}>US mortgage crisis</a>, the funding problem reached buyers of mortgage securities. What happened when lenders stopped accepting those securities as collateral?
 
+Take the bonds nobody bought. Keeping them requires cash today. Selling them can lock in a loss. Compare those two costs before asking why another bank might offer a guarantee.
+
+<Decision kind="underwriting" />
+
 ## What did a £17 million guarantee do?
 
 In November 1890 the Bank of England organised a group of financial institutions to guarantee losses on a winding down of the old firm. The guarantee was a contingent promise. It gave the organisers time to collect debts and sell assets without dumping them all on the market at once.
 
 A new limited company carried on banking business. The arrangement helped contain the panic in London. In Argentina, the contraction in credit and the slide in the currency continued to affect banks, workers and families.
+
+## The guarantor’s bill
+
+Suppose a group agrees to cover up to £200,000 in losses on the remaining bonds. If the bonds can be sold slowly at 90% of their original cost, the group would need to find £40,000. The rest of its promise goes unused.
+
+<details class="transfer">
+  <summary>Would a sale at 60% exhaust the guarantee?</summary>
+  <p>The loss on £400,000 would be £160,000. The guarantors would still have £40,000 of unused capacity. Neither amount tells us what a depositor in Argentina could withdraw.</p>
+</details>

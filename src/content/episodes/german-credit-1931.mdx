@@ -59,6 +59,7 @@ humanCost:
     source: 'Britannica on Brüning; German Bundestag election records; Doerr, Gissler, Peydró and Voth, Journal of Finance, 2022'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -78,8 +79,21 @@ Part of the money arriving in Germany took the form of short-term bank credits. 
 
 London’s <a href={storyUrl('/episodes/overend-gurney-1866/')}>Overend Gurney</a> had once made the timing problem even sharper. Its creditors could ask for their money back on demand.
 
+An end-of-week account can look healthy even when the bank misses a payment on Tuesday. Change the order in which the same money arrives and leaves. Assume the bank cannot borrow elsewhere.
+
+<Decision kind="renewal" />
+
 ## Why did the government close the banks?
 
 In May 1931 Austria’s Creditanstalt disclosed large losses. Pressure on German banks intensified as foreign funds left. Danatbank, already exposed to losses at the textile firm Nordwolle, failed in July.
 
 The government declared bank holidays and restricted foreign exchange transactions. A standstill agreement subsequently postponed repayment of short-term foreign credits. Both measures bought time, at the cost of interrupting access to money that firms needed to pay wages and suppliers.
+
+## The factory gate
+
+A manufacturer may be able to fill orders and still miss payday if its bank closes. A worker who needs groceries cannot spend the employer’s promise that money will arrive on Thursday.
+
+<details class="transfer">
+  <summary>When would the foreign lender have to wait to protect payroll?</summary>
+  <p>In the late-payment example the bank needs the factory’s Thursday transfer first. Moving the deadline only to Wednesday leaves the same cash shortage that day. A standstill changes the calendar of obligations.</p>
+</details>

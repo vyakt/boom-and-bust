@@ -57,6 +57,8 @@ humanCost:
     source: 'Jonung, Financial Crisis and Crisis Management in Sweden: Lessons for Today, ADBI Working Paper 165, 2009; Statistics Finland, StatFin table 13sw, party support in parliamentary elections'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramNordics from '../../components/diagrams/DiagramNordics.astro';
@@ -77,6 +79,10 @@ When rates rose or rental income fell, borrowers struggled to make payments. Sel
 <DiagramNordics />
 
 During the <a href={storyUrl('/crashes/gfc-2008/')}>US housing bust</a>, the same fall in collateral values reached investors who had never made a mortgage loan. They owned securities backed by thousands of them.
+
+With the starting settings, losses eat through the owners’ 8 million kronor and leave another 4 million to find. Keep the bad loans fixed. Change which claims the state promises to honour.
+
+<Decision kind="bank" />
 
 ## Follow the turning points
 
@@ -120,6 +126,23 @@ During the <a href={storyUrl('/crashes/gfc-2008/')}>US housing bust</a>, the sam
   </div>
 </div>
 
+<PriceComparison
+  monthly
+  series={series}
+  dates={['1989-08-01', '1992-10-01', '1996-12-01']}
+  title="Swedish shares · Monthly index"
+  note="Swedish shares passed the earlier high. To judge whether households had recovered across the region, compare jobs in Sweden and Finland below."
+/>
+
 ## Who did a guarantee protect?
 
 A promise to repay bank creditors could stop a rush to withdraw funds. Restoring a bank’s capital required a separate decision about losses, new investment and ownership. Sweden could protect creditors while requiring existing shareholders to absorb losses in rescued banks.
+
+## Paying for a fresh start
+
+A depositor wants to know whether a transfer will clear on Monday. A business wants to know whether the bank can make a new loan next month. A guarantee answers the first question. Rebuilding capital tackles the second.
+
+<details class="transfer">
+  <summary>If the state invests 10 million and later sells its shares for 7 million, what did the investment cost?</summary>
+  <p>The difference is 3 million before interest and dividends. Add any separate payouts under guarantees only once. Comparing rescue costs requires the sale proceeds as well as the original expenditure.</p>
+</details>

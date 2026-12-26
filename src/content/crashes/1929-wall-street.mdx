@@ -73,6 +73,8 @@ humanCost:
 ---
 
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import Diagram1929 from '../../components/diagrams/Diagram1929.astro';
@@ -93,6 +95,10 @@ During the 1920s, brokers themselves relied on loans that lenders could call in 
 <Diagram1929 />
 
 Nearly a century later, <a href={storyUrl('/crashes/crypto-2022/')}>crypto borrowers</a> faced a familiar choice when token prices fell. They could put up more collateral or watch a lender sell their holdings.
+
+The broker watches a ratio. Divide the cash you would keep after repaying the loan by the current value of the shares. The smallest ratio the broker will accept is the **maintenance margin**. Try a 10% rule on the same purchase.
+
+<Decision kind="margin" />
 
 ## Follow the turning points
 
@@ -136,6 +142,23 @@ Nearly a century later, <a href={storyUrl('/crashes/crypto-2022/')}>crypto borro
   </div>
 </div>
 
+<PriceComparison
+  monthly
+  series={series}
+  dates={['1929-09-01', '1932-06-01', '1935-12-01']}
+  title="Dow Jones · Monthly observations"
+  note="The index more than tripled from June 1932 to December 1935. It still stood below half the September 1929 observation. The headline uses daily closes."
+/>
+
 ## Why did the crash outlast October?
 
 The October break and the Great Depression unfolded on different clocks. Bank failures intensified in 1930 and 1931. Depositors lost access to savings, businesses lost lenders, and falling prices made fixed debts harder to repay. A stock chart captures only one part of that contraction.
+
+## The cost of a second fall
+
+Suppose you meet the first call by paying $35 when your shares are worth $850. Your debt drops to $765. A neighbour who used their last dollar to do the same thing has no cushion left. The next fall can turn both of you into sellers at once.
+
+<details class="transfer">
+  <summary>What happens if the shares now fall to $800?</summary>
+  <p>Your stake is $800 less $765, or $35. The required stake is $80. The broker asks for another $45. Paying the first call kept the position open, so you still bear the next fall.</p>
+</details>

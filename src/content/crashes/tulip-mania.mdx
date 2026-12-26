@@ -54,6 +54,8 @@ humanCost:
     source: 'Goldgar, Tulip mania: the classic story of a Dutch financial bubble is mostly wrong, The Conversation, 2018; Goldgar, Tulipmania, 2007'
 ---
 import { url as storyUrl } from '../../lib/url';
+import PriceComparison from '../../components/PriceComparison.astro';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import Chart from '../../components/Chart.astro';
 import DiagramTulip from '../../components/diagrams/DiagramTulip.astro';
@@ -74,6 +76,10 @@ The winter trade also reached common varieties. A buyer hoping to resell a contr
 <DiagramTulip />
 
 For <a href={storyUrl('/episodes/china-property-2021/')}>buyers of unfinished apartments in China</a>, the order of payment and delivery mattered in a different way. Mortgage payments could begin before the buyer had a home to move into.
+
+Follow the grower as well as the buyer. Keep the quoted price fixed at 20 guilders. The grower starts with a bulb and a promise. Look at the cash in the till under three possible outcomes.
+
+<Decision kind="bulb" />
 
 ## Follow the turning points
 
@@ -118,6 +124,22 @@ For <a href={storyUrl('/episodes/china-property-2021/')}>buyers of unfinished ap
   </div>
 </div>
 
+<PriceComparison
+  series={series}
+  dates={['1637-02-05', '1637-02-09', '1637-05-01']}
+  title="Bulb contracts · Reconstructed index"
+  note="Just four days separate the first two observations. The gap to May contains no further observations in this series. The path between those dates is uncertain."
+/>
+
 ## Did a whole economy collapse?
 
 The reconstructed price index falls by roughly 94%. That measures quoted prices for a sample of contracts. It tells us little about how many people paid those prices, how many contracts were settled or how much money changed hands. A severe loss for a grower could coexist with a functioning Dutch banking system.
+
+## Reading a list of prices
+
+Imagine finding ten agreements at 100 guilders each in an archive. The recorded promises add up to 1,000 guilders. To estimate actual losses you would also need to know which buyers paid, which settled and who kept the bulbs.
+
+<details class="transfer">
+  <summary>Could a surviving agreement prove that 100 guilders changed hands?</summary>
+  <p>It establishes the agreed terms. A receipt, a later settlement or evidence of delivery would tell you more about the outcome. A reconstructed price curve cannot answer that question for every buyer.</p>
+</details>

@@ -64,6 +64,7 @@ humanCost:
     source: 'Bank of England, The demise of Overend Gurney, Quarterly Bulletin 2016 Q2, quoting Bagehot, Lombard Street, 1873; Survey of London, volumes 43 and 44, The Isle of Dogs: Introduction'
 ---
 import { url as storyUrl } from '../../lib/url';
+import Decision from '../../components/Decision.astro';
 import Scenario from '../../components/Scenario.astro';
 import LoopDiagram from '../../components/LoopDiagram.astro';
 
@@ -83,8 +84,21 @@ The firm converted into a limited company in 1865. New shareholders supplied cap
 
 A generation later, <a href={storyUrl('/episodes/barings-1890/')}>Baring Brothers</a> ran short of cash for a different reason. The firm had committed to buying bonds that it could no longer sell to investors.
 
+Before lending emergency cash, open the ledger. Who will pay the firm on Friday? Try three possible collections, including the amount that just covers the new loan.
+
+<Decision kind="discount" />
+
 ## Why let Overend fail and lend to its rivals?
 
 The Bank of England declined to rescue Overend after examining its position. On 10 May 1866 the firm suspended payments. The next day, remembered as Black Friday, creditors pressed other London houses for cash.
 
 Emergency lending to other firms helped them meet withdrawals. The distinction mattered to Walter Bagehot, who later argued that a central bank should make ample credit available against good security during a panic. A loan can bridge a delay in payment. It cannot make a bad asset worth its original price.
+
+## Credit reaches the shipyard
+
+Return to the manufacturer with wages due on Friday. If nobody will buy its customer’s bill, a completed order can sit on the books as a profit while the pay envelopes remain empty.
+
+<details class="transfer">
+  <summary>Which fact would make a new lender hesitate?</summary>
+  <p>A late payment can be bridged if a reliable customer will pay in full. A customer unable to pay at all leaves a permanent hole. The signature on the bill matters as much as its date.</p>
+</details>

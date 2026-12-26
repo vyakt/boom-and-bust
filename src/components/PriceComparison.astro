@@ -1,0 +1,42 @@
+---
+interface Props {
+  series: {date:string; value:number}[];
+  dates: string[];
+  title: string;
+  note: string;
+  inverse?: boolean;
+  monthly?: boolean;
+}
+const {series,dates,title,note,inverse,monthly} = Astro.props;
+const points = dates.map(date=>{
+  const point = series.find(p=>p.date===date);
+  if (!point || point.value<=0) throw new Error('Missing comparison observation on '+date);
+  return point;
+});
+const levels = points.map(p=>100*(inverse ? points[0].value/p.value : p.value/points[0].value));
+const peak = Math.max(...levels);
+const dateLabel = (d:string)=>new Date(d+'T00:00Z').toLocaleDateString('en-GB',{day:monthly ? undefined : 'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+---
+<figure class="compare">
+  <figcaption>{title}</figcaption>
+  <small>From the chart above · First observation = 100</small>
+  {points.map((point,i)=>
+    <div class="reading">
+      <time datetime={monthly ? point.date.slice(0,7) : point.date}>{dateLabel(point.date)}</time>
+      <span aria-hidden="true"><i style={{width:(levels[i]/peak*100)+'%'}} /></span>
+      <strong>{levels[i].toFixed(1)}</strong>
+    </div>
+  )}
+  <p>{note}</p>
+</figure>
+<style>
+  .compare { margin:1.5rem 0; font-variant-numeric:tabular-nums; }
+  figcaption { font:700 1.3rem var(--font-display); }
+  small { display:block; margin:.35rem 0 .75rem; color:var(--ink-soft); }
+  .reading { display:grid; grid-template-columns:6.7rem 1fr 3.2rem; align-items:center; gap:.5rem; font-size:.95rem; margin:.5rem 0; }
+  span { background:var(--ink-faint); }
+  i { display:block; background:var(--forest); height:.75rem; }
+  .reading:first-of-type i { background:var(--brass); }
+  strong { text-align:right; }
+  .compare p { margin:.85rem 0; line-height:1.45; font-size:1rem; }
+</style>
