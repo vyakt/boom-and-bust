@@ -1,0 +1,57 @@
+---
+interface Props { kind: 'rent' | 'peg' }
+const rent = Astro.props.kind === 'rent';
+const id = Astro.props.kind;
+---
+<figure class="ledger" data-ledger={id}>
+  <figcaption class="eyebrow">{rent ? 'Bangkok · Monthly rent' : 'Central bank · Dollar reserves'}</figcaption>
+  <div class="scene">
+    <div class:list={['units', { tower: rent }]} aria-hidden="true">
+      {Array.from({length: 10}, (_, i) => <i class:list={{empty: i >= (rent ? 8 : 6)}} />)}
+    </div>
+    <div>
+      <label for={id}>{rent ? 'Rented floors' : 'Dollars buyers want'}</label>
+      <strong data-value>{rent ? '8 of 10' : '$4 million'}</strong>
+      <input hidden id={id} type="range" min="0" max={rent ? 10 : 12} value={rent ? 8 : 4} />
+      <output for={id}>{rent ? '฿800,000 in rent covers the payment exactly.' : '$6 million left in reserve.'}</output>
+    </div>
+  </div>
+  <small>{rent ? 'Each green floor earns ฿100,000. The loan payment is ฿800,000 a month. Other costs are excluded.' : 'Each green block is $1 million. The bank starts with $10 million and sells dollars at ฿25 each. No new dollars come in.'} Illustrative figures.</small>
+</figure>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-ledger]')) {
+    const slider = panel.querySelector('input')!;
+    const rent = panel.dataset.ledger === 'rent';
+    const fmt = (v: number) => '฿' + v.toLocaleString('en-US');
+    function update() {
+      const n = slider.valueAsNumber;
+      const label = rent ? n + ' of 10' : '$' + n + ' million';
+      slider.setAttribute('aria-valuetext', label);
+      panel.querySelector('[data-value]')!.textContent = label;
+      panel.querySelectorAll('i').forEach((unit, i) => unit.classList.toggle('empty', i >= (rent ? n : 10 - n)));
+      const balance = (n - 8) * 100000;
+      panel.querySelector('output')!.value = rent
+        ? fmt(n * 100000) + ' in rent' + (balance === 0 ? ' covers the payment exactly.' :
+          '. ' + fmt(Math.abs(balance)) + (balance < 0 ? ' short.' : ' left after payment.'))
+        : n > 10 ? 'Reserves exhausted. Buyers still want $' + (n - 10) + ' million at this rate.'
+        : '$' + (10 - n) + ' million left in reserve. The bank receives ' + fmt(25 * n) + ' million.';
+    }
+    slider.hidden = false;
+    slider.addEventListener('input', update);
+    update();
+  }
+</script>
+<style>
+  .ledger {margin:1.5rem 0; padding:1.2rem 0; border-block:1px solid var(--brass)}
+  .scene {display:grid;grid-template-columns:28% 1fr;gap:7%;align-items:center;margin:1rem 0}
+  .units {display:grid;gap:4px;grid-template-columns:repeat(2,1fr);align-self:center}
+  .tower {grid-template-columns:1fr;padding:6px;background:var(--ink);border-bottom:5px solid var(--brass)}
+  i {background:var(--forest);height:1.55rem;border:1px solid var(--ink-soft)}
+  .tower i {height:.85rem;background-image:repeating-linear-gradient(90deg,transparent 0 18%,var(--paper) 18% 20%)}
+  i.empty {background-color:var(--parchment);background-image:repeating-linear-gradient(135deg,transparent 0 5px,#bda985 5px 6px)}
+  strong,output,small {display:block;line-height:1.4}
+  strong {font:700 1.65rem var(--font-display);color:var(--forest)}
+  input {width:100%;accent-color:var(--oxblood);height:40px;margin:0}
+  output {min-height:4.2em;font-variant-numeric:tabular-nums}
+  small {color:var(--ink-soft)}
+</style>

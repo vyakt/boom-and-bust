@@ -15,45 +15,31 @@ phases:
   - { name: panic, from: '1997-11-01', to: '1998-01-31', step: 4 }
 humanCost:
   lede: >-
-    On the World Bank’s calculation, urban poverty in South Korea more than
-    doubled between 1997 and 1998, from 8.6% to 19.2%, while the urban standard
-    of living fell 21.6%; in Indonesia the share of the population below the
-    national poverty line went from 11.0% to 19.9%. Independent reconstructions
-    of the Indonesian household data put the peak far higher. Thailand, where the
-    crisis began, came off comparatively lightly.
+    Imagine a shop that buys imported parts. Its supplier still charges the same
+    dollars per part. The owner now needs more local currency to pay for each one.
+    A price rise hurts customers. Cutting shifts hurts workers.
   tolls:
     - value: '15% → 33%'
-      label: 'Indonesia’s poverty rate from the onset of the crisis in mid-1997 to its peak late in 1998 — a rise of 18 percentage points, or about 36 million more people below the line; it was back near 15% by the end of 1999'
+      label: 'Estimated poverty rate in Indonesia from mid-1997 to late 1998. It returned to about 15% by late 1999.'
       source: 'Suryahadi, Sumarto and Pritchett, The Evolution of Poverty during the Crisis in Indonesia, SMERU Research Institute working paper, revised March 2003, abstract'
     - value: '2.6% → 6.8%'
-      label: 'South Korea’s unemployment rate, 1997 and 1998 yearly averages — 556,000 people out of work, then 1,463,000'
+      label: 'Unemployment in South Korea, 1997 to 1998. Almost 1.5 million people were out of work in 1998.'
       source: 'Se-Il Park, The Labor Market Policy and Social Safety Net in Korea: After the 1997 Crisis, Brookings appendix, Table 1-1, on National Statistical Office data'
     - value: '11.0% → 12.9%'
-      label: 'Thailand’s nationally defined poverty rate, 1997 to 1998, on the World Bank’s mid-1999 calculation; incomes fell 13.6%, but the crash there mainly hit the urban middle classes, still a small share of the population'
+      label: 'Share of people below Thailand’s national poverty line, 1997 to 1998.'
       source: 'Congressional Research Service, Asian Financial Crisis and Recovery: Status and Implications for U.S. Interests, RL30517, 6 April 2000'
   vignette:
     text: >-
-      In mid-May 1998, as the rupiah fell, mobs in Jakarta and other cities looted
-      and burned commercial districts, and the ethnic Chinese community was a
-      particular target of the violence. Government sources put the death toll at
-      499, many of them looters trapped in burning stores; the National Human
-      Rights Commission said it had received a report listing 1,188 deaths. The
-      joint fact-finding team the government convened in July verified 85 reports
-      of violence against women, including 66 rapes, the majority of the victims
-      Sino-Indonesian, and said the number was probably higher because witnesses
-      and victims had been intimidated.
+      In May 1998, mobs attacked shops and homes in Jakarta and other Indonesian
+      cities. Ethnic Chinese residents were singled out. A government inquiry
+      documented sexual violence against women and warned that intimidation
+      had kept survivors from coming forward.
     source: 'US Department of State, 1998 Country Reports on Human Rights Practices: Indonesia, 26 February 1999'
   aftermath:
     text: >-
-      Suharto had been in power since 1967. After the Trisakti shootings, the
-      riots, and the huge student demonstrations at the parliament complex that
-      began on 18 May, he resigned on 21 May 1998; his hand-picked vice-president, B.J.
-      Habibie, set in motion the elections of June 1999, the first open ones since
-      1955. Thailand’s crisis had already forced out Prime Minister Chavalit
-      Yongchaiyudh in November 1997 and tipped the balance towards a new
-      constitution, the sixteenth since 1932. In Korea it boosted the campaign of
-      Kim Dae Jung, whose election that December was widely read as strengthening
-      democratisation.
+      In Indonesia, student protests grew after the shootings at Trisakti University.
+      President Suharto resigned on 21 May 1998. His successor, B. J. Habibie,
+      oversaw parliamentary elections in June 1999.
     source: 'US Department of State, 1998 Country Reports on Human Rights Practices: Indonesia; US Department of State, 1997 Country Reports on Human Rights Practices: Thailand, 30 January 1998; Congressional Research Service, Asian Financial Crisis and Recovery, RL30517, 2000; CRS, Indonesia: May 1998 Political Crisis and Implications for U.S. Policy, 98-468F, 18 May 1998'
 ---
 import Chart from '../../components/Chart.astro';
@@ -62,43 +48,87 @@ import DiagramAsia from '../../components/diagrams/DiagramAsia.astro';
 import series from '../../data/asia/series.json';
 import { url as storyUrl } from '../../lib/url';
 
-Imagine you own an office building in Bangkok. Your tenants pay rent in baht.
-You owe a bank one million US dollars. On 30 June 1997, you could have bought
-those dollars for **25.15 million baht**.
+import BahtTrade from '../../components/BahtTrade.astro';
+import AsiaLedger from '../../components/AsiaLedger.astro';
+import AsiaRecovery from '../../components/AsiaRecovery.astro';
+import HumanCost from '../../components/HumanCost.astro';
 
-Two days later, Thailand stopped defending the baht’s exchange rate. By the end
-of January, buying the same million dollars took **53.1 million baht**.
-Where could you find another 27.95 million when your tenants still paid the same rent?
+**The Asian financial crisis began in Thailand in 1997.** Banks and businesses
+had borrowed dollars that lenders suddenly wanted back. When Thailand let the
+baht fall, those debts became harder to pay. Lenders began pulling money out
+of other East Asian economies too.
+
+## The Asian economic miracle
+
+Imagine Bangkok in the early 1990s. Exports are growing. Firms are hiring.
+You see a queue of businesses looking for offices. You decide to build a tower.
+
+Foreign banks see an opportunity too. Years of rapid growth across East Asia
+have made lending here look attractive. In 1993, Thailand opens a new channel
+for local banks to borrow abroad and lend to businesses like yours.
+
+## The attraction of cheap dollars
+
+Your bank offers a lower interest rate if you borrow in dollars. For years,
+a dollar has cost about 25 baht. You take the loan, exchange the dollars for
+baht and pay your builders.
+
+Your tenants pay rent in **baht**. Your bank wants **dollars**.
+What happens if the price of a dollar changes?
 
 <BahtLoan />
 
-Try paying half the loan from dollar income, as an exporter might.
-The extra baht you need in January falls to just under 14 million. An office
-landlord collecting only baht had no such protection unless they had arranged
-it in advance, for example by agreeing on a price for future dollars.
+Keep the loan at $1 million. Move from June 1997 to January 1998.
+Buying the dollars now costs **฿27.95 million more**. This is a **currency mismatch**.
 
-## How a cheap loan became a trap
+Choose **Half** under dollar income. An exporter who already has half the
+dollars needs just ฿13.975 million extra. Your office tenants still pay in baht.
 
-For years a dollar cost about 25 baht. Thailand’s central bank kept the baht
-close to a basket of currencies dominated by the dollar. That arrangement,
-called a **peg**, made it tempting to take the lower interest rate on a dollar
-loan and assume the exchange rate would hold.
+## The currency peg
 
-A developer could borrow abroad, exchange the dollars for baht and pay local
-builders. Two problems were hidden in that transaction.
+Why did the old rate look so dependable? The Bank of Thailand kept the baht
+close to a basket of currencies dominated by the dollar. Economists call
+this a **peg**.
 
-- **The currency mismatch.** A fall in the baht raised the cost of repaying the dollar loan. The rent contract still promised the same number of baht.
-- **The timing mismatch.** Rent would come in over years. A short loan might fall due before the first tenant moved in. The developer would need a lender willing to renew it.
+When buyers wanted more dollars than sellers offered at that price, the
+central bank sold dollars from its savings, called **reserves**.
+Try pushing demand past $10 million.
 
-Banks could face the same squeeze. A bank that borrowed dollars for six months
-and lent the money out for five years had to keep finding new funding, even
-when every customer paid on time.
+<AsiaLedger kind="peg" />
 
-## The months the peg gave way
+The central bank can issue baht. It cannot print dollars. Once reserves run
+out, it needs another source of dollars to keep the peg.
 
-Follow the price of one dollar. A rising line means a weaker baht.
-The [Federal Reserve series](https://fred.stlouisfed.org/series/DEXTHUS)
-shows the last available quote each month in this chart.
+## The property bubble
+
+Back in Bangkok, rising building prices encouraged more lending. Banks expected
+to recover unpaid loans by selling the buildings. But what if several
+banks needed to sell empty towers at once?
+
+Export growth stalled in 1996. The property market weakened.
+Try reducing occupancy from eight floors to six.
+
+<AsiaLedger kind="rent" />
+
+You now need another ฿200,000 each month, even at the old exchange rate.
+Your bank has a deadline too. If it borrowed for six months to lend to you
+for five years, it must renew its own loan long before yours ends.
+That is a **timing mismatch**.
+
+## The speculative attack
+
+A trader bets the baht will fall. Borrow baht, buy dollars, then sell the
+dollars later to repay the loan. Try moving the sale price below ฿25.
+
+<BahtTrade />
+
+The same fall that hurts the landlord helps the trader. When many traders
+sell borrowed baht together, the central bank spends reserves faster.
+
+## The collapse of the baht
+
+On 2 July 1997, Thailand let the baht float. Buyers and sellers could now
+move the exchange rate. Follow the price of a dollar up the chart.
 
 <div class="scrolly asia-timeline">
   <div class="scrolly-figure">
@@ -113,55 +143,86 @@ shows the last available quote each month in this chart.
   </div>
   <div class="scrolly-steps">
     <div class="step" data-step="0">
-      <h3>1993–95 · Dollars arrive</h3>
-      <p>Thailand opened the Bangkok International Banking Facility in 1993. Banks could borrow abroad and lend to Thai businesses. The steady exchange rate made the cost of repayment look predictable.</p>
+      <h3>Dollars arrive · 1993–95</h3>
+      <p>Banks use the new Bangkok International Banking Facility to borrow abroad. A dollar stays near ฿25.</p>
     </div>
     <div class="step" data-step="1">
-      <h3>1996 · The warning signs</h3>
-      <p>Export growth stalled and the property market weakened. A lender counting on a sale of the building to recover a bad loan now had to ask what a buyer would actually pay.</p>
+      <h3>Warning signs · 1996</h3>
+      <p>Exports stall. Empty offices make lenders question the value of the buildings behind their loans.</p>
     </div>
     <div class="step" data-step="2">
       <h3>Early 1997 · Defending the peg</h3>
-      <p>As investors sold baht, the Bank of Thailand sold dollars and bought baht. It also promised to deliver dollars later. Those promises tied up reserves that might otherwise have been available in an emergency.</p>
+      <p>The central bank sells dollars today and promises more for later. Those promises tie up part of its reserves.</p>
     </div>
     <div class="step" data-step="3">
-      <h3>2 July 1997 · The float</h3>
-      <p>Thailand allowed the market to set the exchange rate. By the end of July, a dollar cost 32.30 baht. In a single month our landlord’s repayment bill had risen by 7.15 million baht.</p>
+      <h3>The float · 2 July 1997</h3>
+      <p>By the end of July a dollar costs ฿32.30. You need another ฿7.15 million to repay the loan.</p>
     </div>
     <div class="step" data-step="4">
       <h3>January 1998 · The bill comes due</h3>
-      <p>At 53.10 baht per dollar, the landlord needed 111% more baht than in June. By June 1998, the rate had recovered to 42.15. A borrower whose bank demanded payment in January could hardly wait for that recovery.</p>
+      <p>A dollar costs ฿53.10. By June it falls to ฿42.15. Can you persuade the bank to wait?</p>
     </div>
   </div>
 </div>
 
-## Why did trouble in Bangkok reach Seoul?
+A dollar went from ฿25.15 to ฿53.10. That is a **111% rise**.
+Look the other way and a baht went from 3.98 to 1.88 US cents.
+That is the **53% fall** at the top of this page.
 
-A lender who had just seen a seemingly stable exchange rate collapse in
-Thailand had good reason to check the rest of its loans. Which borrowers
-needed dollars soon? Which banks had enough dollars on hand?
+## Financial contagion
 
-When several lenders decided to take their money back at once, their
-caution made the shortage worse. Borrowers rushed to buy dollars, putting
-more pressure on local currencies. Economists call this transmission of
-financial stress across borders **contagion**.
+A foreign bank sees losses in Bangkok. Before renewing a loan in Seoul,
+it asks how many dollars the Korean bank has on hand. Other lenders ask
+the same question. Each wants repayment before the others.
+
+The rush to collect makes the shortage worse. This spread of financial
+stress across borders is called **contagion**.
 
 <DiagramAsia />
 
-## Why a 53% fall could more than double the bill
+Malaysia also saw its currency, the ringgit, weaken. Falling property
+prices made it harder for banks to recover money from bad loans.
 
-The answer depends on which currency you start with. One baht bought
-about 3.98 US cents in June 1997 and just 1.88 cents in January 1998.
-It had lost about 53% of its dollar value. Looking the other way, the
-price of a dollar rose from 25.15 to 53.10 baht, a 111% increase.
+## The IMF intervention
 
-For the landlord, the cost of buying dollars could swallow the rent.
-For the bank, a missed payment meant less cash to repay its own creditors.
-That feedback between a falling currency and a weakened banking system
-helps explain why the crisis reached people who had never borrowed a dollar.
+The International Monetary Fund (IMF), other institutions and governments
+mobilised [about $118 billion](https://www.federalreservehistory.org/essays/asian-financial-crisis/)
+for Thailand, Indonesia and South Korea. The loans bought time to rebuild
+reserves. In return, governments agreed to repair weak banks.
 
-Two other crises show how each risk can surface separately. In
-<a href={storyUrl('/crashes/mexico-1994/')}>Mexico in 1994</a>, the government
+The argument was over how to stop the panic. Higher interest rates could
+persuade investors to keep money in the country. But imagine renewing your
+building loan at a higher rate with six floors rented. A policy meant to
+protect the currency could push more borrowers into default.
+
+As the recession deepened, governments relaxed budget targets.
+Rates came down as currencies stabilised.
+
+<HumanCost {...frontmatter.humanCost} />
+
+## The road to recovery
+
+In South Korea, foreign banks agreed to extend repayment deadlines.
+Thailand cut rates as the baht steadied. Malaysia restricted some transfers
+of money abroad and set up agencies to buy bad loans and rebuild bank capital.
+In Indonesia, political unrest delayed the return of confidence.
+
+<AsiaRecovery />
+
+Did all four economies recover in 1999? Imagine Indonesia produced 100 units
+in 1997. After a 13.1% fall it produced 86.9. Growing 0.8% from there took
+it to **87.6 units**. Production was rising again, but the loss was still large.
+
+## Lessons from the crisis
+
+Before financing another building, ask three questions.
+
+- **Currency.** Can the rent buy enough dollars if the baht falls?
+- **Timing.** Can you pay on time if the bank refuses to renew the loan?
+- **Income.** How many floors can sit empty before you miss a payment?
+
+Consider
+<a href={storyUrl('/crashes/mexico-1994/')}>Mexico in 1994</a>. The government
 faced a surge in the peso cost of dollar-linked debt. In
 <a href={storyUrl('/episodes/panic-1907/')}>New York in 1907</a>, depositors
 wanted cash faster than trust companies could sell their assets.
@@ -174,5 +235,8 @@ wanted cash faster than trust companies could sell their assets.
     <li>The change in the baht’s dollar value is 25.15 ÷ 53.10 − 1. The change in the baht cost of a dollar is 53.10 ÷ 25.15 − 1.</li>
     <li><a href="https://www.elibrary.imf.org/display/book/9781451965476/ch007.xml">IMF research on Asian credit markets</a> describes Bangkok’s offshore banking facility and the flow of foreign loans into real estate.</li>
     <li><a href="https://www.imf.org/external/pubs/ft/op/op178/op178.pdf">IMF review of the three crisis programs</a> covers reserve commitments, funding pressures and the policy response.</li>
+    <li><a href="https://www.elibrary.imf.org/view/journals/002/1999/085/article-A001-en.xml">IMF country report on Malaysia</a> covers the ringgit and bank restructuring.</li>
+    <li><a href="https://www.elibrary.imf.org/display/book/9781557759368/ch002.xml">World Economic Outlook, May 2000</a> compares recovery policies across East Asia.</li>
+    <li><a href="https://api.worldbank.org/v2/country/THA;IDN;KOR;MYS/indicator/NY.GDP.MKTP.KD.ZG?date=1998:1999&amp;format=json">World Bank growth data</a> rounded to one decimal. Indonesia’s example uses 100 × 0.869 × 1.008.</li>
   </ul>
 </details>

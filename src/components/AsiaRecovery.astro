@@ -1,0 +1,37 @@
+---
+// World Development Indicators, NY.GDP.MKTP.KD.ZG, rounded to one decimal place.
+const rows = [
+  ['South Korea', -4.9, 11.6],
+  ['Malaysia', -7.4, 6.1],
+  ['Thailand', -7.6, 4.6],
+  ['Indonesia', -13.1, 0.8],
+] as const;
+---
+<figure>
+  <figcaption>Annual change in real GDP</figcaption>
+  <div class="labels"><span>1998 · Fall</span><span>1999 · Growth</span></div>
+  {rows.map(([country, fall, rise]) => (
+    <div class="row">
+      <strong>{country}</strong>
+      <div class="plot">
+        <span>−{Math.abs(fall)}%<i style={{width: -fall * 5 + '%'}} /></span>
+        <span><i style={{width: rise * 5 + '%'}} />+{rise}%</span>
+      </div>
+    </div>
+  ))}
+  <small>Source · <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=KR-MY-TH-ID">World Bank</a>. Each year compares output with the previous year, after adjusting for prices.</small>
+</figure>
+<style>
+  figure {margin:1.6rem 0;font-variant-numeric:tabular-nums}
+  figcaption {font:700 1.3rem var(--font-display);margin-bottom:.6rem}
+  .labels,.plot {display:grid;grid-template-columns:1fr 1fr}
+  .labels {color:var(--ink-soft);font-size:.95rem;gap:1rem}
+  .labels span:first-child {text-align:right}
+  .row {border-top:1px solid var(--ink-faint);padding:.5rem 0}
+  strong {display:block;text-align:center;font-size:1rem}
+  .plot span {display:flex;align-items:center;gap:.35rem;font-size:.95rem;font-weight:600;color:var(--forest)}
+  .plot span:first-child {justify-content:end;color:var(--oxblood);border-right:1px solid var(--ink)}
+  i {height:.85rem;background:currentColor;flex:none}
+  small {display:block;line-height:1.4;margin-top:.6rem;color:var(--ink-soft)}
+  @media(max-width:400px){.plot span {font-size:.82rem;gap:.2rem}}
+</style>

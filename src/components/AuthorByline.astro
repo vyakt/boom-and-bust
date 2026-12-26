@@ -1,0 +1,26 @@
+---
+import { author } from '../lib/author';
+import { url } from '../lib/url';
+---
+<a class="byline" rel="author" href={author.url}>
+  <span class="portrait" aria-hidden="true"
+    style={{ backgroundImage: `url("${author.url}.png?size=56"), url("${url('/arun-ayyar.jpg')}")` }} />
+  <span>{author.name}<small>@{author.url.split('/').pop()}</small></span>
+</a>
+
+<style>
+  .byline {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.35rem;
+    text-align: left;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  :global(.episode) .byline { margin: 1.2rem auto 0; }
+  .byline:hover { text-decoration: underline; }
+  .byline small { display: block; font-size: .75rem; font-weight: 400; color: var(--ink-soft); }
+  .portrait { width: 28px; height: 28px; background-size: cover; border-radius: 50%; }
+</style>

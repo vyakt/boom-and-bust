@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import AuthorByline from '../../components/AuthorByline.astro';
 import ShareStory from '../../components/ShareStory.astro';
 import StoryLinks from '../../components/StoryLinks.astro';
 import HumanCost from '../../components/HumanCost.astro';
@@ -27,6 +28,7 @@ const next = idx < all.length - 1 ? all[idx + 1] : undefined;
       <p class="eyebrow">Episode · {entry.data.years} · {entry.data.place}</p>
       <h1>{entry.data.title}</h1>
       <p class="tagline">{entry.data.tagline}</p>
+      <AuthorByline />
       <ShareStory title={entry.data.searchTitle} />
     </header>
 

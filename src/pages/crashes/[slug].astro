@@ -7,6 +7,7 @@ import HumanCost from '../../components/HumanCost.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import Base from '../../layouts/Base.astro';
 import type { Point } from '../../lib/chart';
+import AuthorByline from '../../components/AuthorByline.astro';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -34,6 +35,7 @@ const fpSeries = entry.data.dataDir
       <p class="eyebrow">Crash Nº {entry.data.order} · {entry.data.years}</p>
       <h1>{entry.data.title}</h1>
       <p class="tagline">{entry.data.tagline}</p>
+      <AuthorByline />
       <p class="hero-stat">
         <span class="stat-value">{entry.data.stat.value}</span>
         <span class="stat-label">{entry.data.stat.label}</span>
@@ -43,7 +45,7 @@ const fpSeries = entry.data.dataDir
     </header>
     <div class="prose flagship-body">
       <Content />
-      {entry.data.humanCost && (
+      {entry.id !== 'asia-1997' && entry.data.humanCost && (
         <HumanCost
           lede={entry.data.humanCost.lede}
           tolls={entry.data.humanCost.tolls}

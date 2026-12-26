@@ -15,7 +15,7 @@ const home = canonical.href === root.href;
 const pageTitle = home ? title : title + ' · Boom & Bust';
 const slug = canonical.pathname.slice(root.pathname.length).replace(/\/$/, '').replaceAll('/', '-') || 'index';
 const image = new URL(url('/social/' + slug + '.png'), root);
-const author = { '@type': 'Person', name: 'Arun Ayyar', url: 'https://github.com/oldmonkABA' };
+import { author } from '../lib/author';
 const entity = {
   '@type': article ? 'Article' : home ? 'CollectionPage' : slug === 'about' ? 'AboutPage' : 'WebPage',
   name: title, description, url: canonical.href, image: image.href, author,

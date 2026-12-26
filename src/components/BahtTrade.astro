@@ -1,0 +1,42 @@
+<figure>
+  <figcaption class="eyebrow">A trader’s bet · Illustrative rates</figcaption>
+  <div class="exchange">
+    <span>Borrow<b>฿25,000</b></span>→<span>Buy at ฿25<b>$1,000</b></span>→<span>Sell for<b id="sale">฿32,000</b></span>
+  </div>
+  <label for="sell-rate">Baht per dollar at sale <strong id="quote">32</strong></label>
+  <input hidden type="range" min="18" max="32" value="32" id="sell-rate" />
+  <div class="axis" aria-hidden="true"><i></i></div>
+  <output for="sell-rate">฿7,000 gain after repayment</output>
+  <small>Before interest and fees. At ฿25, the exchange pays nothing toward interest.</small>
+</figure>
+<script>
+  const rate = document.querySelector<HTMLInputElement>('#sell-rate')!;
+  const box = rate.closest('figure')!;
+  const amount = (n: number) => '฿' + (n * 1000).toLocaleString('en-US');
+  rate.hidden = false;
+  rate.addEventListener('input', () => {
+    const price = rate.valueAsNumber;
+    const gain = price - 25;
+    box.querySelector('#sale')!.textContent = amount(price);
+    box.querySelector('#quote')!.textContent = String(price);
+    const bar = box.querySelector('i')!;
+    bar.style.width = Math.abs(gain) / 14 * 100 + '%';
+    bar.style.transform = gain < 0 ? 'translateX(-100%)' : '';
+    bar.style.background = gain < 0 ? 'var(--oxblood)' : 'var(--forest)';
+    box.querySelector('output')!.value = gain === 0 ? 'Break-even before interest' :
+      amount(Math.abs(gain)) + (gain < 0 ? ' loss' : ' gain') + ' after repayment';
+  });
+</script>
+<style>
+  figure {margin:1.5rem 0;border-block:1px solid var(--brass);padding:1rem 0}
+  .exchange {display:flex;justify-content:space-between;align-items:center;text-align:center;font-size:.95rem;margin-bottom:1.3rem}
+  b {display:block;font:700 clamp(1.05rem,4vw,1.45rem) var(--font-display)}
+  strong {float:right}
+  input {width:100%;margin:0;height:36px;accent-color:var(--ink)}
+  .axis {background:var(--ink-faint);position:relative;height:1rem}
+  .axis::after {content:'';position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid}
+  i {display:block;margin-left:50%;width:50%;height:100%;background:var(--forest)}
+  output,small {display:block;line-height:1.4}
+  output {text-align:center;font-weight:700;margin:1rem 0}
+  small {color:var(--ink-soft)}
+</style>
