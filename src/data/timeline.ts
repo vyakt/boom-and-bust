@@ -34,4 +34,5 @@ export const TIMELINE: TimelineEntry[] = [
   { years: "2008–11", title: "Iceland & Ireland", slug: "iceland-ireland-2008", tier: 2, country: "Iceland & Ireland", place: "Reykjavík", coords: [-21.94, 64.15], blurb: "Two governments faced banks much larger than their economies. Which debts would they protect?" },
   { years: "2015–", title: "China’s Real Estate Long Squeeze", slug: "china-property-2021", tier: 2, country: "China", place: "Shenzhen", coords: [114.06, 22.54], blurb: "Buyers started paying mortgages before their apartments were built. Then the money for construction ran short." },
   { years: "2018–22", title: "The Crypto Mania", slug: "crypto-2022", dataDir: "crypto", tier: 1, country: "Global", place: "Nassau", coords: [-77.34, 25.06], blurb: "Falling token prices exposed risky loans. Withdrawal demands tested whether exchanges still held their customers’ assets." },
+  { years: "2019", title: "The US Repo Crisis", slug: "repo-2019", tier: 2, country: "United States", place: "New York", coords: [-74.01, 40.71], blurb: "Dealers had Treasury bonds to pledge. Why did the cost of borrowing cash against them more than double overnight?" },
 ];

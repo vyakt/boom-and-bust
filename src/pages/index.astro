@@ -1,11 +1,12 @@
 ---
+import { TIMELINE } from '../data/timeline';
 import Explore from '../components/Explore.astro';
 import MapTour from '../components/MapTour.astro';
 import PhaseStrip from '../components/PhaseStrip.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 ---
-<Base title="Boom & Bust — A Visual History of Financial Crashes" description="Explore 22 financial crises on a globe and timeline, from Dutch tulip contracts to the crypto crash. Follow the money and see who bore the losses.">
+<Base title="Boom & Bust — A Visual History of Financial Crashes" description={`Explore ${TIMELINE.length} financial crises on a globe and timeline, from Dutch tulip contracts to the crypto crash. Follow the money and see who bore the losses.`}>
   <section class="hub-hero parchment">
     <p class="eyebrow">1636 – 2022 · After Kindleberger</p>
     <h1>Boom &amp; Bust</h1>

@@ -16,7 +16,7 @@ const land = feature(land110 as any, (land110 as any).objects.land) as any;
 const projection = geoNaturalEarth1().fitSize([W, H], land);
 const landPath = geoPath(projection)(land)!;
 
-// Cluster offsets for markers sharing a city (e.g. New York appears four times)
+// Cluster offsets for markers sharing a city (e.g. New York appears five times)
 const RING: Array<[number, number]> = [[0, 0], [12, -8], [12, 8], [-12, 8], [-12, -8], [24, 0]];
 const seen = new Map<string, number>();
 const points = TIMELINE.map((t) => {
@@ -54,7 +54,7 @@ const firstYear = TIMELINE[0].years;
     </div>
     <canvas hidden aria-hidden="true"></canvas>
     <div class="flat-map">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="World map of 22 financial crises, 1636 to 2022">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`World map of ${TIMELINE.length} financial crises, 1636 to 2022`}>
       <path class="land" d={landPath} />
       {points.map((p, i) => (
         <g

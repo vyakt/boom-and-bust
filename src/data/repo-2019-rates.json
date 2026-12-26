@@ -1,0 +1,8 @@
+[
+  {"date": "2019-09-13", "sofr": 2.2, "p99": 2.4, "effr": 2.14, "targetLow": 2.0, "targetHigh": 2.25},
+  {"date": "2019-09-16", "sofr": 2.43, "p99": 4.6, "effr": 2.25, "targetLow": 2.0, "targetHigh": 2.25},
+  {"date": "2019-09-17", "sofr": 5.25, "p99": 9.0, "effr": 2.3, "targetLow": 2.0, "targetHigh": 2.25},
+  {"date": "2019-09-18", "sofr": 2.55, "p99": 5.0, "effr": 2.25, "targetLow": 2.0, "targetHigh": 2.25},
+  {"date": "2019-09-19", "sofr": 1.95, "p99": 2.5, "effr": 1.9, "targetLow": 1.75, "targetHigh": 2.0},
+  {"date": "2019-09-20", "sofr": 1.86, "p99": 2.08, "effr": 1.9, "targetLow": 1.75, "targetHigh": 2.0}
+]

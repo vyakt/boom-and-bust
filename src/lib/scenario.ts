@@ -12,6 +12,17 @@ type Example = [
   deficit: string,
 ];
 export const examples = {
+  repo: [
+    'How much cash is missing?',
+    'Lenders normally offer $100 million. Dealers usually need $80 million. Reduce the cash available and raise the amount dealers need. Hold the quoted rate fixed.',
+    ['Cash withdrawn by lenders', 20, 100],
+    ['Increase in dealer demand', 25, 100],
+    'million USD',
+    'Cash offered',
+    'Cash requested',
+    'Cash left',
+    'Funding gap',
+  ],
   mortgage: [
     'How much of the house do you own?',
     'Buy a $200,000 house with a down payment and a fixed mortgage. Compare a sale today with the unpaid principal, ignoring fees, interest and repayments.',
@@ -248,6 +259,8 @@ export type Scenario = keyof typeof examples;
 
 export function amounts(kind: Scenario, a: number, b: number): [number, number] {
   switch (kind) {
+    case 'repo':
+      return [100 - a, (100 + b) * 80 / 100];
     case 'mortgage':
       return [2000 * (100 - b), 2000 * (100 - a)];
     case 'margin':

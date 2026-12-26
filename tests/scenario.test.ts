@@ -24,7 +24,7 @@ test('each crisis has its own model, sources and links to two different stories'
     expect(new Set([t.slug, ...ids]).size).toBe(3);
     for (const id of ids) expect(TIMELINE.some((entry) => entry.slug === id)).toBe(true);
   }
-  expect(kinds.size).toBe(21);
+  expect(kinds.size).toBe(Object.keys(examples).length);
 });
 
 test('scenarios stay finite and nonnegative across the available inputs', () => {

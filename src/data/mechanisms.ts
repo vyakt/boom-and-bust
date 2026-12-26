@@ -44,4 +44,6 @@ export const mechanisms: Record<string, string> = {
     'Developers used advance payments to expand. A drop in new sales left less cash to complete homes already promised to earlier buyers.',
   'crypto-2022':
     'Falling token values could force borrowers to sell collateral. Withdrawals then exposed a separate risk at firms that had diverted customer assets.',
+  'repo-2019':
+    'Tax payments drained reserves as dealers needed cash for newly issued Treasuries. Pressure spread from secured borrowing into the federal funds market.',
 };

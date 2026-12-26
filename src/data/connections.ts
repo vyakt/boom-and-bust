@@ -250,4 +250,15 @@ export const connections: Record<string, Guide> = {
       ['panic-1907', 'Why customers rush to withdraw when they doubt a custodian.'],
     ],
   },
+  'repo-2019': {
+    sources: [
+      ['Federal Reserve · What happened in money markets in September 2019?', 'https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html'],
+      ['New York Fed · How overnight reference rates are calculated', 'https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates'],
+      ['Federal Reserve · October 2019 policy implementation statement', 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm'],
+    ],
+    related: [
+      ['panic-1907', 'A trust company has valuable loans but needs cash before the doors close.'],
+      ['gfc-2008', 'What happens when lenders also doubt the value of the collateral?'],
+    ],
+  },
 };

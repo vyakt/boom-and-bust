@@ -1,0 +1,110 @@
+---
+import rates from '../data/repo-2019-rates.json';
+import { repoInterest } from '../lib/repo';
+const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const date = (iso:string) => new Date(iso+'T00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',timeZone:'UTC'});
+const selected = rates.find(r=>r.date==='2019-09-17')!;
+const metrics = [['sofr','SOFR'],['p99','99th percentile'],['effr','Fed funds']] as const;
+---
+<figure id="repo-rates">
+  <figcaption>Overnight rates · September 2019</figcaption>
+  <div class="legend">{metrics.map(([key,label])=><span><i class={key}></i>{label}</span>)}</div>
+  <div class="plot">
+    {rates.map(r=><div class="day">
+      <div class="bars" aria-hidden="true">
+        <b>{r.sofr.toFixed(2)}%</b>
+        {metrics.map(([key])=><i class={key} style={{height:r[key]*10+'%'}} />)}
+      </div>
+      <button type="button" disabled data-date={r.date} aria-pressed={r===selected} aria-label={date(r.date)+' September 2019'}>{date(r.date)}</button>
+    </div>)}
+  </div>
+  <div class="controls" hidden>
+    <label>Cash borrowed
+      <select>
+        {[1,10,100,500].map(n=><option selected={n===100} value={n*1e6}>${n} million</option>)}
+      </select>
+    </label>
+    <label>Annual rate
+      <select><option value="sofr">SOFR</option><option value="p99">99th percentile</option></select>
+    </label>
+  </div>
+  <noscript><p>One day on $100 million at Tuesday’s SOFR. Open the daily table for all six dates.</p></noscript>
+  <div class="receipt" aria-live="polite" aria-atomic="true">
+    <div data-quote>17 September · 5.25% a year</div>
+    <strong data-cost>{money.format(repoInterest(1e8,selected.sofr))}</strong> for one day
+    <div data-total>Repurchase price {money.format(1e8+repoInterest(1e8,selected.sofr))}</div>
+    <div data-funds>Fed funds 2.30% · Target 2.00–2.25%</div>
+  </div>
+  <small>Labels above the bars show SOFR. The example uses one day for every quote. A Friday trade running to Monday would accrue three days of interest.</small>
+  <details>
+    <summary>Daily rates and calculation</summary>
+    <table>
+      <caption>Annual percentages by effective date</caption>
+      <thead><tr><th>Sep</th><th>SOFR</th><th>99th</th><th>Fed funds</th><th>Target</th></tr></thead>
+      <tbody>{rates.map(r=><tr><th scope="row">{r.date.slice(-2)}</th>
+        {metrics.map(([key])=><td>{r[key].toFixed(2)}</td>)}
+        <td>{r.targetLow.toFixed(2)}–{r.targetHigh.toFixed(2)}</td></tr>)}</tbody>
+    </table>
+    <p>Multiply the cash borrowed by the annual rate as a decimal and divide by 360. At 5.25%, $100 million × 0.0525 ÷ 360 gives $14,583.33. Add the cash borrowed to get the repurchase price.</p>
+  </details>
+  <small>Source · Federal Reserve Bank of New York,
+    <a href="https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2019-09-13&amp;endDate=2019-09-20">SOFR</a> and
+    <a href="https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2019-09-13&amp;endDate=2019-09-20">federal funds data</a>.
+  </small>
+</figure>
+<script>
+  import rates from '../data/repo-2019-rates.json';
+  import { repoInterest } from '../lib/repo';
+  const panel=document.querySelector<HTMLElement>('#repo-rates')!;
+  const [cash,benchmark]=panel.querySelectorAll('select');
+  const buttons=panel.querySelectorAll('button');
+  const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  const set=(key:string,value:string)=>{panel.querySelector('[data-'+key+']')!.textContent=value};
+  function update(){
+    const row=rates.find(r=>r.date===panel.querySelector<HTMLButtonElement>('[aria-pressed=true]')!.dataset.date)!;
+    const rate=benchmark.value==='p99'?row.p99:row.sofr;
+    const amount=Number(cash.value);
+    const cost=repoInterest(amount,rate);
+    set('quote',row.date.slice(-2)+' September · '+rate.toFixed(2)+'% a year');
+    set('cost',money.format(cost));
+    set('total','Repurchase price '+money.format(amount+cost));
+    set('funds','Fed funds '+row.effr.toFixed(2)+'% · Target '+row.targetLow.toFixed(2)+'–'+row.targetHigh.toFixed(2)+'%');
+  }
+  buttons.forEach(btn=>{
+    btn.disabled=false;
+    btn.addEventListener('click',()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      update();
+    });
+  });
+  panel.addEventListener('change',update);
+  panel.querySelector<HTMLElement>('.controls')!.hidden=false;
+  update();
+</script>
+<style>
+  figure { margin:1.75rem 0; border-block:1px solid var(--brass); padding:1rem 0; font-variant-numeric:tabular-nums; }
+  figcaption {font:700 1.35rem var(--font-display)}
+  .legend,.controls:not([hidden]) {display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:1rem 0; font-size:.94rem}
+  i {display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem}
+  .sofr {background:var(--forest)}
+  .p99 {background:repeating-linear-gradient(135deg,#ead2a7 0 3px,#956e2b 3px 5px)}
+  .effr {background:var(--oxblood)}
+  .plot {display:grid;grid-template-columns:repeat(6,1fr)}
+  .bars {display:flex;align-items:end;justify-content:center;gap:3%;position:relative;height:10rem;margin-top:1.6rem;background:linear-gradient(var(--ink-faint) 1px,transparent 1px) 0 0/100% 20%;border-bottom:1px solid var(--ink)}
+  b {position:absolute;top:-1.7rem;font-size:clamp(.75rem,3vw,1rem);color:var(--forest)}
+  .bars i {width:22%;margin:0}
+  button,select {min-height:44px;color:var(--ink);font:inherit;background:transparent;cursor:pointer}
+  button {border:0;width:100%;padding:.1rem;font-size:.95rem}
+  button[aria-pressed=true] {background:var(--forest);color:white}
+  .day:has([aria-pressed=true]) .bars {background-color:var(--parchment)}
+  label {flex:1;min-width:9rem}
+  select {display:block;width:100%;border:1px solid var(--forest);padding:.3rem}
+  .receipt {border-left:3px solid var(--forest);padding:.7rem 1rem;background:var(--parchment);line-height:1.5;margin:1rem 0}
+  strong {font:700 clamp(1.5rem,5vw,2.1rem) var(--font-display);color:var(--oxblood)}
+  [data-funds] {font-size:.93rem;margin-top:.6rem;border-top:1px solid var(--brass);padding-top:.5rem}
+  small {display:block;line-height:1.45}
+  details {margin:.7rem 0}
+  table {width:100%;font-size:clamp(.78rem,3vw,1rem);text-align:right;border-collapse:collapse;margin:.6rem 0}
+  th,td {border-bottom:1px solid var(--ink-faint);padding:.2rem}
+  @media(max-width:430px){button{font-size:.83rem;max-width:3rem;line-height:1.15}.day{text-align:center}}
+</style>

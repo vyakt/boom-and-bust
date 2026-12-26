@@ -24,6 +24,21 @@ const choice = (label: string, values: number[], result: string, why: string): C
 });
 
 export const decisions: Record<Scenario, Decision> = {
+  repo: {
+    title: 'A loan for one night',
+    question: 'A dealer needs $100 million each morning. Private lenders supply $80 million. Follow the same dealer across two days. Ignore interest here so you can track just the principal.',
+    chart: 'split',
+    unit: '$ million of funding needed',
+    labels: ['Private lenders', 'Fed repo', 'Still to find'],
+    choices: [
+      choice('Before', [80, 0, 20], '$20 million short',
+        'The dealer has securities to pledge. At the offered rate, private lenders have no more cash to spare.'),
+      choice('Fed lends', [80, 20, 0], 'Today’s payments clear',
+        'The Fed supplies the remaining $20 million against securities. The dealer agrees to buy them back tomorrow.'),
+      choice('Loan expires', [80, 0, 20], 'The gap returns',
+        'When the repo unwinds, the dealer repays $20 million. With private funding unchanged, a new loan or an asset sale is needed.'),
+    ],
+  },
   orders: {
     title: 'Inside the order book',
     question:

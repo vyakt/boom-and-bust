@@ -1,0 +1,120 @@
+---
+title: 'The US Repo Crisis'
+searchTitle: 'Why US Repo Rates Spiked in September 2019'
+searchDescription: 'Follow a $100 million overnight Treasury repo. Compare daily funding rates and see why tax payments, Treasury settlement and scarce cash brought in the Fed.'
+years: 'September 2019'
+tagline: 'How the cost of borrowing against US Treasuries more than doubled overnight'
+order: 12
+place: 'New York'
+stats:
+  - { value: '16 September', label: 'Corporate tax payments and Treasury settlement coincide.' }
+  - { value: '17 September', label: 'SOFR reaches 5.25%. The New York Fed supplies about $53 billion in overnight funds.' }
+  - { value: '11 October', label: 'The Fed announces Treasury bill purchases to maintain ample reserves.' }
+phases: [distress]
+loop:
+  source: 'Today'
+  sourceNote: 'You deliver Treasuries to a cash lender.'
+  intermediary: 'In return'
+  intermediaryNote: 'The lender sends you $100 million.'
+  asset: 'Tomorrow'
+  assetNote: 'You pay $100 million plus interest and get your Treasuries back.'
+  caption: 'The two sides agree on both prices today. The difference is the cost of borrowing.'
+humanCost:
+  lede: >-
+    Traders had to find cash before their firms settled payments. A dealer who had locked in
+    a sale price could still lose the profit on the trade if financing became
+    expensive overnight.
+  tolls:
+    - value: '$7,833.33'
+      label: 'Extra interest for one day on a hypothetical $100 million repo at Tuesday’s SOFR compared with Monday’s rate. Actual deals varied.'
+      source: 'New York Fed, SOFR effective 16 and 17 September 2019. Annual rate difference of 2.82 percentage points divided by 360.'
+    - value: '9.00%'
+      label: 'Annualised rate at the 99th percentile of SOFR transaction volume on 17 September. The median was 5.25%.'
+      source: 'New York Fed, Secured Overnight Financing Rate, 17 September 2019.'
+  aftermath:
+    text: >-
+      An overnight repo unwinds the next day. In October the Fed also decided
+      to buy short-term Treasury bills outright. Those purchases left reserves
+      in the banking system beyond the next morning. The Fed described the
+      decision as a way to carry out its existing interest rate policy.
+    source: 'Federal Reserve Board, Statement Regarding Monetary Policy Implementation, 11 October 2019.'
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import RepoRates from '../../components/RepoRates.astro';
+
+It’s Monday, 16 September 2019. You trade US government bonds in New York.
+You have a buyer lined up for tomorrow. The seller wants **$100 million today**.
+
+You could sell the bonds to a money market fund and promise to buy them
+back tomorrow for a little more. The fund earns interest. You get the cash
+in time to pay the seller.
+
+That deal is a **repurchase agreement**, usually called a **repo**.
+
+<LoopDiagram {...frontmatter.loop} />
+
+At Monday’s benchmark rate, the overnight loan costs **$6,750**.
+If your buyer delays and you need to borrow again on Tuesday, the same
+amount costs **$14,583.33** for one more day. What changed?
+
+## Monday’s cash squeeze
+
+Banks keep balances at the Federal Reserve to settle payments with one
+another. Those balances are called **reserves**. The US Treasury also has
+an account at the Fed.
+
+- **Tax day.** Companies paid quarterly taxes. As banks sent payments to the Treasury, money moved out of bank reserves.
+- **Bond delivery.** Buyers had to pay for $54 billion of newly issued Treasury debt. Dealers needed cash to finance the bonds they took home.
+
+Across 13 and 16 September, reserves fell by about **$120 billion**.
+The bond settlement was one contributor to that decline. Adding the two
+figures would count part of the movement twice.
+
+<Scenario kind="repo" />
+
+Try setting both sliders to zero. Then move them one at a time.
+The first changes the cash lenders offer. The second changes how much
+dealers need. The gap can widen from either side.
+
+## Tuesday’s rate spike
+
+Banks still held about $1.34 trillion in reserves. Why didn’t they lend
+more? A bank expecting large outgoing payments may keep a buffer even
+when a dealer offers attractive interest. The Fed’s researchers also
+found that dealers in one large part of the market kept borrowing from
+much the same group of lenders, even during the spike. The relative importance of these constraints remains uncertain.
+
+The **Secured Overnight Financing Rate (SOFR)** measures the cost of
+borrowing overnight against Treasury securities. Sort the trades by rate
+and count dollars. SOFR is the rate at the halfway mark. The 99th percentile
+shows what borrowing cost near the expensive end.
+
+Choose **Mon 16**, then **Tue 17**. Keep the amount at $100 million.
+Switch to the 99th percentile to see what a dealer near that end paid.
+
+<RepoRates />
+
+The **federal funds rate** tracks a different market where institutions
+borrow overnight without pledging securities. On Tuesday the effective rate
+reached 2.30%. The Fed wanted it between 2.00% and 2.25%. The squeeze had
+spilled beyond the market for Treasury loans.
+
+## The Fed’s offer
+
+On Tuesday morning, the New York Fed offered to lend up to **$75 billion**
+overnight against eligible securities. Dealers took about **$53 billion**.
+The Fed credited reserves to the banks that settled those trades.
+
+<Decision kind="repo" />
+
+The New York Fed offered overnight funding again on Wednesday, Thursday
+and Friday. SOFR fell to 2.55% on Wednesday. The federal funds target
+range also moved down on Thursday, so the week’s later rates reflect
+a different policy setting.
+
+<details class="transfer">
+  <summary>Would a dealer who owns twice as many Treasury bonds always have enough cash?</summary>
+  <p>Only if a buyer or lender can deliver the money in time. A bond can be easy to value while the cash needed to finance it is scarce. Start with the funding deadline, then ask who can lend before it arrives.</p>
+</details>

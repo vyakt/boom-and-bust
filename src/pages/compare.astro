@@ -14,10 +14,11 @@ const pairs=[
   ['dot-com-2000','crypto-2022','Dot-com & crypto'],
   ['mexico-1994','asia-1997','Peso & baht'],
   ['panic-1907','overend-gurney-1866','Two bank runs'],
+  ['panic-1907','repo-2019','Cash shortages'],
 ];
 ---
 <ExplorePage title="Compare Financial Crises Side by Side" heading="Compare two crises"
-  description="Compare any two of 22 crises by borrowing, price declines and human costs, from Dutch tulip contracts to the 2008 financial crisis and crypto."
+  description={`Compare any two of ${TIMELINE.length} crises by borrowing, price declines and human costs, from Dutch tulip contracts to the 2008 financial crisis and crypto.`}
   intro="Choose two stories. Follow the money, measure the fall and see who bore the losses.">
   <div class="choices" hidden>
     {pairs.map(([a,b,label])=><button data-pair={a+','+b}>{label}</button>)}
@@ -45,7 +46,7 @@ const pairs=[
           {points?<Decline series={points} code={data.dataDir!} />:
           <><p>{t.blurb}</p><small>No price series available for this episode.</small></>}
         </section>
-        <section><h3>How losses spread</h3><p>{mechanisms[entry.id]}</p></section>
+        <section><h3>{entry.id === 'repo-2019' ? 'How pressure spread' : 'How losses spread'}</h3><p>{mechanisms[entry.id]}</p></section>
         <section><h3>What it cost</h3><strong>{toll.value}</strong>
           <p>{toll.label}</p>
           <details><summary>Source</summary>{toll.source}</details>
