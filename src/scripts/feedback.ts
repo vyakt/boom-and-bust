@@ -254,6 +254,7 @@ export function mountFeedback() {
     turn = 0;
     returns = 0;
     pause();
+    historyFor(selected);
     frame = initialFrame(start);
     base = initialFrame(start);
     el('signal').textContent = focus
@@ -269,9 +270,18 @@ export function mountFeedback() {
     draw();
     paint();
   }
+  function historyFor(index: number) {
+    const edge = links[index];
+    el('history-link').textContent = title(edge.from) + ' → ' + title(edge.to);
+    for (const item of el('precedents').querySelectorAll<HTMLDetailsElement>('[data-record]')) {
+      item.hidden = !item.dataset.record!.split(' ').includes(key(edge));
+      item.open = false;
+    }
+  }
   function inspect(i: number) {
     pause();
     selected = i;
+    historyFor(i);
     el('stage').textContent = links[i].verb + ' · ' + links[i].weight.toFixed(2) + '× assumed weight';
     showLink(i);
     paint();
@@ -298,6 +308,9 @@ export function mountFeedback() {
     }),
   );
   edges.forEach((g, i) => action(g, () => inspect(i)));
+  el('precedents').addEventListener('toggle', (event) => {
+    if ((event.target as HTMLDetailsElement).open) pause();
+  }, true);
   document.querySelectorAll<HTMLButtonElement>('[data-ref]').forEach(
     (b, i) =>
       (b.onclick = () => {

@@ -1,5 +1,6 @@
 ---
 import AuthorByline from './AuthorByline.astro';
+import Precedents from './Precedents.astro';
 import {url} from '../lib/url';
 import {loops,links,nodes,ids,title} from '../lib/feedback';
 const { home = false } = Astro.props;
@@ -60,6 +61,7 @@ const entry = loops[0];
             <h2 id="headline">{title(entry.path[0])}</h2>
             <p id="explanation">{entry.hook}</p>
             <a id="source" href="https://www.bis.org/publications/aer-2026_1.pdf" target="_blank" rel="noopener">Read the source ↗</a>
+            <Precedents />
           </section>
           <section>
             <div class="kicker">Pressure at the starting node</div>

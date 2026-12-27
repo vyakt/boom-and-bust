@@ -12,7 +12,7 @@ const us = [
   {us.map(({date,title,month,days,rates,from,to,why,source,credit,experiment,tab},idx)=>{
     const lo=Math.min(...rates),hi=Math.max(...rates);
     const positions=rates.map((v,i)=>[17+i*25,91-77*(v-lo)/(hi-lo)]);
-    return <section class:list={{april:idx===1}}>
+    return <section id={idx===0?"dash":"treasuries"} class:list={{april:idx===1}}>
       <div class="eyebrow">{date}</div>
       <h3>{title}</h3>
       <strong>+{Math.round(100*(rates[to]-rates[from]))} basis points</strong>
@@ -33,7 +33,7 @@ const us = [
       <button data-case={tab}>{experiment} →</button>
     </section>
   })}
-  <section class="uk">
+  <section id="gilts" class="uk">
     <div class="eyebrow">September 2022</div>
     <h3>The UK gilt crisis</h3>
     <strong>+140 basis points</strong>

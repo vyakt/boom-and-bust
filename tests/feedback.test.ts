@@ -57,3 +57,8 @@ test('supplier funding and bank credit can each bring stress back to the lab', (
   expect(run('ai', 3, 1).returns).toBeCloseTo(bankOnly.returns + supplierOnly.returns);
   expect(run('ai', 3, 1, ['banks-ai', 'supplier-ai']).returns).toBe(0);
 });
+
+import { precedents } from '../src/data/precedents';
+test('every graph link has a historical comparison and every comparison points to real links', () => {
+  expect(new Set(precedents.flatMap((item) => item.edges))).toEqual(new Set(links.map(key)));
+});
