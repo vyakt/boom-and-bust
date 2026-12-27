@@ -1,0 +1,65 @@
+---
+title: The IL&FS Funding Crisis
+searchTitle: The IL&FS Funding Crisis · 2018
+searchDescription: "Why IL&FS defaults shook Indian lenders in 2018. Refinance a road with toll income, then see how a retreat by debt funds can reach other borrowers."
+years: '2018'
+tagline: Can a road collect tolls for decades and still miss Friday’s payment?
+order: 22
+place: Mumbai
+stats:
+- value: '2018'
+  label: Defaults at IL&FS group companies unsettle debt investors.
+- value: 1 October 2018
+  label: A new board takes charge after government intervention.
+- value: June 2019
+  label: A default at DHFL renews stress among non-bank lenders.
+phases:
+- distress
+- panic
+loop:
+  source: Infrastructure group
+  sourceNote: Needs a new loan
+  intermediary: Debt fund
+  intermediaryNote: Reconsiders lending
+  asset: Other finance firms
+  assetNote: Also struggle to renew debt
+  caption: Infrastructure Leasing & Financial Services and its group companies financed long projects. Defaults
+    in 2018 made investors question the quality of other non-bank borrowers. A lender could refuse fresh credit
+    long before it knew what the old loan would recover.
+humanCost:
+  lede: A family waiting for a housing loan may never have heard of the infrastructure group. Its finance company
+    can still postpone disbursement if it cannot borrow.
+  tolls:
+  - value: 1 October 2018
+    label: The government announced the replacement of the IL&FS board after approaching the company law tribunal.
+    source: Government of India · Replacement of the IL&FS board
+  aftermath:
+    text: Banks supplied a larger share of new funding to non-bank lenders. That kept part of the credit channel
+      open and gave banks more reason to watch the loans behind it.
+    source: IMF · India’s financial system, chapter 3
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+You finance a road with a short loan. The road opens and drivers pay. On Friday the entire loan falls due. You planned to issue fresh debt to repay it. Now the biggest buyer refuses to renew.
+
+<LoopDiagram {...frontmatter.loop} />
+
+A finance company can issue a short promise to repay, called **commercial paper**. A mutual fund buys it with savers’ money. When it matures the fund can buy another issue or take its cash back. A decision to take cash can travel all the way to a road contractor.
+
+<Scenario kind="tolls" />
+
+At 10% cash collection the company must refinance 90% of the debt. Even a full renewal gives little information about the project’s lifetime earnings. A bad project can keep going while lenders renew.
+
+<Decision kind="tolls" />
+
+<details class="transfer">
+  <summary>Would a longer loan solve everything?</summary>
+  <p>It would give the road more time to collect tolls. If expected tolls cannot cover construction and financing costs, a longer loan only defers the loss.</p>
+</details>
+
+Indian infrastructure companies relied on short loans. Compare the way one default affects other borrowers seeking funding.
+
+<a href={atlasUrl('/next-crisis/?loop=ai-credit')}>Explore a related question in the BIS network →</a>

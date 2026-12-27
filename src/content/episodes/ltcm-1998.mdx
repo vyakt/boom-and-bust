@@ -1,0 +1,65 @@
+---
+title: Russia’s Default and the Near Failure of LTCM
+searchTitle: Russia’s Default and the Near Failure of LTCM · 1998
+searchDescription: "How Russia’s 1998 default put pressure on LTCM. Widen a price gap, test a collateral call and see why private banks financed an orderly exit."
+years: '1998'
+tagline: What happens when a hedge fund runs out of time to be right?
+order: 18
+place: Greenwich
+stats:
+- value: August 1998
+  label: Russia defaults on domestic debt.
+- value: 2 September
+  label: LTCM discloses its August losses to investors.
+- value: 23 September
+  label: A private consortium agrees to recapitalise the fund.
+phases:
+- distress
+- panic
+loop:
+  source: Fund
+  sourceNote: Borrows to buy the cheaper bond
+  intermediary: Investors
+  intermediaryNote: Rush into the easier bond to sell
+  asset: Lenders
+  assetNote: Ask the fund for more collateral
+  caption: Long-Term Capital Management used trades like this on a huge scale. After Russia defaulted on domestic
+    debt in August 1998, investors paid a premium for assets they could sell quickly. The price gap widened. Both
+    sides of a carefully paired trade could lose money together.
+humanCost:
+  lede: Investors lost much of their stake. A forced sale could also have affected anyone needing to sell the
+    same bonds, even a saver with no investment in the fund.
+  tolls:
+  - value: $3.6 billion
+    label: Capital supplied by private institutions after discussions convened by the New York Fed.
+    source: Federal Reserve History · Near failure of LTCM
+  aftermath:
+    text: The New York Fed helped bring creditors together. The investors supplied the money and took control.
+      The consortium recovered its investment by the end of 1999.
+    source: Federal Reserve History · Near failure of LTCM
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+Two bonds promise similar payments. The easier one to sell costs more. You buy the cheaper bond and borrow the dearer one to sell. If their prices move together again, you can close both trades at a profit.
+
+<LoopDiagram {...frontmatter.loop} />
+
+Suppose the bond you own falls from $98 to $96 while the one you sold rises from $100 to $101. The gap grows from $2 to $5. Buying back the borrowed bond now costs a dollar more, just as your own bond has lost two dollars. That is a $3 loss on the pair.
+
+<Scenario kind="convergence" />
+
+A $3 million loss consumes three quarters of the $4 million cushion. Double the cushion. The market move is identical, but now the fund can absorb another loss of the same size.
+
+<Decision kind="convergence" />
+
+<details class="transfer">
+  <summary>Why did rival banks cooperate?</summary>
+  <p>Many held similar positions or had lent to the fund. A rush to seize and sell collateral could cut the value of their own holdings. A private rescue bought time to unwind.</p>
+</details>
+
+The fund faced losses on relative prices. A private rescue helped avert a disorderly sale.
+
+<a href={atlasUrl('/next-crisis/?loop=margin-spiral')}>Explore a related question in the BIS network →</a>

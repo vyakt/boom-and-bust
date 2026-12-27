@@ -1,0 +1,65 @@
+---
+title: Franklin Templeton India’s Debt Fund Closures
+searchTitle: Franklin Templeton India’s Debt Fund Closures · 2020
+searchDescription: "What happened to six Franklin Templeton debt schemes in India in 2020? Test how a delayed distribution could affect a family facing a school fee deadline."
+years: '2020'
+tagline: What happens when a daily redemption promise meets a three-year loan?
+order: 24
+place: Mumbai
+stats:
+- value: 23 April 2020
+  label: Trustees announce the winding up of six schemes.
+- value: January 2021
+  label: Cash available for distribution is assessed.
+- value: 2 February 2021
+  label: The Supreme Court directs a distribution through SBI Mutual Fund.
+phases:
+- distress
+- panic
+loop:
+  source: Household
+  sourceNote: Requests cash
+  intermediary: Fund
+  intermediaryNote: Uses reserves and seeks buyers
+  asset: Borrower
+  assetNote: Still has time to repay
+  caption: In April 2020 Franklin Templeton’s trustees decided to wind up six Indian debt schemes. The decision
+    stopped normal redemptions. Investors now depended on the money collected as assets matured or were sold and
+    on the process for distributing it.
+humanCost:
+  lede: A saver could recover a large share of the investment eventually and still have to borrow for fees or
+    hospital bills in the meantime. Timing had a cost of its own.
+  tolls:
+  - value: ₹9,122 crore
+    label: Amount identified for distribution across the schemes as of 15 January 2021, subject to expenses.
+    source: SEBI archive · Winding-up litigation
+  aftermath:
+    text: SBI Mutual Fund handled distributions under court directions. Investors received money in proportion
+      to their interests in the relevant schemes.
+    source: Supreme Court of India · Distribution order
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+You keep next term’s fees in a debt fund. You can usually ask for cash on a working day. A company whose debt the fund owns has no obligation to repay early because your fees are due.
+
+<LoopDiagram {...frontmatter.loop} />
+
+A fund’s **net asset value** is the estimated value of its holdings after debts, divided by the units outstanding. That calculation can use an assessed price. Turning a large holding into money by tomorrow requires an actual buyer at that price.
+
+<Scenario kind="redemption" />
+
+With ₹28 crore available, the fund is ₹12 crore short. Selling more might mean accepting a discount. If early investors receive full value, who bears the cost of that discount?
+
+<Decision kind="redemption" />
+
+<details class="transfer">
+  <summary>Does winding up mean every bond defaulted?</summary>
+  <p>No. A performing bond can have no immediate buyer. Winding up replaces ordinary exits with a process for realising assets and distributing proceeds. Ultimate recovery depends on the assets.</p>
+</details>
+
+Winding up suspended ordinary redemptions. It shows why a fund might avoid an immediate sale.
+
+<a href={atlasUrl('/next-crisis/?loop=margin-spiral')}>Explore a related question in the BIS network →</a>

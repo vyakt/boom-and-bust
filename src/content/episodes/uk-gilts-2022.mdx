@@ -1,0 +1,66 @@
+---
+title: The UK Gilt and Pension Crisis
+searchTitle: The UK Gilt and Pension Crisis · 2022
+searchDescription: "How UK pension hedges added to gilt selling in 2022. Compare a pension’s present value with a cash call and inspect the Bank of England’s purchases."
+years: '2022'
+tagline: How can a pension become easier to fund and harder to protect on the same day?
+order: 25
+place: London
+stats:
+- value: 23 September 2022
+  label: The government announces its fiscal package.
+- value: 28 September
+  label: The Bank of England starts temporary purchases.
+- value: 14 October
+  label: The purchase window closes.
+phases:
+- distress
+- panic
+loop:
+  source: Gilt yields
+  sourceNote: Rise as bond prices fall
+  intermediary: Hedge
+  intermediaryNote: Loses value and requires collateral
+  asset: Fund
+  assetNote: Sells gilts to find cash
+  caption: Pension schemes used liability-driven investment, or LDI, to match changes in the value of their promises.
+    Some used derivatives to gain exposure to long bonds without paying the full price. After the September fiscal
+    announcement, rising yields triggered calls for collateral. Selling gilts to meet them pushed yields higher.
+humanCost:
+  lede: A trustee had to protect pension payments due years ahead while meeting a collateral deadline measured
+    in hours. Selling the easiest assets first could leave a weaker buffer for tomorrow.
+  tolls:
+  - value: £19.3 billion
+    label: Temporary purchases of conventional and index-linked gilts by the Bank of England.
+    source: Bank of England · Gilt purchase totals
+  aftermath:
+    text: The Bank completed sales in January 2023. The intervention gave funds time to raise cash and reduce
+      leverage. A permanent buyer was never part of the pension promise.
+    source: Bank of England · Completion of sales
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+import MarketEvidence from '../../components/MarketEvidence.astro';
+
+A scheme owes a worker £100 in ten years. At 2% it needs about £82 today to meet that payment. At 4% it needs only £68. Yet a fund protecting the scheme against falling rates has just asked for cash.
+
+<LoopDiagram {...frontmatter.loop} />
+
+UK government bonds are called **gilts**. The Bank of England reported a rise of 140 basis points in the thirty-year yield over four trading days from 21 September. That is 1.4 percentage points. The price loss depends on how far in the future the payments fall.
+
+<Scenario kind="gilts" />
+
+The call is £8 million. A £4 million buffer covers half. Reducing the hedge lowers today’s demand but leaves the scheme more exposed if rates fall again.
+
+<Decision kind="gilts" />
+
+<details class="transfer">
+  <summary>Did the worker lose £14 of pension?</summary>
+  <p>The promise is still £100. Its present value is £100 divided by one plus the annual rate raised to the tenth power. The change in today’s value leaves the promised payment untouched.</p>
+</details>
+
+<MarketEvidence only="gilts" />
+
+<a href={atlasUrl('/next-crisis/?loop=margin-spiral')}>Compare the margin spiral loop in the BIS network →</a>

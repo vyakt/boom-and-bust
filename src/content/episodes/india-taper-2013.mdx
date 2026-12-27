@@ -1,0 +1,64 @@
+---
+title: India and the Taper Tantrum
+searchTitle: India and the Taper Tantrum · 2013
+searchDescription: "Follow a foreign investor in Indian bonds through the 2013 taper tantrum. Compare rupee interest with dollar returns and test a currency hedge."
+years: '2013'
+tagline: How can a bond earn interest in rupees and lose money in dollars?
+order: 21
+place: Mumbai
+stats:
+- value: May 2013
+  label: Investors reassess the outlook for US purchases.
+- value: 15 July
+  label: The RBI raises the marginal standing facility rate.
+- value: 18 July
+  label: The RBI sells government securities to absorb liquidity.
+phases:
+- distress
+loop:
+  source: US investors
+  sourceNote: Expect fewer Fed purchases
+  intermediary: Bond funds
+  intermediaryNote: Sell some emerging market debt
+  asset: Rupee market
+  assetNote: Exiting investors buy dollars
+  caption: In May 2013 investors began to anticipate a slower pace of US bond purchases. A change in expectations
+    was enough to shift money out of Indian debt. The word taper meant buying at a slower pace. The Fed could
+    still be adding bonds to its portfolio.
+humanCost:
+  lede: A business importing machinery could face a bigger rupee invoice and dearer short loans at the same time.
+    It might delay an order even if its customers were ready to buy.
+  tolls:
+  - value: 200 basis points
+    label: Increase in the RBI’s marginal standing facility rate on 15 July, equal to two percentage points.
+    source: RBI Bulletin · Taper tantrum and liquidity measures
+  aftermath:
+    text: The RBI initially left the repo rate unchanged. Limits on access to cheaper funds made the cost of marginal
+      borrowing especially important.
+    source: RBI Bulletin · Taper tantrum and liquidity measures
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+You bring $100 to India. At ₹50 per dollar you invest ₹5,000 in a bond. A year later your statement shows ₹5,400. Before celebrating, ask the bank what it charges for a dollar.
+
+<LoopDiagram {...frontmatter.loop} />
+
+A bond fund can sell an Indian bond to another investor for rupees. That transaction alone does not move money abroad. The next instruction to the currency desk matters. The fund wants dollars in exchange for its rupees.
+
+<Scenario kind="taper" />
+
+At ₹60 per dollar your ₹5,400 buys $90. Set both sliders to 8%. The extra rupees exactly cover the increase in the dollar price.
+
+<Decision kind="taper" />
+
+<details class="transfer">
+  <summary>Why would a shop in Mumbai feel the change?</summary>
+  <p>As investors seek dollars, imported goods become more expensive in rupees. If the RBI makes overnight money more expensive to stabilise the currency, local borrowers can face higher funding costs too.</p>
+</details>
+
+Expectations of a US policy change prompted exits from rupee debt. A failed swap renewal was not required.
+
+<a href={atlasUrl('/next-crisis/?loop=dollar-squeeze')}>Explore a related question in the BIS network →</a>

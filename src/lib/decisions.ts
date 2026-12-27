@@ -24,19 +24,508 @@ const choice = (label: string, values: number[], result: string, why: string): C
 });
 
 export const decisions: Record<Scenario, Decision> = {
+  rail: {
+    title: 'The unsold issue',
+    question:
+      'The bank advances $80 against a $100 issue. Each bond sells at face value. How much of the advance remains tied up?',
+    chart: 'ledger',
+    unit: '$',
+    labels: ['Cash collected', 'Advance outstanding'],
+    choices: [
+      {
+        label: 'Slow sales',
+        values: [30, 50],
+        result: 'Only $30 returns',
+        why: 'The bank has to find $50 elsewhere to replenish its cash.',
+      },
+      {
+        label: 'At cost',
+        values: [80, 0],
+        result: 'The advance is covered',
+        why: 'The railway still owes interest to its bondholders.',
+      },
+      {
+        label: 'Full sale',
+        values: [100, 0],
+        result: 'The issue clears',
+        why: 'The extra $20 belongs to the railway before fees.',
+      },
+    ],
+  },
+  settlement: {
+    title: 'Two banking clocks',
+    question:
+      'Follow one $100 million exchange. Compare the value sent without a matching receipt at three points on the same day. Assume no recovery if the second payment fails.',
+    chart: 'time',
+    unit: 'million USD exposed',
+    labels: ['Morning', 'Midday', 'Close'],
+    choices: [
+      {
+        label: 'Early payment',
+        values: [100, 100, 0],
+        result: 'Exposure lasts for hours',
+        why: 'The other bank pays at the end of the day.',
+      },
+      {
+        label: 'Bank closes',
+        values: [100, 100, 100],
+        result: 'The principal stays exposed',
+        why: 'Any later recovery depends on the failed bank’s estate.',
+      },
+      {
+        label: 'Linked legs',
+        values: [0, 0, 0],
+        result: 'Neither side pays alone',
+        why: 'Both transfers settle together or neither goes through.',
+      },
+    ],
+  },
+  reserves: {
+    title: 'Buying time',
+    question:
+      'Keep the $80 million weekly drain. Compare a one-off $80 million loan with a permanent $40 million cut in weekly bills. Negative balances show unmet payments.',
+    chart: 'time',
+    unit: 'million USD at week end',
+    labels: ['Week 1', 'Week 2', 'Week 3'],
+    choices: [
+      {
+        label: 'No action',
+        values: [120, 40, -40],
+        result: 'A payment fails in week three',
+        why: 'The opening reserve covers only two full weeks.',
+      },
+      {
+        label: 'Borrow',
+        values: [200, 120, 40],
+        result: 'One extra week',
+        why: 'The loan has to be repaid later.',
+      },
+      {
+        label: 'Cut imports',
+        values: [160, 120, 80],
+        result: 'The drain halves',
+        why: 'If factories lose imported parts, future exports may suffer.',
+      },
+    ],
+  },
+  sterling: {
+    title: 'The cost at home',
+    question:
+      'A family owes £120,000 on an interest-only mortgage. Assume the lender passes through each hypothetical rate immediately. Compare monthly interest with a £1,100 budget.',
+    chart: 'ledger',
+    unit: 'GBP per month',
+    labels: ['Interest', 'Budget'],
+    choices: [
+      {
+        label: 'At 10%',
+        values: [1000, 1100],
+        result: '£100 left',
+        why: 'The family has a small cushion.',
+      },
+      {
+        label: 'At 12%',
+        values: [1200, 1100],
+        result: '£100 short',
+        why: 'The same loan absorbs another £200 each month.',
+      },
+      {
+        label: 'At 15%',
+        values: [1500, 1100],
+        result: '£400 short',
+        why: 'This shows what the announced rate could have cost with immediate pass-through.',
+      },
+    ],
+  },
+  receipts: {
+    title: 'Release the payment',
+    question:
+      'A seller offers ₹100 crore of bonds. Only ₹60 crore is available for immediate transfer. Choose when the bank parts with cash.',
+    chart: 'ledger',
+    unit: 'crore INR',
+    labels: ['Cash paid', 'Bonds delivered'],
+    choices: [
+      {
+        label: 'Pay first',
+        values: [100, 60],
+        result: '₹40 crore outstanding',
+        why: 'An acknowledgement may conceal a failure to deliver.',
+      },
+      {
+        label: 'Match delivery',
+        values: [60, 60],
+        result: 'The books reconcile',
+        why: 'The bank keeps the rest until the securities arrive.',
+      },
+      {
+        label: 'Wait for all',
+        values: [0, 0],
+        result: 'The trade stalls',
+        why: 'No cash leaves, but the bank still needs an investment.',
+      },
+    ],
+  },
+  convergence: {
+    title: 'The collateral deadline',
+    question:
+      'A lender needs $6 million today. The fund has $2 million in cash. Compare the timing of $4 million in new backing.',
+    chart: 'ledger',
+    unit: 'million USD',
+    labels: ['Cash by noon', 'Required by noon'],
+    choices: [
+      {
+        label: 'Wait',
+        values: [2, 6],
+        result: 'A $4 million call remains',
+        why: 'Even a profitable exit next month cannot settle today’s bill.',
+      },
+      {
+        label: 'Raise capital',
+        values: [6, 6],
+        result: 'The call clears',
+        why: 'New investors will want a share of any recovery.',
+      },
+      {
+        label: 'Sell together',
+        values: [5, 6],
+        result: 'The sale falls short',
+        why: 'Assume crowded selling brings in $3 million instead of $4 million.',
+      },
+    ],
+  },
+  pesification: {
+    title: 'The bank’s other ledger',
+    question:
+      'A bank has a $100 domestic loan and owes a $100 deposit. Compare conversion rules before compensation or indexation.',
+    chart: 'ledger',
+    unit: 'pesos',
+    labels: ['Loan claim', 'Deposit owed'],
+    choices: [
+      {
+        label: 'Old parity',
+        values: [100, 100],
+        result: 'The two sides match',
+        why: 'Both claims convert at one peso.',
+      },
+      {
+        label: 'Same rate',
+        values: [140, 140],
+        result: 'The borrower owes more',
+        why: 'A household earning pesos may struggle to repay.',
+      },
+      {
+        label: 'Different rates',
+        values: [100, 140],
+        result: 'A 40 peso hole',
+        why: 'Converting loans at one and deposits at 1.4 puts the difference on the bank.',
+      },
+    ],
+  },
+  sovereignBank: {
+    title: 'Who supplies the capital?',
+    question:
+      'The bank starts €8 million below zero. It needs another €10 million above zero to continue in this example. Compare ways of finding €18 million.',
+    chart: 'split',
+    unit: 'million EUR',
+    labels: ['Private money', 'Public money', 'Gap'],
+    choices: [
+      {
+        label: 'Private issue',
+        values: [18, 0, 0],
+        result: 'Investors take the risk',
+        why: 'Existing owners give up part of any recovery.',
+      },
+      {
+        label: 'State rescue',
+        values: [0, 18, 0],
+        result: 'The state raises €18 million',
+        why: 'Its borrowing needs rise just as investors question its finances.',
+      },
+      {
+        label: 'Shared rescue',
+        values: [12, 6, 0],
+        result: 'Public borrowing falls to €6 million',
+        why: 'A private investor must still believe in the bank.',
+      },
+    ],
+  },
+  taper: {
+    title: 'Locking the rate',
+    question:
+      'A forward contract lets you agree on a future exchange rate now. Convert the same ₹5,400 at an assumed forward price of ₹54 or wait for the market. Ignore fees.',
+    chart: 'ledger',
+    unit: 'USD',
+    labels: ['Starting sum', 'Exit value'],
+    choices: [
+      {
+        label: 'Market at ₹60',
+        values: [100, 90],
+        result: 'A $10 loss',
+        why: 'Waiting exposes the entire payment to the weaker rupee.',
+      },
+      {
+        label: 'Lock at ₹54',
+        values: [100, 100],
+        result: 'The starting sum comes back',
+        why: 'The forward price uses up the local return.',
+      },
+      {
+        label: 'Market at ₹50',
+        values: [100, 108],
+        result: 'An $8 gain',
+        why: 'An investor who locked in ₹54 would miss this upside.',
+      },
+    ],
+  },
+  tolls: {
+    title: 'The next borrower',
+    question:
+      'A second lender needs ₹50 crore. Debt funds used to supply ₹40 crore and banks ₹10 crore. Who can replace retreating funds?',
+    chart: 'split',
+    unit: 'crore INR',
+    labels: ['Debt funds', 'Banks', 'Unfunded'],
+    choices: [
+      {
+        label: 'Before',
+        values: [40, 10, 0],
+        result: 'Fully financed',
+        why: 'Routine borrowing leaves little need for a reserve.',
+      },
+      {
+        label: 'Funds retreat',
+        values: [15, 10, 25],
+        result: 'Half the money is missing',
+        why: 'A solvent borrower may have to stop writing new loans.',
+      },
+      {
+        label: 'Banks step in',
+        values: [15, 30, 5],
+        result: 'A smaller gap remains',
+        why: 'Banks now carry more exposure to finance companies.',
+      },
+    ],
+  },
+  dealer: {
+    title: 'The second bid',
+    question:
+      'Sell $100 million face value. The first $40 million sells at par. Compare bids for the remaining $60 million against the full $100 million target.',
+    chart: 'ledger',
+    unit: 'million USD',
+    labels: ['Proceeds', 'Target'],
+    choices: [
+      {
+        label: 'At par',
+        values: [100, 100],
+        result: 'No discount',
+        why: 'A second dealer takes the balance at the same price.',
+      },
+      {
+        label: 'At 99',
+        values: [99.4, 100],
+        result: 'A $600,000 cost',
+        why: 'Only the last $60 million sells at a 1% discount.',
+      },
+      {
+        label: 'At 97',
+        values: [98.2, 100],
+        result: 'A $1.8 million cost',
+        why: 'The discount triples on the same block of bonds.',
+      },
+    ],
+  },
+  redemption: {
+    title: 'A saver’s calendar',
+    question:
+      'A household needs ₹80,000 in June. Follow cumulative distributions on a ₹100,000 holding under three hypothetical schedules. Ignore interest.',
+    chart: 'time',
+    unit: 'INR received so far',
+    labels: ['April', 'June', 'December'],
+    choices: [
+      {
+        label: 'Prompt',
+        values: [100000, 100000, 100000],
+        result: 'Fees covered',
+        why: 'Cash arrives before the deadline.',
+      },
+      {
+        label: 'Staged',
+        values: [30000, 60000, 100000],
+        result: '₹20,000 short in June',
+        why: 'Full repayment by December cannot move the deadline.',
+      },
+      {
+        label: 'Early sale',
+        values: [90000, 90000, 90000],
+        result: 'Fees covered at a cost',
+        why: 'Accepting a discount locks in a ₹10,000 loss.',
+      },
+    ],
+  },
+  gilts: {
+    title: 'The next call',
+    question:
+      'Find £4 million by noon. Selling gilts raises the money now but assume the price impact creates another £1 million call tomorrow. A sponsor transfer can take a day.',
+    chart: 'ledger',
+    unit: 'million GBP',
+    labels: ['Cash by noon', 'Needed by noon', 'Extra call tomorrow'],
+    choices: [
+      {
+        label: 'Sell gilts',
+        values: [4, 4, 1],
+        result: 'Today clears',
+        why: 'Another call follows the sale.',
+      },
+      {
+        label: 'Wait',
+        values: [0, 4, 0],
+        result: 'The transfer arrives late',
+        why: 'Available wealth cannot settle a missed deadline.',
+      },
+      {
+        label: 'Use a reserve',
+        values: [4, 4, 0],
+        result: 'No forced sale',
+        why: 'Holding extra cash in advance has an opportunity cost.',
+      },
+    ],
+  },
+  exchange: {
+    title: 'A bank’s capital',
+    question:
+      'A bank holds 100 million cedis in bonds and has 15 million in equity. Assume immediate recognition of the loss and no offsetting gains. Compare three new market values.',
+    chart: 'ledger',
+    unit: 'million GHS',
+    labels: ['Equity before', 'Loss'],
+    choices: [
+      {
+        label: 'Worth 95',
+        values: [15, 5],
+        result: '10 million left',
+        why: 'Shareholders absorb the change.',
+      },
+      {
+        label: 'Worth 85',
+        values: [15, 15],
+        result: 'The cushion disappears',
+        why: 'Deposits are still owed in full.',
+      },
+      {
+        label: 'Worth 70',
+        values: [15, 30],
+        result: 'A 15 million hole',
+        why: 'The bank needs new capital or another way to absorb losses.',
+      },
+    ],
+  },
+  deposits: {
+    title: 'A smaller run',
+    question:
+      'Meet $30 million of withdrawals with $10 million in cash. Bonds sell for 80 cents on the dollar. Compare selling with a loan secured on those bonds.',
+    chart: 'ledger',
+    unit: 'million USD',
+    labels: ['Cash raised including reserves', 'Loss on sale', 'New debt'],
+    choices: [
+      {
+        label: 'Sell',
+        values: [30, 5, 0],
+        result: 'Sell $25 million of bonds',
+        why: 'The sale raises $20 million and turns a paper loss into a realised one.',
+      },
+      {
+        label: 'Borrow',
+        values: [30, 0, 20],
+        result: 'The loss stays unrealised',
+        why: 'Assume a lender accepts the collateral. The bank now owes the lender.',
+      },
+      {
+        label: 'Wait',
+        values: [10, 0, 0],
+        result: 'Payroll is at risk',
+        why: 'Avoiding a sale does little for a customer who needs the transfer now.',
+      },
+    ],
+  },
+  swiss: {
+    title: 'Two kinds of protection',
+    question:
+      'A fictional bank needs CHF 8 billion of cash and CHF 5 billion of loss absorption. A loan supplies cash. Assume a contractual write-down removes a CHF 5 billion liability. Track the two needs separately.',
+    chart: 'ledger',
+    unit: 'billion CHF',
+    labels: ['Cash still needed', 'Loss still uncovered'],
+    choices: [
+      {
+        label: 'Loan only',
+        values: [0, 5],
+        result: 'Transfers can clear',
+        why: 'The loan creates another repayment obligation.',
+      },
+      {
+        label: 'Write-down only',
+        values: [8, 0],
+        result: 'A claim disappears',
+        why: 'Removing a liability does not send cash to the bank.',
+      },
+      {
+        label: 'Both',
+        values: [0, 0],
+        result: 'Both needs are met',
+        why: 'The lender takes credit risk and the investor loses a claim.',
+      },
+    ],
+  },
+  swapSpread: {
+    title: 'The same loss with less cash',
+    question:
+      'Assume the $25,000 net loss must be posted immediately. Hold both positions fixed and change the uncommitted cash available.',
+    chart: 'ledger',
+    unit: 'USD',
+    labels: ['Cash available', 'Call'],
+    choices: [
+      {
+        label: 'Large reserve',
+        values: [50000, 25000],
+        result: 'Half the cash remains',
+        why: 'A manager has time to decide whether to exit.',
+      },
+      {
+        label: 'Exact cover',
+        values: [25000, 25000],
+        result: 'No room for another call',
+        why: 'A small new loss could force a sale.',
+      },
+      {
+        label: 'Thin reserve',
+        values: [10000, 25000],
+        result: 'Find $15,000',
+        why: 'A sale needs a dealer prepared to hold the bond.',
+      },
+    ],
+  },
   repo: {
     title: 'A loan for one night',
-    question: 'A dealer needs $100 million each morning. Private lenders supply $80 million. Follow the same dealer across two days. Ignore interest here so you can track just the principal.',
+    question:
+      'A dealer needs $100 million each morning. Private lenders supply $80 million. Follow the same dealer across two days. Ignore interest here so you can track just the principal.',
     chart: 'split',
     unit: '$ million of funding needed',
     labels: ['Private lenders', 'Fed repo', 'Still to find'],
     choices: [
-      choice('Before', [80, 0, 20], '$20 million short',
-        'The dealer has securities to pledge. At the offered rate, private lenders have no more cash to spare.'),
-      choice('Fed lends', [80, 20, 0], 'Today’s payments clear',
-        'The Fed supplies the remaining $20 million against securities. The dealer agrees to buy them back tomorrow.'),
-      choice('Loan expires', [80, 0, 20], 'The gap returns',
-        'When the repo unwinds, the dealer repays $20 million. With private funding unchanged, a new loan or an asset sale is needed.'),
+      choice(
+        'Before',
+        [80, 0, 20],
+        '$20 million short',
+        'The dealer has securities to pledge. At the offered rate, private lenders have no more cash to spare.',
+      ),
+      choice(
+        'Fed lends',
+        [80, 20, 0],
+        'Today’s payments clear',
+        'The Fed supplies the remaining $20 million against securities. The dealer agrees to buy them back tomorrow.',
+      ),
+      choice(
+        'Loan expires',
+        [80, 0, 20],
+        'The gap returns',
+        'When the repo unwinds, the dealer repays $20 million. With private funding unchanged, a new loan or an asset sale is needed.',
+      ),
     ],
   },
   orders: {

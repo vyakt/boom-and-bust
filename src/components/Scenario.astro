@@ -12,9 +12,9 @@ const format = (value:number) => formatAmount(unit,value);
   <h2 id="scenario-title">{title}</h2>
   <p>{intro}</p>
   <div class="sliders" hidden>
-    {[a,b].map(([label,value,max]) => (
-      <label>{label} <strong>{value}%</strong>
-        <input type="range" min="0" max={max} value={value} aria-label={label} />
+    {[a,b].map(([label,value,max,suffix="%"]) => (
+      <label>{label} <strong>{value}{suffix}</strong>
+        <input data-suffix={suffix} type="range" min="0" max={max} value={value} aria-label={label} />
       </label>
     ))}
   </div>
@@ -39,8 +39,8 @@ const format = (value:number) => formatAmount(unit,value);
     function update() {
       const [x,y] = amounts(kind,inputs[0].valueAsNumber,inputs[1].valueAsNumber);
       inputs.forEach(input => {
-        input.previousElementSibling!.textContent = input.value + '%';
-        input.setAttribute('aria-valuetext', input.value + '%');
+        input.previousElementSibling!.textContent = input.value + input.dataset.suffix;
+        input.setAttribute('aria-valuetext', input.value + input.dataset.suffix);
       });
       box.querySelectorAll('.line').forEach((line,i) => {
         const n = i ? y : x;

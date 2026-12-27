@@ -1,3 +1,4 @@
+import { TIMELINE } from '../src/data/timeline';
 import { expect, test } from 'vitest';
 import {
   advance,
@@ -61,4 +62,15 @@ test('supplier funding and bank credit can each bring stress back to the lab', (
 import { precedents } from '../src/data/precedents';
 test('every graph link has a historical comparison and every comparison points to real links', () => {
   expect(new Set(precedents.flatMap((item) => item.edges))).toEqual(new Set(links.map(key)));
+});
+
+test('historical replays link to complete stories and show three stages', () => {
+  for (const item of precedents) {
+    expect(item.stages).toHaveLength(3);
+    expect(
+      TIMELINE.some(
+        (t) => item.path === '/' + (t.tier === 1 ? 'crashes' : 'episodes') + '/' + t.slug + '/',
+      ),
+    ).toBe(true);
+  }
 });

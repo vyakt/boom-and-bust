@@ -1,4 +1,5 @@
 ---
+const { only } = Astro.props;
 const us = [
   { date:'March 2020', title:'The dash for cash', month:'Mar', days:[9,10,11,12,13,16,17,18,19,20,23], rates:[0.54,0.76,0.82,0.88,0.94,0.73,1.02,1.18,1.12,0.92,0.76],
     from:0,to:7,why:'Investors needed cash. Even the market for US government debt became harder to trade in. The Fed committed to buying securities as needed on 23 March.',
@@ -8,8 +9,9 @@ const us = [
     source:'https://libertystreeteconomics.newyorkfed.org/2025/11/how-has-treasury-market-liquidity-fared-in-2025/',credit:'New York Fed analysis',experiment:'Change leverage from 10× to 25×. Check how much equity survives the same price move.',tab:0},
 ];
 ---
-<div class="records">
+<div class:list={["records",{solo:only}]}>
   {us.map(({date,title,month,days,rates,from,to,why,source,credit,experiment,tab},idx)=>{
+    if (only && only !== (idx===0?'dash':'treasuries')) return null;
     const lo=Math.min(...rates),hi=Math.max(...rates);
     const positions=rates.map((v,i)=>[17+i*25,91-77*(v-lo)/(hi-lo)]);
     return <section id={idx===0?"dash":"treasuries"} class:list={{april:idx===1}}>
@@ -30,10 +32,10 @@ const us = [
         <a href="https://fred.stlouisfed.org/series/DGS10">Federal Reserve series DGS10</a>
       </details>
       <p>{why} <a href={source}>{credit}</a></p>
-      <button data-case={tab}>{experiment} →</button>
+      {!only && <button data-case={tab}>{experiment} →</button>}
     </section>
   })}
-  <section id="gilts" class="uk">
+  {(!only || only==='gilts') && <section id="gilts"  class="uk">
     <div class="eyebrow">September 2022</div>
     <h3>The UK gilt crisis</h3>
     <strong>+140 basis points</strong>
@@ -48,11 +50,12 @@ const us = [
       <a href="https://www.bankofengland.co.uk/news/2022/november/boe-demand-led-approach-to-unwind-recent-financial-stability-gilt-purchases">Bank of England purchase totals</a>
     </details>
     <p>Rising yields left pension hedges facing cash calls. Selling gilts to raise cash risked pushing prices down further. <a href="https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022">Bank of England review</a></p>
-    <button data-case="5">Compare a temporary purchase limit of $30bn with no support. Keep rates unchanged. →</button>
-  </section>
+    {!only && <button data-case="5">Compare a temporary purchase limit of $30bn with no support. Keep rates unchanged. →</button>}
+  </section>}
 </div>
-<p class="note">The US graphs use separate vertical scales and show trading days only. Shading marks the measured change. The UK bars show purchases. Each exercise opens a fictional dollar market with its own assumptions.</p>
+{!only && <p class="note">The US graphs use separate vertical scales and show trading days only. Shading marks the measured change. The UK bars show purchases. Each exercise opens a fictional dollar market with its own assumptions.</p>}
 <style>
+  .records.solo{grid-template-columns:minmax(0,1fr)}
   .records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:1.5rem}
   section{display:flex;flex-direction:column;align-items:stretch;border-top:1px solid var(--brass);padding:1.1rem 0;line-height:1.4;font-size:1rem}
   .april{order:3}

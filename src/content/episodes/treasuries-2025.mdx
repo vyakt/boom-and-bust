@@ -1,0 +1,68 @@
+---
+title: US Treasury Turmoil in April 2025
+searchTitle: US Treasury Turmoil in April 2025
+searchDescription: "Why a hedged Treasury position can lose money. Move swap rates and yields separately, then compare the April 2025 reversal with actual daily data."
+years: '2025'
+tagline: Why could a bond investor lose money after hedging interest rates?
+order: 29
+place: New York
+stats:
+- value: 2 April 2025
+  label: The ten-year Treasury yield stands at 4.20%.
+- value: 4 April
+  label: The yield falls to 4.01%.
+- value: 11 April
+  label: The yield reaches 4.48%.
+phases:
+- distress
+loop:
+  source: Treasury
+  sourceNote: Price falls as its yield rises
+  intermediary: Swap
+  intermediaryNote: Gains less than the bond loses
+  asset: Fund
+  assetNote: May sell the bond to meet cash calls
+  caption: Define the spread as the fixed swap rate minus the Treasury yield. A fund holding the bond and paying
+    fixed benefits when that spread rises. After the April tariff news, Treasury yields first fell and then rose
+    sharply. Closing leveraged trades may have amplified the reversal. Other investors were also changing their
+    positions.
+humanCost:
+  lede: A dealer quoting a wide spread makes it more expensive for anyone who must sell immediately. That includes
+    a fund raising cash for withdrawals with no swap position of its own.
+  tolls:
+  - value: 47 basis points
+    label: Rise in the ten-year yield from 4 to 11 April. The swap example uses separate illustrative moves.
+    source: Federal Reserve · Daily ten-year yield
+  aftermath:
+    text: Trading continued through the episode. New York Fed researchers found that market depth recovered by
+      late summer. A change in the level of yields alone cannot measure that recovery.
+    source: New York Fed · Treasury market liquidity in 2025
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+import MarketEvidence from '../../components/MarketEvidence.astro';
+
+You buy a Treasury bond with borrowed cash. You also agree to pay a fixed rate and receive a floating rate in a swap. If rates rise together, a gain on the swap can offset a loss on the bond. What if only the Treasury yield jumps?
+
+<LoopDiagram {...frontmatter.loop} />
+
+A dealer who takes the Treasury off the fund’s hands needs space to hold it. The fund must also close its swap. A rush to exit can move the two markets by different amounts, making a similar position less profitable for the next fund.
+
+<Scenario kind="swapSpread" />
+
+A 45 basis point rise on the bond costs $45,000. A 20 basis point rise on the swap returns $20,000. A hedge against parallel moves leaves a $25,000 loss when the spread falls by 25 basis points.
+
+<Decision kind="swapSpread" />
+
+<details class="transfer">
+  <summary>Does the rise in Treasury yields prove this trade caused it?</summary>
+  <p>No. The ten-year yield is only one side of the spread. Establishing the role of forced exits also requires evidence on swap rates, positions and order flow.</p>
+</details>
+
+<MarketEvidence only="treasuries" />
+
+Unwinding spread trades is one possible explanation for part of the move. The yield series cannot establish the cause.
+
+<a href={atlasUrl('/next-crisis/?loop=margin-spiral')}>Explore a related question in the BIS network →</a>

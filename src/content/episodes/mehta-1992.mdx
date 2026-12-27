@@ -1,0 +1,64 @@
+---
+title: Harshad Mehta and the Securities Scam
+searchTitle: Harshad Mehta and the Securities Scam · 1992
+searchDescription: "Trace a bank receipt through India’s 1992 securities scandal. Compare cash paid with bonds delivered and see how a missing entry could conceal a diversion."
+years: '1992'
+tagline: A bank paid for government bonds. What did it actually own?
+order: 17
+place: Mumbai
+stats:
+- value: April 1992
+  label: Irregularities in securities transactions become public.
+- value: June 1992
+  label: The RBI releases the first interim committee report.
+- value: After the inquiry
+  label: Controls over brokers and securities settlement tighten.
+phases:
+- distress
+loop:
+  source: Buying bank
+  sourceNote: Releases cash
+  intermediary: Selling bank
+  intermediaryNote: Owes delivery of securities
+  asset: Custodian
+  assetNote: Can verify the actual holding
+  caption: In a ready forward deal a bank sells securities and agrees to buy them back later. A broker can bring
+    the banks together. During the 1992 scandal involving Harshad Mehta, weak controls allowed money meant for
+    securities deals to reach brokers and the share market.
+humanCost:
+  lede: Someone buying shares with savings could end up bidding against money diverted from bank transactions.
+    Once that source of buying dried up, the price on the screen could change abruptly.
+  tolls:
+  - value: ₹40 crore
+    label: Amount recorded differently by National Housing Bank and UCO Bank in the committee’s account.
+    source: Janakiraman Committee · Reports on securities transactions
+  aftermath:
+    text: Independent custody records and delivery against payment give a bank ways to verify settlement without
+      relying on the broker’s account of the trade.
+    source: RBI · Government securities market, section 3.10
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+You check a bank’s investment book. A payment has gone out. In the file you find a bank receipt promising delivery of securities. Where is the independent record that the seller has the bonds?
+
+<LoopDiagram {...frontmatter.loop} />
+
+The Janakiraman Committee found a ₹40 crore discrepancy worth tracing. National Housing Bank recorded a short loan to UCO Bank. UCO Bank credited Harshad Mehta’s account. Each ledger could balance internally. Only comparing the two revealed that they described different recipients.
+
+<Scenario kind="receipts" />
+
+The receipt covers ₹60 crore on paper. Verification finds ₹15 crore behind it. The ₹45 crore difference needs investigation. The bank might recover money from the seller even if the securities are missing.
+
+<Decision kind="receipts" />
+
+<details class="transfer">
+  <summary>Would a rising share market hide a missing bond?</summary>
+  <p>A broker might sell shares at a profit and return cash before anyone checks the trade. The repayment would conceal the missing delivery. It would never prove the bonds existed.</p>
+</details>
+
+The question here is whether a bank can verify assets behind a receipt. There was no stablecoin in this case.
+
+<a href={atlasUrl('/next-crisis/?loop=stablecoin-run')}>Explore a related question in the BIS network →</a>

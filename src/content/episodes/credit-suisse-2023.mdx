@@ -1,0 +1,65 @@
+---
+title: The Fall of Credit Suisse
+searchTitle: The Fall of Credit Suisse · 2023
+searchDescription: "Explore the March 2023 Credit Suisse rescue. Separate cash needs from capital losses and follow the dispute over the treatment of AT1 bondholders."
+years: '2023'
+tagline: How can a global bank run out of time over a weekend?
+order: 28
+place: Zurich
+stats:
+- value: Late 2022
+  label: Customer outflows put pressure on liquidity.
+- value: March 2023
+  label: Renewed withdrawals threaten the bank’s ability to meet payments.
+- value: 19 March
+  label: Authorities announce the UBS takeover and extraordinary support.
+phases:
+- distress
+- panic
+loop:
+  source: Clients
+  sourceNote: Transfer money out
+  intermediary: Treasury desk
+  intermediaryNote: Uses liquid assets
+  asset: Remaining clients
+  assetNote: Watch for signs of strain
+  caption: Years of losses and failures of risk management damaged confidence in Credit Suisse. Withdrawals accelerated
+    in March 2023. Assets that could eventually pay back in full could still be difficult to turn into money quickly
+    enough.
+humanCost:
+  lede: Clients wanted uninterrupted access to accounts. Investors in instruments designed to absorb losses faced
+    a different question about the rights they retained when the rescue was announced.
+  tolls:
+  - value: 19 March 2023
+    label: FINMA ordered a full write-down of the bank’s outstanding AT1 instruments in connection with the rescue.
+    source: FINMA · March 2023 AT1 decision
+  aftermath:
+    text: The acquisition kept banking services running. FINMA’s later review called for stronger supervisory
+      tools and clearer responsibility for senior managers.
+    source: FINMA · Lessons from Credit Suisse
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+A private banking client moves a deposit to another bank. The relationship manager loses a customer. The treasury desk loses funding today. A large team can try to win back the customer later. Who replaces the cash this afternoon?
+
+<LoopDiagram {...frontmatter.loop} />
+
+In March 2023 FINMA ordered a write-down of Additional Tier 1 bonds, a form of bank capital. Bondholders challenged the order. In a partial ruling on 1 October 2025, the Swiss Federal Administrative Court revoked the decree in case B-2334/2023. The ruling and the cash needed to keep the bank open are separate questions.
+
+<Scenario kind="swiss" />
+
+The bank can raise CHF 24 billion. A CHF 4 billion gap remains. Raising fresh cash can close it without deciding who will ultimately absorb losses.
+
+<Decision kind="swiss" />
+
+<details class="transfer">
+  <summary>Why did bondholders focus on the fine print?</summary>
+  <p>Additional Tier 1 instruments can absorb losses when specified conditions occur. FINMA cited a viability trigger linked to extraordinary support in its March decision. This describes that decision at the time. Different contracts and jurisdictions can produce different outcomes.</p>
+</details>
+
+State guarantees supported emergency lending. A guarantee need not result in a public loss.
+
+<a href={atlasUrl('/next-crisis/?loop=ai-credit')}>Explore a related question in the BIS network →</a>

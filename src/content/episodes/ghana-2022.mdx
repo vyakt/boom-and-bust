@@ -1,0 +1,65 @@
+---
+title: Ghana’s Domestic Debt Exchange
+searchTitle: Ghana’s Domestic Debt Exchange · 2022–23
+searchDescription: "How Ghana’s domestic debt exchange changed the value of future payments. Adjust the coupon and discount rate and trace the loss into a bank’s capital."
+years: 2022–23
+tagline: Can a government repay every cedi of principal and still impose a loss?
+order: 26
+place: Accra
+stats:
+- value: Late 2021
+  label: Ghana loses international market access.
+- value: 5 December 2022
+  label: The government launches the domestic exchange.
+- value: February 2023
+  label: The main domestic exchange settles.
+phases:
+- distress
+loop:
+  source: Government
+  sourceNote: Delays cash payments
+  intermediary: Bondholder
+  intermediaryNote: Waits longer for principal
+  asset: Bank
+  assetNote: May need to recognise a loss
+  caption: Ghana lost access to international markets as its financing position deteriorated. In December 2022
+    the government launched a domestic debt exchange. Exchanging existing bonds for new schedules could lower
+    immediate payments. It also moved part of the adjustment onto domestic investors.
+humanCost:
+  lede: A household relying on coupon income could face a cash shortfall. A bank absorbing losses might also have
+    less room to finance a local business.
+  tolls:
+  - value: 85%
+    label: Share by face value exchanged among participating categories excluding pension funds, according to
+      the IMF.
+    source: IMF · Ghana programme and domestic debt exchange
+  aftermath:
+    text: The restructuring brought immediate debt service relief. Ghana’s programme also addressed financial
+      sector stability because the new bonds were assets of domestic institutions.
+    source: IMF · Ghana programme and domestic debt exchange
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+You own a bond paying 100 cedis today. The government offers another bond paying 100 cedis five years from now. You planned to use the money this week. What would a buyer give you for the new promise?
+
+<LoopDiagram {...frontmatter.loop} />
+
+A coupon is the interest the issuer promises to pay. If you need a 20% return, you would pay about 83.33 cedis today for 100 next year. Waiting another year means dividing by 1.20 again. Apply that rule separately to every coupon and the last repayment.
+
+<Scenario kind="exchange" />
+
+Set the coupon equal to the required return. The new bond is worth its face value. Cut the coupon and leave the final payment alone. The price falls because the investor gives up income during the wait.
+
+<Decision kind="exchange" />
+
+<details class="transfer">
+  <summary>Did every investor accept the same deal?</summary>
+  <p>Terms varied across holders. Pension funds were excluded from the initial exchange calculation below. The example isolates timing and coupons rather than reproducing any single offer.</p>
+</details>
+
+The debt exchange changed repayment dates and coupons. The graph follows refinancing under the original terms.
+
+<a href={atlasUrl('/next-crisis/?loop=public-debt')}>Explore a related question in the BIS network →</a>

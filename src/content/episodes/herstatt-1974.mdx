@@ -1,0 +1,63 @@
+---
+title: The Herstatt Settlement Crisis
+searchTitle: The Herstatt Settlement Crisis · 1974
+searchDescription: "Follow a 1974 currency trade from Frankfurt to New York. Move the payment times and see how Herstatt exposed banks to the loss of an entire payment."
+years: '1974'
+tagline: What if your bank pays for dollars that never arrive?
+order: 14
+place: Cologne
+stats:
+- value: 26 June 1974
+  label: Herstatt closes while dollar payments are pending.
+- value: '1996'
+  label: Central banks publish a strategy to reduce settlement risk.
+- value: September 2002
+  label: CLS Bank begins operations.
+phases:
+- distress
+loop:
+  source: Frankfurt
+  sourceNote: Marks leave irrevocably
+  intermediary: Cologne
+  intermediaryNote: Supervisors close Herstatt
+  asset: New York
+  assetNote: Dollar payment fails to arrive
+  caption: On 26 June 1974 the German authorities closed the bank after some counterparties had paid. A small
+    movement in exchange rates was the least of their worries. The whole amount they had sent was at risk.
+humanCost:
+  lede: A bank expecting dollars might already have promised them to a customer. It must borrow replacement funds
+    even if it eventually recovers its claim.
+  tolls:
+  - value: 15:30 CET
+    label: Time of closure reported by the BIS. Some mark payments were already final.
+    source: BIS · Galati, Settlement risk in foreign exchange markets and CLS Bank, December 2002
+  aftermath:
+    text: CLS introduced linked settlement for eligible currency trades. A failed trade can still leave a customer
+      looking for replacement dollars at a different price.
+    source: BIS · Galati, Settlement risk in foreign exchange markets and CLS Bank, December 2002
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+You work at a bank in Frankfurt. You have sent Deutsche marks to Bankhaus Herstatt. Your New York office is waiting for dollars. The price was agreed yesterday. The danger lies in the hours between the payments.
+
+<LoopDiagram {...frontmatter.loop} />
+
+Suppose your bank urgently buys replacement dollars elsewhere. Even if the exchange rate has barely moved, it must finance the entire second purchase. That is why the **principal** at risk can dwarf the cost of replacing the original bargain.
+
+<Scenario kind="settlement" />
+
+Move both sliders to 80%. The completed payments now match. Either bank can still take a risk by releasing its remaining payment first.
+
+<Decision kind="settlement" />
+
+<details class="transfer">
+  <summary>Does a guaranteed exchange rate remove this risk?</summary>
+  <p>No. A fixed price says how much each side owes. Payment versus payment makes final delivery conditional on receiving the other currency.</p>
+</details>
+
+The missing dollars came from an unsettled currency trade. The model starts with pressure on dealers.
+
+<a href={atlasUrl('/next-crisis/?loop=dollar-squeeze')}>Explore a related question in the BIS network →</a>

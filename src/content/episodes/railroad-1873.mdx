@@ -1,0 +1,64 @@
+---
+title: The Railroad Panic of 1873
+searchTitle: The Railroad Panic of 1873
+searchDescription: "Follow Jay Cooke’s railroad financing, test how empty wagons affect interest payments and see why the New York Stock Exchange closed in 1873."
+years: '1873'
+tagline: How can an empty freight car bring down a bank?
+order: 13
+place: Philadelphia
+stats:
+- value: Before September
+  label: Railroad expansion outruns demand on some routes.
+- value: 18 September
+  label: Jay Cooke & Co. fails.
+- value: 20 September
+  label: The New York Stock Exchange suspends trading.
+phases:
+- distress
+- panic
+loop:
+  source: Railway
+  sourceNote: Orders track and rolling stock
+  intermediary: Bank
+  intermediaryNote: Advances money against bonds
+  asset: Savers
+  assetNote: Must buy the issue to replenish the bank
+  caption: Jay Cooke & Co. financed the Northern Pacific. When buyers for the railway’s bonds grew scarce, the
+    firm had trouble turning its investment back into cash.
+humanCost:
+  lede: A saver needing cash could no longer sell on the exchange. A builder awaiting the next bond sale could
+    be left without money for wages.
+  tolls:
+  - value: Ten days
+    label: Length of the interruption to exchange trading.
+    source: Federal Reserve History · Banking panics
+  aftermath:
+    text: Banks used clearinghouse loan certificates to settle with one another while conserving cash. Restoring
+      payments could do little to fill an empty train.
+    source: Federal Reserve History · Banking panics
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+A railway asks you to lend against a line that has yet to open. Your first question is how much track the company has laid. A better one is how much freight will travel on it. Interest comes due even when the wagons stand empty.
+
+<LoopDiagram {...frontmatter.loop} />
+
+The issuing bank had two jobs. It arranged the bond sale and advanced money before all the bonds found buyers. That second job put its own cash at risk. When Jay Cooke & Co. failed in Philadelphia, depositors elsewhere began to ask which banks held similar paper.
+
+<Scenario kind="rail" />
+
+At the starting load the railway needs another $20. Add wagons without finding new customers and that gap stays open. A second line can even split the same traffic between two companies.
+
+<Decision kind="rail" />
+
+<details class="transfer">
+  <summary>Would more freight next year keep the bank open today?</summary>
+  <p>Only if someone will advance money against it. That difference between eventual income and ready cash matters when investors stop buying new issues.</p>
+</details>
+
+Railway investment ran ahead of freight demand. AI chip shortages and purchase contracts are a modern difference.
+
+<a href={atlasUrl('/next-crisis/?loop=ai-overbuild')}>Explore a related question in the BIS network →</a>

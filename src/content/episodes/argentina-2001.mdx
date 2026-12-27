@@ -1,0 +1,65 @@
+---
+title: Argentina’s Default and the Corralito
+searchTitle: Argentina’s Default and the Corralito · 2001–02
+searchDescription: "Follow a dollar account through Argentina’s cash restrictions, default and peso conversion. Compare what a saver could withdraw with what the balance could buy."
+years: 2001–02
+tagline: How much is a dollar deposit worth if you cannot withdraw dollars?
+order: 19
+place: Buenos Aires
+stats:
+- value: December 2001
+  label: Cash limits precede a sovereign default.
+- value: January 2002
+  label: The currency board ends.
+- value: February 2002
+  label: Different conversion rates apply to many loans and deposits.
+phases:
+- distress
+- panic
+loop:
+  source: Depositors
+  sourceNote: Try to withdraw cash
+  intermediary: Banks
+  intermediaryNote: Hold longer loans and government debt
+  asset: Government
+  assetNote: Limits access to cash
+  caption: Argentina’s recession weakened tax receipts and confidence in public debt. Depositors withdrew funds.
+    In December 2001 the government limited cash withdrawals under the corralito. A sovereign default followed.
+    The peso’s link to the dollar ended early in 2002.
+humanCost:
+  lede: For a shopkeeper, being unable to pay a supplier today and losing purchasing power over the next year
+    were different hardships. An electronic transfer helped only if the supplier accepted it.
+  tolls:
+  - value: 1.4 pesos
+    label: Initial conversion per dollar for dollar deposits, with subsequent indexation.
+    source: IMF · Argentina Article IV consultation
+  aftermath:
+    text: The government issued compensation bonds to banks. Part of the cost of the unequal conversion moved
+      onto the public balance sheet.
+    source: IMF · Argentina Article IV consultation
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+Imagine a shopkeeper who saves in dollars and pays suppliers in cash. For years a peso exchanges for a dollar. Then the bank limits cash withdrawals. The balance is still on the statement. The supplier wants banknotes.
+
+<LoopDiagram {...frontmatter.loop} />
+
+In January 2002 Argentina abandoned its exchange rate commitment. In February many domestic dollar loans were converted at one peso per dollar. Deposits received a different conversion rate. A bank that had carefully matched its dollar assets to dollar debts could suddenly face a hole.
+
+<Scenario kind="pesification" />
+
+At two pesos per dollar the converted claim buys $70. At three it buys about $46.67. An index adjustment can raise the peso balance while the dollar value still falls.
+
+<Decision kind="pesification" />
+
+<details class="transfer">
+  <summary>Would lifting the cash limit restore the lost dollars?</summary>
+  <p>It would restore access to the account. What the balance could buy would still depend on conversion terms, indexation and the exchange rate.</p>
+</details>
+
+Dollar deposits and the currency peg complicated the sovereign debt problem.
+
+<a href={atlasUrl('/next-crisis/?loop=public-debt')}>Explore a related question in the BIS network →</a>

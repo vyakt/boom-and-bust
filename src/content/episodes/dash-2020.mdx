@@ -1,0 +1,66 @@
+---
+title: The Dash for Cash in March 2020
+searchTitle: The Dash for Cash in March 2020
+searchDescription: "Why funds sold US Treasuries in March 2020. Explore dealer limits, compare actual daily yields and calculate the cost of selling at a discount."
+years: '2020'
+tagline: Why did investors sell the safest bonds they owned?
+order: 23
+place: New York
+stats:
+- value: 9 March
+  label: The ten-year Treasury yield is 0.54%.
+- value: 18 March
+  label: The yield reaches 1.18%.
+- value: 23 March
+  label: The Fed commits to buying assets as needed to restore market functioning.
+phases:
+- distress
+- panic
+loop:
+  source: Fund
+  sourceNote: Sells what it can
+  intermediary: Dealer
+  intermediaryNote: Warehouses bonds until a buyer arrives
+  asset: Next seller
+  assetNote: Finds less room at the same bid
+  caption: In March 2020 many investors needed cash together. A dealer buying from one fund had less capacity
+    for the next. An asset could remain likely to repay in full while becoming difficult to sell quickly at a
+    predictable price.
+humanCost:
+  lede: A household redeeming fund units might receive cash on time. The cost of selling into a thin market could
+    still reduce the value left for other investors.
+  tolls:
+  - value: 64 basis points
+    label: Rise in the ten-year yield between 9 and 18 March. This measures a yield change, not a trading cost.
+    source: Federal Reserve · Daily ten-year yield
+  aftermath:
+    text: The Fed increased its purchases. The ten-year yield stood at 0.76% on 23 March. To judge trading conditions
+      directly, researchers also examined the spread between bids and offers.
+    source: Federal Reserve · March 23 decision
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+import MarketEvidence from '../../components/MarketEvidence.astro';
+
+A client wants cash before the close. Your fund owns a corporate bond that might take days to sell and a Treasury bond you can usually sell in seconds. Which one leaves the portfolio first?
+
+<LoopDiagram {...frontmatter.loop} />
+
+The annual yield on the ten-year Treasury fell to 0.54% on 9 March, then more than doubled by 18 March. Yields rise when prices fall. To see what a seller could actually get for a large order, look beyond the yield to the bids waiting at each price.
+
+<Scenario kind="dealer" />
+
+The dealer can buy $40 million. Your remaining $35 million may find a buyer at a lower price. Watch the quantity available alongside the quoted price. A tight spread on a tiny order can mislead a large seller.
+
+<Decision kind="dealer" />
+
+<details class="transfer">
+  <summary>Would a repo have the same effect as a purchase?</summary>
+  <p>A repo supplies cash against collateral and unwinds later. An outright purchase takes the bond off the seller’s books. That distinction matters to a dealer running out of room.</p>
+</details>
+
+<MarketEvidence only="dash" />
+
+<a href={atlasUrl('/next-crisis/?loop=margin-spiral')}>Compare the margin spiral loop in the BIS network →</a>

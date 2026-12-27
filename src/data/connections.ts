@@ -12,6 +12,272 @@ const early: Reading = [
 ];
 
 export const connections: Record<string, Guide> = {
+  'railroad-1873': {
+    sources: [
+      [
+        'Federal Reserve History · Banking panics',
+        'https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age',
+      ],
+    ],
+    related: [
+      ['barings-1890', 'An issuing bank gets stuck with unsold bonds.'],
+      ['dot-com-2000', 'New capacity can outpace paying customers.'],
+    ],
+  },
+  'herstatt-1974': {
+    sources: [
+      ['BIS · Foreign exchange settlement risk', 'https://www.bis.org/publications/qr-202212/fx-settlement-risk-unsettled-issue'],
+    ],
+    related: [
+      ['amsterdam-1763', 'A broken payment travels through a chain of banks.'],
+      ['repo-2019', 'The timing of settlement changes who needs cash.'],
+    ],
+  },
+  'india-1991': {
+    sources: [
+      ['RBI · Gold pledged abroad', 'https://rbi.org.in/Scripts/bs_viewcontent.aspx?Id=624'],
+      ['RBI · India and gold', 'https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=13843'],
+      ['RBI · External payments and reform', 'https://rbi.org.in/scripts/BS_SpeechesView.aspx?Id=319'],
+    ],
+    related: [
+      ['asia-1997', 'Compare the cost of paying a dollar loan in baht.'],
+      ['india-taper-2013', 'See how a change in foreign investment affected the rupee again.'],
+    ],
+  },
+  'black-wednesday-1992': {
+    sources: [
+      [
+        'Bank of England · Monetary policy in 1992',
+        'https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1992/operation-of-monetary-policy-qb-1992-q4.pdf',
+      ],
+    ],
+    related: [
+      ['asia-1997', 'Follow a second currency defence in Thailand.'],
+      ['india-1991', 'Compare two uses of scarce foreign reserves.'],
+    ],
+  },
+  'mehta-1992': {
+    sources: [
+      [
+        'Janakiraman Committee · Reports on securities transactions',
+        'https://the1991project.com/sites/default/files/2023-07/1992-93%20Janakiraman%20Committee%20Reports.PDF#page=39',
+      ],
+      [
+        'RBI · Janakiraman Committee interim report',
+        'https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=52825',
+      ],
+      [
+        'RBI · Government securities market, section 3.10',
+        'https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=106',
+      ],
+    ],
+    related: [
+      ['amsterdam-1763', 'A signature stands between the buyer and an underlying asset.'],
+      ['herstatt-1974', 'Compare missing securities with a missing currency payment.'],
+    ],
+  },
+  'ltcm-1998': {
+    sources: [
+      [
+        'Federal Reserve History · Near failure of LTCM',
+        'https://www.federalreservehistory.org/essays/ltcm-near-failure',
+      ],
+    ],
+    related: [
+      ['uk-gilts-2022', 'A hedge needs fresh collateral at the worst possible time.'],
+      ['treasuries-2025', 'Compare another leveraged bet on the gap between two prices.'],
+    ],
+  },
+  'argentina-2001': {
+    sources: [
+      [
+        'IMF · Argentine banking system',
+        'https://www.imf.org/external/pubs/ft/scr/2005/cr05236.pdf',
+      ],
+      [
+        'IMF · Argentina Article IV consultation',
+        'https://www.imf.org/external/pubs/ft/scr/2003/cr03226.pdf',
+      ],
+    ],
+    related: [
+      ['mexico-1994', 'See who took the currency risk on Mexican debt.'],
+      ['black-wednesday-1992', 'Compare two very different exits from currency commitments.'],
+    ],
+  },
+  'euro-2010': {
+    sources: [
+      [
+        'IMF · Greek debt restructuring',
+        'https://www.imf.org/-/media/files/publications/cr/2017/cr1744.pdf#page=45',
+      ],
+      [
+        'ECB · Deleveraging and monetary policy',
+        'https://www.ecb.europa.eu/press/key/date/2012/html/sp121126_1.en.html',
+      ],
+      [
+        'ECB · Outright Monetary Transactions',
+        'https://www.ecb.europa.eu/press/pr/date/2012/html/pr120906_1.en.html',
+      ],
+    ],
+    related: [
+      ['iceland-ireland-2008', 'Ireland shows how bank losses travel to the state.'],
+      ['ghana-2022', 'A domestic debt exchange reaches bank portfolios.'],
+    ],
+  },
+  'india-taper-2013': {
+    sources: [
+      [
+        'RBI Bulletin · Taper tantrum and liquidity measures',
+        'https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=22929',
+      ],
+    ],
+    related: [
+      ['india-1991', 'Compare a shortage of reserves with a sudden portfolio exit.'],
+      ['asia-1997', 'A weaker currency hurts someone owing dollars too.'],
+    ],
+  },
+  'ilfs-2018': {
+    sources: [
+      [
+        'Government of India · Replacement of the IL&FS board',
+        'https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=183864',
+      ],
+      [
+        'RBI · Funding after the IL&FS default',
+        'https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=19658',
+      ],
+      [
+        'IMF · India’s financial system, chapter 3',
+        'https://www.elibrary.imf.org/downloadpdf/display/book/9798400223525/CH003.pdf#page=14',
+      ],
+    ],
+    related: [
+      ['franklin-2020', 'Trace the problem from a lender to its investors.'],
+      ['overend-gurney-1866', 'Short borrowing once financed long projects in London.'],
+    ],
+  },
+  'dash-2020': {
+    sources: [
+      [
+        'Federal Reserve · Treasury market trading in March',
+        'https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html',
+      ],
+      [
+        'Federal Reserve · March 23 decision',
+        'https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323b.htm',
+      ],
+      ['Federal Reserve · Daily ten-year yield', 'https://fred.stlouisfed.org/series/DGS10'],
+    ],
+    related: [
+      ['repo-2019', 'Compare borrowing against Treasuries with selling them outright.'],
+      ['treasuries-2025', 'See another reversal in long yields.'],
+    ],
+  },
+  'franklin-2020': {
+    sources: [
+      [
+        'Supreme Court of India · Distribution order',
+        'https://api.sci.gov.in/officereport/2020/25496/25496_2020_2021-02-09.pdf#page=3',
+      ],
+      [
+        'SEBI archive · Winding-up litigation',
+        'https://www.sebi.gov.in/sebi_data/attachdocs/jul-2021/1625657378988.pdf#page=15',
+      ],
+    ],
+    related: [
+      ['ilfs-2018', 'See the borrower’s side of a withdrawal of credit.'],
+      ['dash-2020', 'Even government bonds could become difficult to sell quickly.'],
+    ],
+  },
+  'uk-gilts-2022': {
+    sources: [
+      [
+        'Bank of England · Gilt purchase totals',
+        'https://www.bankofengland.co.uk/news/2022/november/boe-demand-led-approach-to-unwind-recent-financial-stability-gilt-purchases',
+      ],
+      [
+        'Bank of England · Financial Stability Report',
+        'https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022',
+      ],
+      [
+        'Bank of England · Completion of sales',
+        'https://www.bankofengland.co.uk/news/2023/january/boe-completes-unwind-of-recent-financial-stability-gilt-purchases',
+      ],
+    ],
+    related: [
+      ['ltcm-1998', 'A crowded trade puts pressure on collateral.'],
+      ['black-monday-1987', 'A protection strategy can create another round of selling.'],
+    ],
+  },
+  'ghana-2022': {
+    sources: [
+      [
+        'IMF · Ghana programme and domestic debt exchange',
+        'https://www.imf.org/-/media/files/publications/cr/2023/english/1ghaea2023001.pdf#page=22',
+      ],
+    ],
+    related: [
+      ['euro-2010', 'Government debt sits on bank balance sheets.'],
+      ['ldc-debt-1982', 'Compare negotiation with overseas bank creditors.'],
+    ],
+  },
+  'svb-2023': {
+    sources: [
+      [
+        'Federal Reserve · Review of Silicon Valley Bank',
+        'https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm',
+      ],
+      [
+        'Federal Reserve · May 2023 stability report',
+        'https://www.federalreserve.gov/publications/files/financial-stability-report-20230508.pdf#page=42',
+      ],
+      [
+        'FDIC · Deposit protection',
+        'https://www.fdic.gov/sites/default/files/2024-03/2023-05-11-notice-dis-a-mem.pdf#page=2',
+      ],
+    ],
+    related: [
+      ['savings-and-loan', 'See how rising rates undermine older fixed-rate assets.'],
+      ['credit-suisse-2023', 'Compare another bank facing rapid withdrawals.'],
+    ],
+  },
+  'credit-suisse-2023': {
+    sources: [
+      [
+        'Swiss Federal Administrative Court · AT1 litigation',
+        'https://www.bvger.ch/en/newsroom/media-releases/suspension-of-at1-cases-2443',
+      ],
+      [
+        'FINMA · Lessons from Credit Suisse',
+        'https://www.finma.ch/en/news/2023/12/20231219-mm-cs-bericht/',
+      ],
+      [
+        'FINMA · March 2023 AT1 decision',
+        'https://www.finma.ch/en/news/2023/03/20230323-mm-at1-kapitalinstrumente',
+      ],
+    ],
+    related: [
+      ['svb-2023', 'Follow a concentrated run in California.'],
+      ['iceland-ireland-2008', 'Compare the risks a government accepts when supporting banks.'],
+    ],
+  },
+  'treasuries-2025': {
+    sources: [
+      [
+        'New York Fed · Treasury market liquidity in 2025',
+        'https://libertystreeteconomics.newyorkfed.org/2025/11/how-has-treasury-market-liquidity-fared-in-2025/',
+      ],
+      [
+        'BIS · Policy discussion of swap spreads',
+        'https://www.bis.org/speeches/20250701-unintended-policy-shifts-and-unexpected-consequences',
+      ],
+      ['Federal Reserve · Daily ten-year yield', 'https://fred.stlouisfed.org/series/DGS10'],
+    ],
+    related: [
+      ['dash-2020', 'Compare the size and timing of an earlier Treasury reversal.'],
+      ['ltcm-1998', 'Follow a leveraged trade when relative prices move apart.'],
+    ],
+  },
   'tulip-mania': {
     sources: [early],
     related: [
@@ -142,7 +408,13 @@ export const connections: Record<string, Guide> = {
     ],
   },
   'black-monday-1987': {
-    sources: [fed('stock-market-crash-of-1987'), ['Mark Carlson · Market functioning and the Federal Reserve response', 'https://www.federalreserve.gov/pubs/feds/2007/200713/']],
+    sources: [
+      fed('stock-market-crash-of-1987'),
+      [
+        'Mark Carlson · Market functioning and the Federal Reserve response',
+        'https://www.federalreserve.gov/pubs/feds/2007/200713/',
+      ],
+    ],
     related: [
       ['1929-wall-street', 'Compare selling triggered by margin calls.'],
       ['crypto-2022', 'How collateral rules can force sales in a falling market.'],
@@ -252,9 +524,18 @@ export const connections: Record<string, Guide> = {
   },
   'repo-2019': {
     sources: [
-      ['Federal Reserve · What happened in money markets in September 2019?', 'https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html'],
-      ['New York Fed · How overnight reference rates are calculated', 'https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates'],
-      ['Federal Reserve · October 2019 policy implementation statement', 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm'],
+      [
+        'Federal Reserve · What happened in money markets in September 2019?',
+        'https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html',
+      ],
+      [
+        'New York Fed · How overnight reference rates are calculated',
+        'https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates',
+      ],
+      [
+        'Federal Reserve · October 2019 policy implementation statement',
+        'https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm',
+      ],
     ],
     related: [
       ['panic-1907', 'A trust company has valuable loans but needs cash before the doors close.'],

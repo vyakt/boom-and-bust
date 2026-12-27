@@ -1,0 +1,66 @@
+---
+title: The Run on Silicon Valley Bank
+searchTitle: The Run on Silicon Valley Bank · 2023
+searchDescription: "Trace Silicon Valley Bank’s March 2023 run from bond losses to payroll risk. Compare selling securities with borrowing against them to meet withdrawals."
+years: '2023'
+tagline: Could your company make payroll if its bank had to sell bonds today?
+order: 27
+place: Santa Clara
+stats:
+- value: 8 March 2023
+  label: SVB announces a securities sale and planned capital raise.
+- value: 9 March
+  label: Customers withdraw more than $40 billion.
+- value: 10 March
+  label: California closes the bank and appoints the FDIC receiver.
+phases:
+- distress
+- panic
+loop:
+  source: Startups
+  sourceNote: Draw down deposits
+  intermediary: Bank
+  intermediaryNote: Sells bonds after rates rise
+  asset: Depositors
+  assetNote: See the loss and hurry to leave
+  caption: Silicon Valley Bank held long-dated securities bought when rates were low. New bonds offered better
+    yields, reducing the market price of the old ones. Many customers held deposits above insurance limits and
+    shared the same business networks. The announcement of a securities loss and a plan to raise capital accelerated
+    withdrawals.
+humanCost:
+  lede: A founder could have enough money on the books to pay every employee and still be unsure whether a transfer
+    would clear. The risk travelled from a bank treasury desk to ordinary paydays.
+  tolls:
+  - value: $1.8 billion
+    label: After-tax loss announced on the sale of about $21 billion in securities, according to the Federal Reserve.
+    source: Federal Reserve · May 2023 stability report
+  aftermath:
+    text: Authorities protected all depositors under a systemic risk exception. That decision preserved access
+      to payroll cash. Bank shareholders had no equivalent protection.
+    source: FDIC · Deposit protection
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+Payroll is due tomorrow. Most of your company’s cash sits in one account. Other founders tell you they are moving money. Waiting might save the bank a little time, but your employees need their salaries.
+
+<LoopDiagram {...frontmatter.loop} />
+
+On 8 March the bank announced it had sold about $21 billion of securities and planned to raise capital. A sale intended to improve liquidity made the loss visible. Customers who had never read a bond portfolio report now had a reason to ask what the next sale might cost.
+
+<Scenario kind="deposits" />
+
+Selling the entire block brings in $40 million. Add the $10 million on hand. The bank is $10 million short of the requested $60 million and has realised a separate $10 million loss. Change withdrawals to see the two figures diverge.
+
+<Decision kind="deposits" />
+
+<details class="transfer">
+  <summary>Did all the expected withdrawals actually leave?</summary>
+  <p>Customers withdrew over $40 billion on 9 March. The bank expected roughly $100 billion more the next day. Adding those expected requests to completed withdrawals would overstate the actual outflow.</p>
+</details>
+
+Rate rises cut the value of a bank’s securities. The graph follows a different route through borrowers and lenders.
+
+<a href={atlasUrl('/next-crisis/?loop=ai-credit')}>Explore a related question in the BIS network →</a>

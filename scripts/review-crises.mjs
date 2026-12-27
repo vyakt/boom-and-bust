@@ -11,9 +11,10 @@ if (!existsSync(mount)) symlinkSync(resolve('dist'), mount, 'dir');
 if (realpathSync(mount) !== realpathSync('dist'))
   throw new Error('Preview directory belongs to another checkout');
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const expansion = process.argv.includes('--atlas-40');
 const sections = [];
 let count = 0;
-for (const line of readFileSync('docs/crisis-review.md', 'utf8').split('\n')) {
+for (const line of readFileSync(expansion ? 'docs/atlas-40.md' : 'docs/crisis-review.md', 'utf8').split('\n')) {
   if (line.startsWith('### ')) sections.push('<h2>' + escape(line.slice(4)) + '</h2>');
   const path = line.match(/\.\.\/src\/content\/((?:crashes|episodes)\/[\w-]+)\.mdx/)?.[1];
   if (!path) continue;
@@ -26,9 +27,9 @@ for (const line of readFileSync('docs/crisis-review.md', 'utf8').split('\n')) {
     <a href="${href}#decision">${decision} ↗</a></article>`);
   count++;
 }
-if (count !== 21) throw new Error('Expected 21 stories');
+if (count !== (expansion ? 17 : 21)) throw new Error('Incomplete story list');
 writeFileSync(
-  resolve(out, 'index.html'),
+  resolve(out, expansion ? 'atlas-40.html' : 'index.html'),
   `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Boom &amp; Bust · Editorial review</title>
@@ -42,7 +43,7 @@ article{border-top:1px solid #b8aa93;padding:.75rem 0;display:grid;grid-template
 article a{color:#2e4a3d;text-underline-offset:4px}article div a{font-weight:bold;color:#8a2e2e}
 small{color:#62594e;white-space:nowrap}a:hover{color:#1a1712}
 @media(max-width:700px){article{grid-template-columns:1fr;gap:.3rem}}
-</style><main><header><small>Local review · 21 drafts</small><h1>Boom &amp; Bust</h1>
+</style><main><header><small>Local review · ${count} drafts</small><h1>Boom &amp; Bust</h1>
 <p>Choose a story to read from the beginning or select an experiment to try the new choices.</p></header>
 ${sections.join('\n')}</main></html>`,
 );

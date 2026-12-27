@@ -6,6 +6,7 @@ import StoryLinks from '../../components/StoryLinks.astro';
 import HumanCost from '../../components/HumanCost.astro';
 import PhaseStrip from '../../components/PhaseStrip.astro';
 import Base from '../../layouts/Base.astro';
+import { TIMELINE } from '../../data/timeline';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -16,7 +17,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-const all = (await getCollection('episodes')).sort((a, b) => a.data.order - b.data.order);
+const order = TIMELINE.map(item => item.slug);
+const all = (await getCollection('episodes')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const idx = all.findIndex((e) => e.id === entry.id);
 const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx < all.length - 1 ? all[idx + 1] : undefined;

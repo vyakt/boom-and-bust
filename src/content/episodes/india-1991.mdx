@@ -1,0 +1,64 @@
+---
+title: India’s Balance of Payments Crisis
+searchTitle: India’s Balance of Payments Crisis · 1991
+searchDescription: "How India used gold to raise dollars in 1991. Test how export receipts, oil bills and foreign borrowing change the time left to pay for imports."
+years: '1991'
+tagline: Why would India ship gold abroad to pay for imports?
+order: 15
+place: Mumbai
+stats:
+- value: May 1991
+  label: The State Bank of India arranges the gold sale.
+- value: July 1991
+  label: The rupee is devalued in two steps and the RBI pledges gold.
+- value: September–November
+  label: The RBI repays the gold-backed borrowing.
+phases:
+- distress
+- panic
+loop:
+  source: Importers
+  sourceNote: Need foreign currency
+  intermediary: Banks
+  intermediaryNote: Collect export receipts and seek loans
+  asset: Reserve Bank
+  assetNote: Can supply part of the gap
+  caption: India entered 1991 with a large external financing need. The Gulf crisis raised the oil bill. Creditors
+    became less willing to renew loans. Paying old debts consumed some of the dollars needed for new shipments.
+humanCost:
+  lede: A shortage of foreign currency can idle a factory that has customers and cash. A weaker rupee also raises
+    the local price of imported fuel.
+  tolls:
+  - value: $405 million
+    label: Foreign currency raised in July against 46.91 tonnes of gold.
+    source: RBI · Gold pledged abroad
+  aftermath:
+    text: The loan gave India time. A change in the exchange rate altered the price of imports and the rupee earnings
+      of exporters. The pledge itself could only be used once before repayment.
+    source: RBI · External payments and reform
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+Your factory has enough rupees to buy a shipment of oil. The seller wants dollars. Your bank needs an exporter willing to sell dollars, a lender willing to advance them or access to foreign currency reserves.
+
+<LoopDiagram {...frontmatter.loop} />
+
+The price of a dollar mattered inside the factory too. Suppose an imported part costs $10. At ₹20 per dollar it costs ₹200. At ₹25 it costs ₹250. An exporter earning dollars sees the same arithmetic from the opposite side. These are example rates.
+
+<Scenario kind="reserves" />
+
+The weekly draw is $80 million. The reserve lasts two and a half weeks at that pace. Import cover calculated with gross bills alone is only 200 ÷ 140, about 1.43 weeks. The two measures answer different questions.
+
+<Decision kind="reserves" />
+
+<details class="transfer">
+  <summary>How did gold help an oil importer?</summary>
+  <p>In May the State Bank of India sold gold with an option to buy it back. In July the RBI separately pledged gold for a foreign currency loan. The proceeds could pay a supplier who would never accept a gold bar.</p>
+</details>
+
+India needed dollars for imports and debt payments. The graph instead follows investors selling bonds.
+
+<a href={atlasUrl('/next-crisis/?loop=dollar-squeeze')}>Explore a related question in the BIS network →</a>

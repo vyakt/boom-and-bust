@@ -1,0 +1,63 @@
+---
+title: The Euro Area Sovereign Debt Crisis
+searchTitle: The Euro Area Sovereign Debt Crisis · 2010–12
+searchDescription: "See how sovereign losses weakened banks in Greece and how bank rescues strained Ireland. Test the cost of replacing lost bank capital."
+years: 2010–12
+tagline: What happens when the bank and its rescuer owe money to each other?
+order: 20
+place: Athens
+stats:
+- value: '2010'
+  label: Greek sovereign stress spreads through euro area markets.
+- value: '2012'
+  label: Greece restructures privately held government debt.
+- value: 6 September 2012
+  label: The ECB spells out conditions for outright monetary transactions.
+phases:
+- distress
+- panic
+loop:
+  source: Government
+  sourceNote: Bond prices fall
+  intermediary: Bank
+  intermediaryNote: Its assets lose value
+  asset: Government
+  assetNote: May need to borrow to support the bank
+  caption: In Greece doubts about public debt weakened banks. In Ireland property losses at banks put pressure
+    on the state. The starting points differed. Both countries faced a feedback loop between public finances and
+    bank funding.
+humanCost:
+  lede: A local business might pay more for a loan than a similar firm across the border. Both borrowed euros,
+    but their banks faced different funding costs.
+  tolls:
+  - value: September 2012
+    label: The ECB announced conditional purchases aimed at repairing the transmission of monetary policy.
+    source: ECB · Deleveraging and monetary policy
+  aftermath:
+    text: The announcement gave investors a reason to reconsider bets on a break-up of the currency area. It left
+      banks and governments responsible for repairing their own balance sheets.
+    source: ECB · Outright Monetary Transactions
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+A bank in Athens owns bonds issued by the Greek government. The state stands behind the banking system. If investors doubt the state can repay its own debt, how much comfort does its promise to rescue a bank provide?
+
+<LoopDiagram {...frontmatter.loop} />
+
+When Greece restructured privately held debt in March 2012, holders of the old bonds had to accept a different set of claims. A Greek bank could lose capital on its own government’s bonds just when that government was least able to raise money for a rescue.
+
+<Scenario kind="sovereignBank" />
+
+The €24 million loss exceeds equity by €8 million. Accounting rules can delay recognition. A lender taking those bonds as collateral can still demand a bigger cushion today.
+
+<Decision kind="sovereignBank" />
+
+<details class="transfer">
+  <summary>Can a central bank loan fill the capital hole?</summary>
+  <p>A loan adds cash and an equal debt. It can prevent a rushed sale. Covering an existing loss requires earnings, new equity or someone accepting a smaller claim.</p>
+</details>
+
+<a href={atlasUrl('/next-crisis/?loop=public-debt')}>Explore the public debt loop →</a>

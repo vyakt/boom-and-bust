@@ -1,0 +1,64 @@
+---
+title: Black Wednesday and the Pound
+searchTitle: Black Wednesday and the Pound · 1992
+searchDescription: "Why Britain left the ERM in September 1992. Defend the pound with limited reserves and compare the monthly cost of higher rates for a family."
+years: '1992'
+tagline: How much would you pay to defend the pound for another day?
+order: 16
+place: London
+stats:
+- value: October 1990
+  label: Britain joins the ERM.
+- value: 16 September 1992
+  label: The authorities intervene and announce rate increases.
+- value: That evening
+  label: Britain suspends sterling’s ERM membership.
+phases:
+- distress
+- panic
+loop:
+  source: Traders
+  sourceNote: Sell pounds for marks
+  intermediary: Central bank
+  intermediaryNote: Buys pounds with foreign reserves
+  asset: Borrowers
+  assetNote: Face the prospect of higher rates
+  caption: Germany wanted tight money after reunification. Britain faced weak activity. Raising British rates
+    might attract buyers for sterling, but it would also make loans dearer at home.
+humanCost:
+  lede: A small exporter could plan around a narrow range of exchange rates. After the suspension the same future
+    payment in marks could translate into a very different amount of sterling.
+  tolls:
+  - value: 15%
+    label: Announced policy rate that never took effect. Borrowers faced uncertainty about the next instalment.
+    source: Bank of England · Monetary policy in 1992
+  aftermath:
+    text: Sterling floated. The government adopted an inflation target in October, giving monetary policy a new
+      objective.
+    source: Bank of England · Monetary policy in 1992
+---
+import Scenario from '../../components/Scenario.astro';
+import Decision from '../../components/Decision.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import { url as atlasUrl } from '../../lib/url';
+
+A British exporter expects Deutsche marks next month. The European Exchange Rate Mechanism, or ERM, keeps sterling inside a band. Near its lower edge, a trader can sell pounds to a central bank prepared to defend that boundary.
+
+<LoopDiagram {...frontmatter.loop} />
+
+On 16 September the authorities raised the rate from 10% to 12% and announced a further increase to 15%. They withdrew the second increase before it took effect. The difference matters when reading an old headline about mortgage costs.
+
+<Scenario kind="sterling" />
+
+Raise official capacity until the gap disappears. The bank can clear today’s orders. If sellers return tomorrow it must find fresh reserves or persuade other investors to hold pounds.
+
+<Decision kind="sterling" />
+
+<details class="transfer">
+  <summary>Why sell if rates are rising?</summary>
+  <p>An annual interest advantage accrues slowly. A fall in the currency can happen overnight. A trader expecting a large fall may happily give up a day of interest.</p>
+</details>
+
+The authorities were defending sterling against the mark. Compare the pressure to sell a currency under a funding constraint.
+
+<a href={atlasUrl('/next-crisis/?loop=dollar-squeeze')}>Explore a related question in the BIS network →</a>
