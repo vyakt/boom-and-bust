@@ -4,17 +4,19 @@ import {url} from '../lib/url';
 import {loops,links,nodes,ids,title} from '../lib/feedback';
 const { home = false } = Astro.props;
 const Heading = home ? 'h2' : 'h1';
-const initial = home ? loops.findIndex(loop => loop.name === 'Circular financing') : 0;
-const entry = loops[initial];
+const entry = loops[0];
 ---
-  <div class="network" id="feedback" data-initial={initial}>
+  <div class="network" id="feedback">
     <div class="wrap">
       <div class="mast">
-        <div><div class="kicker">BIS Annual Economic Report · 2026</div><Heading>The Next Crisis?</Heading></div>
-        <div class="intro" id="graph-intro">{home ? entry.hook : 'Send a shock through the financial system. Watch where it comes back. Cut an arrow and try again.'}</div>
+        <Heading>The Next Crisis in the Making?</Heading>
+        <div class="intro">
+          The Bank for International Settlements (BIS), often called the central bank of central banks, flagged these risks in its <a href="https://www.bis.org/publications/aer-2026_1.pdf" target="_blank" rel="noopener">2026 Annual Economic Report ↗</a>. Our model shows how they could reinforce one another.
+        </div>
       </div>
       <div class="paths" aria-label="Choose a feedback loop">
-        {loops.map((l,i)=><button data-loop={i} aria-pressed={i===initial}><span>0{i+1}</span> {l.name}</button>)}
+        <button id="overview" aria-pressed="true">Full network</button>
+        {loops.map((l,i)=><button data-loop={i} aria-pressed="false">{l.name}</button>)}
       </div>
       <div class="instrument" id="map">
         <div class="toolbar">
@@ -22,7 +24,7 @@ const entry = loops[initial];
           <button id="step">Step →</button>
           <button id="restart">↺ Replay</button>
           <label>Feedback <select id="gain"><option value=".72">Weak</option><option value="1.1" selected>Strong</option><option value="1.35">Very strong</option></select></label>
-          <button id="zoom" aria-pressed="false">Focus loop</button>
+          <button id="zoom" aria-pressed="false">Zoom in</button>
         </div>
         <div class="map">
           <div class="topline">
@@ -31,7 +33,7 @@ const entry = loops[initial];
             <span id="return" aria-label="Returns to the starting node">0 returns</span>
           </div>
           <div id="signal">Choose a starting node or select an arrow to examine its effect.</div>
-          <svg id="graph" viewBox="0 0 1250 900" role="group" aria-label="Interactive directed graph. Select a node to move the starting shock or select an arrow to inspect it.">
+          <div class="viewport"><svg id="graph" viewBox="0 0 1250 900" role="group" aria-label="Interactive directed graph. Select a node to move the starting shock or select an arrow to inspect it.">
             <defs>
               {['quiet','route','lit','broken'].map(c=><marker id={c} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" class={c}/></marker>)}
             </defs>
@@ -49,8 +51,8 @@ const entry = loops[initial];
               <text text-anchor="middle" y="16">{nodes[id][3]}</text>
               <rect class="gauge" x="-68" y="28" width="0" height="4" rx="2"/>
             </g>)}
-          </svg>
-          <div class="legend"><span>Selected loop</span><span>Shock</span><span>Other links</span><span class="inferred">Dashed = inferred</span><span>× Cut</span></div>
+          </svg></div>
+          <div class="legend"><span>Starting point / loop</span><span>Shock</span><span>Other links</span><span class="inferred">Dashed = inferred</span><span>× Cut</span></div>
         </div>
         <div class="readout">
           <section>
@@ -101,13 +103,13 @@ const entry = loops[initial];
   .network{background:#f4efe6;padding:2rem 0}
   .mast,.paths,.toolbar,.topline,.legend,.more{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
   .mast,.more{justify-content:space-between;margin-bottom:1.5rem}
-  .mast :is(h1,h2){font-size:clamp(2.3rem,5.2vw,4.1rem);margin:.3rem 0 0}
-  .intro{max-width:37ch;font-size:1.15rem;line-height:1.4}
+  .mast :is(h1,h2){font-size:clamp(2rem,4.5vw,3.7rem);margin:0;flex:1 1 14ch;text-wrap:balance}
+  .intro{flex:1 1 42ch;font-size:1.1rem;line-height:1.45}.intro a{font-weight:bold}
   .kicker{font:bold .76rem var(--font-text);text-transform:uppercase;letter-spacing:.14em;color:var(--oxblood)}
   button,select{font:600 1rem var(--font-text);background:transparent;color:inherit;border:1px solid #9d9280;min-height:44px;padding:.4rem .8rem;cursor:pointer;border-radius:4px}
   button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   .paths{gap:.4rem;margin-bottom:.65rem}
-  .paths button{flex:auto;padding-inline:.45rem;font-size:.94rem} .paths span{font-size:.78em;opacity:.8;margin-right:.35em}
+  .paths button{flex:auto;padding-inline:.45rem;font-size:.94rem}
   .paths [aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
   .instrument{border:1px solid #c2ad85;background:#fffaf0}
   .toolbar{background:#102b2b;color:#fff9e8;padding:.85rem 1.15rem;border-bottom:1px solid #53706a}
@@ -164,17 +166,20 @@ const entry = loops[initial];
   .reference button{text-align:left;background:#fffaf0}
   .reference span{grid-column:1/-1}
   .more{margin-top:1.2rem}
-  @media(max-width:1250px){.paths span{display:none}}
+  #zoom{display:none}
+  @media(max-width:1100px){.paths{display:grid;grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:620px){.paths{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:800px){
     .network{padding:1rem 0}.mast{gap:.3rem}.mast .intro{font-size:.96rem}.wrap{padding-inline:.65rem}
     .intro{font-size:1rem}.mast{margin-bottom:1rem}
     .paths button,.toolbar button,select{font-size:.9rem;padding:.25rem .45rem}
-    .paths span{display:none}.paths{gap:.3rem}
+    .paths{gap:.3rem}
     .toolbar{padding:.65rem;gap:.4rem}.toolbar label{margin-left:0}
     .map{padding:.6rem .3rem}.topline,.legend{font-size:.79rem;gap:.3rem .75rem}
     #signal{font-size:1rem;padding:.3rem .5rem;color:#ffe2a3;text-align:center;min-height:1.6em}
   #origin{width:100%}.readout{grid-template-columns:1fr}
     section{padding:1rem}section+section{border:0;border-top:1px solid #cebd99}
-    .map.full{overflow:auto}.map.full #graph{min-width:960px}
+    #zoom:not([hidden]){display:block}
+    .viewport{overflow:auto}.viewport.enlarged #graph{min-width:960px}
   }
 </style>

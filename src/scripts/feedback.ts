@@ -54,16 +54,15 @@ export function mountFeedback() {
   const dots = edges.map((g) => g.querySelector('circle')!);
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-loop]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width:800px)');
+  const viewport = graph.parentElement!;
   const cuts = new Set<string>();
   const gain = el('gain') as HTMLSelectElement;
-  const initial = Number(el('feedback').dataset.initial);
   const requested = new URLSearchParams(location.search).get('loop');
   const slug = (i: number) => loops[i].name.toLowerCase().replaceAll(' ', '-');
   const match = loops.findIndex((_, i) => slug(i) === requested);
-  let loop = match >= 0 ? match : initial,
+  let loop = Math.max(0, match),
     start: NodeKey = loops[loop].path[0],
-    focus = narrow.matches || match >= 0 || loop !== 0,
+    focus = match >= 0,
     turn = 0,
     returns = 0;
   let selected = links.findIndex((l) => key(l) === breaks[loop]);
@@ -72,6 +71,19 @@ export function mountFeedback() {
   let timer = 0,
     animation = 0;
   const lengths: number[] = [];
+  function zoom(enlarged: boolean) {
+    viewport.classList.toggle('enlarged', enlarged);
+    el('zoom').textContent = enlarged ? 'Fit network' : 'Zoom in';
+    el('zoom').setAttribute('aria-pressed', String(enlarged));
+  }
+  function setFocus(enabled: boolean) {
+    focus = enabled;
+    zoom(false);
+    const url = new URL(location.href);
+    if (focus) url.searchParams.set('loop', slug(loop));
+    else url.searchParams.delete('loop');
+    history.replaceState(null, '', url);
+  }
   function draw() {
     const path = loops[loop].path;
     const active = sequence(path);
@@ -82,13 +94,12 @@ export function mountFeedback() {
       focus ? '0 0 420 ' + (path.length === 6 ? 438 : path.length === 3 ? 325 : 304) : '0 0 1250 900',
     );
     graph.style.maxWidth = focus ? '620px' : '';
-    graph.parentElement!.classList.toggle('full', !focus);
-    el('zoom').textContent = focus ? 'Full network' : 'Focus loop';
-    el('zoom').setAttribute('aria-pressed', String(focus));
-    tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === loop)));
+    el('zoom').hidden = focus;
+    el('overview').setAttribute('aria-pressed', String(!focus));
+    tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(focus && i === loop)));
     points.forEach((g, i) => {
       const id = ids[i];
-      g.classList.toggle('selected', path.includes(id));
+      g.classList.toggle('selected', focus && path.includes(id));
       g.classList.toggle('start', id === start);
       g.style.display = focus && !path.includes(id) ? 'none' : '';
       if (g.style.display !== 'none')
@@ -97,7 +108,7 @@ export function mountFeedback() {
     edges.forEach((g, i) => {
       const l = links[i],
         hot = active.includes(key(l));
-      g.classList.toggle('selected', hot);
+      g.classList.toggle('selected', focus && hot);
       g.classList.toggle('infer', l.inferred);
       g.style.display = focus && !hot ? 'none' : '';
       if (g.style.display === 'none') return;
@@ -206,7 +217,7 @@ export function mountFeedback() {
     const route = sequence(loops[loop].path);
     const expected = route[(loops[loop].path.indexOf(start) + turn - 1) % route.length];
     const best =
-      visible.find((v) => key(links[v.i]) === expected) ?? visible.sort((a, b) => b.n - a.n)[0];
+      visible.find((v) => focus && key(links[v.i]) === expected) ?? visible.sort((a, b) => b.n - a.n)[0];
     if (best) {
       el('signal').textContent =
         title(links[best.i].from) +
@@ -245,9 +256,9 @@ export function mountFeedback() {
     pause();
     frame = initialFrame(start);
     base = initialFrame(start);
-    if (initial !== 0) el('graph-intro').textContent = loops[loop].hook;
-    el('signal').textContent =
-      initial === 0 ? loops[loop].hook : 'Select a node to start a shock or an arrow to inspect it.';
+    el('signal').textContent = focus
+      ? loops[loop].hook
+      : 'Select a node to start a shock or an arrow to inspect it.';
     el('stage').textContent = 'Starting point';
     el('headline').textContent = title(start);
     el('explanation').textContent =
@@ -290,7 +301,7 @@ export function mountFeedback() {
   document.querySelectorAll<HTMLButtonElement>('[data-ref]').forEach(
     (b, i) =>
       (b.onclick = () => {
-        focus = false;
+        setFocus(false);
         draw();
         inspect(i);
         el('headline').scrollIntoView({ block: 'center' });
@@ -300,9 +311,7 @@ export function mountFeedback() {
     (b, i) =>
       (b.onclick = () => {
         loop = i;
-        const url = new URL(location.href);
-        url.searchParams.set('loop', slug(i));
-        history.replaceState(null, '', url);
+        setFocus(true);
         start = loops[i].path[0];
         cuts.clear();
         selected = links.findIndex((l) => key(l) === breaks[i]);
@@ -321,8 +330,9 @@ export function mountFeedback() {
     next();
     pause();
   };
-  el('zoom').onclick = () => {
-    focus = !focus;
+  el('zoom').onclick = () => zoom(!viewport.classList.contains('enlarged'));
+  el('overview').onclick = () => {
+    setFocus(false);
     draw();
     paint();
   };
